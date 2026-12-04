@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HAMWE 2</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#E8E1D3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B100D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#DDDBD7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-maskable-512.png">
 <style>
@@ -1708,18 +1708,9 @@ body.focus main{max-width:none;padding:0;gap:0}
 }
 @media (max-width:899px) and (min-width:700px){.lp-hr .lpsegs,.lp-hr .lpn{display:flex}.lp-hr .aimenu>summary.btn{font-size:13px;gap:6px}.lp-hr .aimenu>summary.btn svg:last-child{display:inline}}
 @media (max-width:699px){.lp-hr>.btn.ink{display:none}}
-/* ---------- THE FRAME 0.4: dark on every page, near-black and gold ---------- */
-:root[data-fr]:not([data-x]){
-  color-scheme:dark;
-  --bg:#09090A; --outer:#09090A; --inner:#101012; --card:#161618; --surface:#161618; --solid:#161618; --field:rgba(243,241,236,.05); --sunk:#222225;
-  --ink:#F3F1EC; --muted:#9C9990; --line:rgba(243,241,236,.09); --pri:#F3F1EC; --on-pri:#101012; --accent:#D8AC4E; --on-accent:#1A1306;
-  --good:#D8AC4E; --warn:#E3C27A; --warn-bg:rgba(227,194,122,.14); --danger:#E8958A;
-  --lime:#D8AC4E; --lime-ink:#1A1306; --brief:#1A1812; --brief-ink:#F3F1EC; --brief-muted:#ABA698; --hatch:#3A3936;
-  --sh2:#C9C6BE; --sh3:#8F8C84; --sh4:#5F5D58; --sh5:#45443F; --sh6:#2E2D2A;
-  --c-sw:#9DB4D6; --c-str:#D9A07F; --c-ai:#BFA6CF; --c-ent:#93C2B4; --c-frame:#D8AC4E; --c-biz:#D4BC7A; --c-rev:#A5ADA6; --c-build:#9DB4D6;
-  --on-ac:#1A1306; --gold:#D8AC4E; --gold-ink:#1A1306; --gold-2:#B8913F; --body:#2B2A27;
-  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 16px 34px -24px rgba(0,0,0,.9);
-}
+/* ---------- THE FRAME: gold on the Planex look (0.7; 0.4 drew it near-black on every page) ---------- */
+/* 0.7: THE FRAME follows the theme in the Planex look; gold is its colour. --gold fills, --gold-t is gold as text, --gold-g for drawings. */
+:root[data-fr]{--gold:var(--a-frame);--gold-ink:var(--on-frame);--gold-2:color-mix(in srgb,var(--a-frame) 82%,var(--ink));--gold-t:var(--t-frame);--gold-g:var(--g-frame);--body:var(--fr-body);--on-ac:var(--on-frame)}
 body:has(.inner[data-app="frame"]){background:var(--outer)}
 @media (min-width:900px){.inner[data-app="frame"]{background:var(--inner)}}
 .inner[data-app="frame"] .tabs button[aria-current="page"],.inner[data-app="frame"] ~ .bnav button[aria-current="page"]{background:var(--gold);color:var(--gold-ink)}
@@ -1728,12 +1719,12 @@ body:has(.inner[data-app="frame"]){background:var(--outer)}
 .fx-page{display:flex;flex-direction:column;gap:14px;width:100%;max-width:1240px;margin:0 auto;min-width:0}
 .fx-lbl{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;display:inline-flex;align-items:center;gap:6px;line-height:1.3}
 .fx-lbl svg{width:14px;height:14px}
-.fx-gold{color:var(--gold)}
+.fx-gold{color:var(--gold-t)}
 .fx-meta{font-size:13px;color:var(--muted)}
 .fx-c{text-align:center}
 .fx-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0;color:inherit;font:inherit;text-align:left}
 button.fx-card{cursor:pointer;width:100%}
-button.fx-card:hover{border-color:rgba(243,241,236,.18)}
+button.fx-card:hover{border-color:color-mix(in srgb,var(--ink) 20%,transparent)}
 .fx-ch{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;min-width:0}
 .fx-two{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 .fx-col{display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -1756,7 +1747,7 @@ button.fx-card:hover{border-color:rgba(243,241,236,.18)}
 .seg.fx-tabs button[aria-pressed="true"],.fx-page .seg button[aria-pressed="true"]{background:var(--ink);color:var(--inner)}
 .fx-dnav{margin-bottom:-2px}
 .fx-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--sunk);color:var(--ink);white-space:nowrap}
-.fx-pill.g{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
+.fx-pill.g{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold-t)}
 .fx-nb{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--gold);color:var(--gold-ink);font-size:11.5px;font-weight:700;white-space:nowrap}
 .fx-step{display:inline-flex;align-items:center;gap:6px;background:var(--sunk);border-radius:999px;padding:4px}
 .fx-step button{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
@@ -1777,7 +1768,7 @@ body:has(.fx-live) .bnav{display:none}
 .fx-bar i{grid-column:1/-1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--gold) var(--p),var(--sunk) var(--p))}
 .fx-rsm{width:100%;max-width:132px;height:auto;display:block}
 .fx-rsm .tr{fill:none;stroke:var(--sunk);stroke-width:9}
-.fx-rsm .pg{fill:none;stroke:var(--gold);stroke-width:9;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.fx-rsm .pg{fill:none;stroke:var(--gold-g);stroke-width:9;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
 .fx-rsm .v{fill:var(--ink);font:600 17px var(--font)}
 .fx-rsm .u{fill:var(--muted);font:10px var(--font)}
 
@@ -1786,12 +1777,12 @@ body:has(.fx-live) .bnav{display:none}
 .fig .lb{fill:none;stroke:var(--fig,var(--ink));stroke-linecap:round;stroke-linejoin:round}
 .fig .lf{opacity:.42}
 .fig .hd{fill:var(--fig,var(--ink))}
-.fig .pr{fill:none;stroke:var(--figp,rgba(243,241,236,.32));stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.fig .fl{stroke:var(--figp,rgba(243,241,236,.22));stroke-width:2.5}
-.fig rect.pr,.fig circle.pr,.fig path.pr{fill:var(--figf,rgba(243,241,236,.05))}
+.fig .pr{fill:none;stroke:var(--figp,color-mix(in srgb,var(--ink) 34%,transparent));stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fig .fl{stroke:var(--figp,color-mix(in srgb,var(--ink) 24%,transparent));stroke-width:2.5}
+.fig rect.pr,.fig circle.pr,.fig path.pr{fill:var(--figf,color-mix(in srgb,var(--ink) 6%,transparent))}
 .mmap{display:block;width:100%;height:auto}
 .mmap .mb{fill:var(--body)}
-.mmap .m1{fill:var(--gold)}
+.mmap .m1{fill:var(--gold-g)}
 .mmap .m2{fill:color-mix(in srgb,var(--gold) 52%,var(--body))}
 .mmap .m3{fill:color-mix(in srgb,var(--gold) 26%,var(--body))}
 .mmap text{fill:var(--muted);font:10px var(--font)}
@@ -1803,7 +1794,7 @@ body:has(.fx-live) .bnav{display:none}
 .fx-th .wkstrip{height:26px;gap:4px;width:min(420px,40vw)}
 .fx-th .wkstrip i{border-radius:5px;background:linear-gradient(0deg,var(--gold) var(--p),var(--sunk) var(--p))}
 .fx-th .wkstrip i.dl{background:linear-gradient(0deg,var(--gold) var(--p),transparent var(--p)),repeating-linear-gradient(135deg,var(--hatch) 0 2px,var(--sunk) 2px 5px)}
-.fx-th .wkstrip i.ts{box-shadow:inset 0 -3px 0 rgba(243,241,236,.5)}
+.fx-th .wkstrip i.ts{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ink) 50%,transparent)}
 .fx-th .wkstrip i.cur{box-shadow:0 0 0 1.5px var(--gold)}
 .fx-th .wkblk{display:none}
 .fx-ph1{display:none}
@@ -1811,17 +1802,17 @@ body:has(.fx-live) .bnav{display:none}
 .fx-c1,.fx-c2{display:flex;flex-direction:column;gap:14px;min-width:0}
 .fx-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .fx-ci{flex-direction:row;align-items:center;gap:12px;padding:12px 14px}
-.fx-cii{width:40px;height:40px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;color:var(--gold);flex:none}
+.fx-cii{width:40px;height:40px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;color:var(--gold-t);flex:none}
 .fx-cit{display:flex;flex-direction:column;min-width:0;flex:1}
 .fx-cit b{font-weight:600}
 .fx-cit small{color:var(--muted);font-size:13px}
 .fx-hero{background:var(--gold);color:var(--gold-ink);border-radius:28px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;--fig:var(--gold-ink);--figp:rgba(26,19,6,.36);--figf:rgba(26,19,6,.06);min-width:0}
 .fx-hero.done{background-image:linear-gradient(160deg,transparent 40%,rgba(26,19,6,.16))}
 .fx-htop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.fx-hchip{display:inline-flex;align-items:center;gap:6px;background:var(--gold-ink);color:var(--gold);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
+.fx-hchip{display:inline-flex;align-items:center;gap:6px;background:var(--gold-ink);color:var(--gold-t);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
 .fx-hero .seg{background:rgba(26,19,6,.12);border-color:transparent}
 .fx-hero .seg button{color:var(--gold-ink)}
-.fx-hero .seg button[aria-pressed="true"]{background:var(--gold-ink);color:var(--gold)}
+.fx-hero .seg button[aria-pressed="true"]{background:var(--gold-ink);color:var(--gold-t)}
 .fx-hbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:8px;align-items:center}
 .fx-htxt h2{font-size:52px;line-height:1;letter-spacing:-.03em;font-weight:600}
 .fx-htxt p{font-size:15px;margin-top:10px;color:rgba(26,19,6,.78)}
@@ -1831,20 +1822,20 @@ body:has(.fx-live) .bnav{display:none}
 .fx-hchips span{border:1.5px solid rgba(26,19,6,.32);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
 .fx-hacts{display:flex;gap:10px;flex-wrap:wrap}
 .btn.fx-dark{background:var(--gold-ink);color:#F5E8C8;border-color:var(--gold-ink);font-weight:600;min-height:52px;padding:0 22px;border-radius:999px;font-size:16px}
-.btn.fx-dark svg{color:var(--gold)}
+.btn.fx-dark svg{color:var(--gold-t)}
 .btn.fx-start{flex:1 1 220px;justify-content:space-between}
 .btn.fx-ghost{background:none;border:1.5px solid rgba(26,19,6,.4);color:var(--gold-ink);min-height:52px;padding:0 20px;border-radius:999px;font-weight:600}
 .fx-moves{gap:4px}
 .fx-moves .fx-ch{margin-bottom:6px}
 .fx-mrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;background:none;border:0;border-top:1px solid var(--line);padding:11px 2px;color:var(--ink);font:inherit;text-align:left;cursor:pointer;width:100%}
 .fx-mrow:first-of-type{border-top:0}
-.fx-mrow:hover .fx-mt b{color:var(--gold)}
-.fx-mc{min-width:34px;height:28px;border-radius:9px;background:var(--sunk);display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--gold);padding:0 6px}
+.fx-mrow:hover .fx-mt b{color:var(--gold-t)}
+.fx-mc{min-width:34px;height:28px;border-radius:9px;background:var(--sunk);display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--gold-t);padding:0 6px}
 .fx-mt{display:flex;flex-direction:column;min-width:0}
 .fx-mt b{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fx-mt small{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fx-ms{font-size:13px;color:var(--muted);white-space:nowrap}
-.fx-ok{color:var(--gold)}
+.fx-ok{color:var(--gold-t)}
 .fx-tb{width:58px;height:44px;border-radius:12px;background:var(--sunk);display:grid;place-items:center;overflow:hidden;padding:2px 4px}
 .fx-tb svg{max-height:40px}
 .fx-rec .mmap{max-width:220px;margin:0 auto}
@@ -1863,7 +1854,7 @@ body:has(.fx-live) .bnav{display:none}
 .fx-day.Partial i{background:color-mix(in srgb,var(--gold) 40%,var(--sunk));color:var(--ink)}
 .fx-day.Missed i,.fx-day.miss i{background:none;box-shadow:inset 0 0 0 1.5px var(--line);text-decoration:line-through}
 .fx-day.Moved i{background:none;box-shadow:inset 0 0 0 1.5px dashed var(--muted)}
-.fx-day.now i{box-shadow:0 0 0 2px var(--gold);color:var(--gold)}
+.fx-day.now i{box-shadow:0 0 0 2px var(--gold);color:var(--gold-t)}
 .fx-day.now.Done i{color:var(--gold-ink)}
 .fx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .fx-stat{gap:4px;padding:14px 15px}
@@ -1886,7 +1877,7 @@ body:has(.fx-live) .bnav{display:none}
 .fx-q{gap:12px}
 .fx-qh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .fx-qh>span:first-child{font-weight:600;font-size:16px}
-.fx-qh b{color:var(--gold);font-size:16px}
+.fx-qh b{color:var(--gold-t);font-size:16px}
 .fx-range{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--gold) var(--p),var(--sunk) var(--p));outline:none;padding:0;border:0}
 .fx-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ink);border:4px solid var(--gold);cursor:pointer}
 .fx-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--gold);cursor:pointer}
@@ -1921,12 +1912,12 @@ body:has(.fx-live) .bnav{display:none}
 .fx-demo .fig{max-width:430px;max-height:300px}
 .fx-demo.sm{padding:8px 10px;min-height:0;border-radius:16px;background:var(--sunk);border:0}
 .fx-demo.sm .fig{max-height:120px}
-.fx-pat{position:absolute;top:14px;left:16px;background:var(--sunk);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--gold)}
+.fx-pat{position:absolute;top:14px;left:16px;background:var(--sunk);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--gold-t)}
 .fx-mini{position:absolute;top:10px;right:12px;width:92px}
 .fx-dfoot{position:absolute;left:16px;right:16px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
 .fx-dfoot>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fx-link{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-weight:600;background:none;border:0;font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0;white-space:nowrap}
-.fx-link svg{color:var(--gold)}
+.fx-link svg{color:var(--gold-t)}
 .fx-vid{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
 .fx-off{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 .fx-off p{font-size:13px;color:var(--muted);text-align:center}
@@ -1939,7 +1930,7 @@ body:has(.fx-live) .bnav{display:none}
 .fx-rir{color:var(--muted);font-size:13.5px;margin-top:6px}
 .fx-prev{display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right}
 .fx-chip{display:inline-flex;align-items:center;gap:6px;background:var(--sunk);border-radius:999px;padding:5px 11px;font-size:13.5px}
-.fx-chip svg{color:var(--gold)}
+.fx-chip svg{color:var(--gold-t)}
 .fx-last{font-size:13px;color:var(--muted)}
 .fx-in{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px 16px;display:flex;flex-direction:column}
 .fx-row{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;padding:10px 0;flex-wrap:wrap}
@@ -1953,7 +1944,7 @@ body:has(.fx-live) .bnav{display:none}
 .fx-acts .btn{min-height:56px;border-radius:999px;font-size:17px;padding:0 24px;justify-content:center;flex:1 1 200px}
 .fx-hold{background:var(--card)}
 .fx-say{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--muted);font-style:italic;font-size:14px;text-align:center}
-.fx-say svg{flex:none;color:var(--gold)}
+.fx-say svg{flex:none;color:var(--gold-t)}
 .fx-more{border:1px solid var(--line);border-radius:16px;padding:10px 14px}
 .fx-more summary{cursor:pointer;color:var(--muted);font-size:14px}
 .fx-moreb{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
@@ -1962,7 +1953,7 @@ body:has(.fx-live) .bnav{display:none}
 .fx-ring{position:relative;width:min(260px,70vw);aspect-ratio:1}
 .fx-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .fx-ring .tr{fill:none;stroke:var(--sunk);stroke-width:12}
-.fx-ring .pg{fill:none;stroke:var(--gold);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.fx-ring .pg{fill:none;stroke:var(--gold-g);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .9s linear}
 .fx-rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .fx-rc b{font-size:60px;font-weight:600;letter-spacing:-.03em;line-height:1}
 .fx-rc small{color:var(--muted);font-size:14px}
@@ -2024,11 +2015,11 @@ body:has(.fx-live) .bnav{display:none}
 .fx-mus>div{display:flex;flex-direction:column;gap:2px}
 .fx-mus .fx-lbl+b{margin-bottom:8px;font-weight:600}
 .fx-how ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.5}
-.fx-how p b{color:var(--gold)}
+.fx-how p b{color:var(--gold-t)}
 .fx-opts table{width:100%;border-collapse:collapse;font-size:13.5px}
 .fx-opts th{font-weight:600;text-align:left;color:var(--muted);font-size:12px;padding:6px 6px 6px 0}
 .fx-opts td{padding:4px 4px 4px 0;vertical-align:top}
-.fx-opts tr.cur th{color:var(--gold)}
+.fx-opts tr.cur th{color:var(--gold-t)}
 .fx-opt{width:100%;text-align:left;background:var(--sunk);border:1px solid transparent;border-radius:12px;padding:8px 10px;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;line-height:1.35}
 .fx-opt.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--sunk))}
 .fx-hrow{display:grid;grid-template-columns:62px 34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}
@@ -2047,8 +2038,8 @@ body:has(.fx-live) .bnav{display:none}
 .fx-lvd b{color:var(--ink)}
 .fx-srow{display:grid;grid-template-columns:minmax(0,1fr) 84px auto;gap:12px;align-items:center;background:none;border:0;border-top:1px solid var(--line);padding:10px 2px;color:var(--ink);font:inherit;text-align:left;cursor:pointer;width:100%}
 .fx-spark{width:84px;height:26px}
-.fx-spark polyline{fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.fx-spark circle{fill:var(--gold)}
+.fx-spark polyline{fill:none;stroke:var(--gold-g);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fx-spark circle{fill:var(--gold-g)}
 .fx-sv{font-size:20px;font-weight:600;text-align:right;white-space:nowrap}
 .fx-sv small{font-size:12px;color:var(--muted);font-weight:500}
 .fx-tdays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -2096,7 +2087,7 @@ body:has(.fx-live) .bnav{display:none}
 .inner[data-app="frame"] .frc.Done{background:color-mix(in srgb,var(--gold) 30%,transparent)}
 .inner[data-app="frame"] .frc.now{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .inner[data-app="frame"] .frt thead th{background:var(--sunk)}
-.inner[data-app="frame"] .frchart path,.inner[data-app="frame"] .frchart polyline{stroke:var(--gold)}
+.inner[data-app="frame"] .frchart path,.inner[data-app="frame"] .frchart polyline{stroke:var(--gold-g)}
 
 /* phone */
 @media (max-width:999px){
@@ -2170,7 +2161,7 @@ body:has(.fx-live) .bnav{display:none}
 .fx-p0log .fx-q{display:flex;flex-direction:column;gap:6px;min-width:0}
 .fx-hero .fx-lbl{color:rgba(26,19,6,.68)}
 .fx-hero .fx-step{background:rgba(26,19,6,.12)}
-.fx-hero .fx-step button{background:var(--gold-ink);color:var(--gold)}
+.fx-hero .fx-step button{background:var(--gold-ink);color:var(--gold-t)}
 .fx-hero .fx-step b{color:var(--gold-ink)}
 .fx-hero .fx-step b small{color:rgba(26,19,6,.6)}
 .fx-hero input[type=text]{background:rgba(26,19,6,.1);border:1px solid rgba(26,19,6,.25);color:var(--gold-ink);border-radius:14px;min-height:48px;padding:0 14px;font:inherit;width:100%}
@@ -2196,19 +2187,19 @@ body:has(.fx-live) .bnav{display:none}
 .fx-wb i.red{background:linear-gradient(0deg,var(--lr) var(--h),var(--sunk) var(--h))}
 .fx-wb b{font-size:12px;font-weight:600;min-height:15px}
 .fx-wb small{font-size:11px;color:var(--muted);white-space:nowrap}
-.fx-wb.now small{color:var(--gold);font-weight:700}
+.fx-wb.now small{color:var(--gold-t);font-weight:700}
 .fx-wb.pre{opacity:.35}
 .fx-mst .fx-mlst{list-style:none;padding:0;margin:6px 0 4px;display:flex;flex-direction:column;gap:2px}
 .fx-mst .fx-mlst li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:5px 0;border-top:1px solid var(--line)}
 .fx-mst .fx-mlst li.past{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
-.fx-mst .fx-mlst li.next{color:var(--gold);font-weight:600}
+.fx-mst .fx-mlst li.next{color:var(--gold-t);font-weight:600}
 .fx-sub2{margin:12px 0 2px}
 .fx-plan .fx-pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:4px 0}
 .fx-plan .fx-pgrid>*{display:flex;flex-direction:column;gap:6px;background:var(--sunk);border-radius:14px;padding:10px 12px;min-width:0}
 .fx-plan .fx-pgrid input[type=date]{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;min-height:40px;padding:0 10px;font:inherit;color-scheme:dark;min-width:0;width:100%}
 .fx-plan .fx-pgrid .btn{align-self:flex-start}
 .fx-bchart{width:100%;height:auto;margin-top:6px}
-.fx-bchart rect{fill:var(--gold)}
+.fx-bchart rect{fill:var(--gold-g)}
 .fx-bchart rect.green{fill:var(--lg)}.fx-bchart rect.amber{fill:var(--la)}.fx-bchart rect.red{fill:var(--lr)}.fx-bchart rect.bnone{fill:var(--line)}
 .fx-bchart text{fill:var(--muted);font-size:11px;font-family:inherit}
 .fx-bchart .th{stroke:var(--line);stroke-dasharray:3 4}
@@ -2233,39 +2224,7 @@ body:has(.fx-live) .bnav{display:none}
 /* ---------- Business 0.6: the Planex look, light and dark (follows the theme) ----------
    Warm grey ground, soft cards, black primary buttons, small coloured tags. Mvuke is terracotta, Planties green.
    Overdue is red, and red is used for nothing else. */
-:root[data-bz]{
-  color-scheme:light;
-  --bg:#DDDBD7; --outer:#DDDBD7; --inner:#ECEAE6; --card:#F6F5F2; --surface:#F6F5F2; --solid:#F6F5F2; --field:#FFFFFF; --sunk:#E4E2DE;
-  --ink:#1B1B1B; --muted:#67645F; --line:rgba(27,27,27,.09); --pri:#151515; --on-pri:#FFFFFF; --accent:#151515; --on-accent:#FFFFFF;
-  --good:#2A6B43; --warn:#7E550C; --warn-bg:#F3E5C6; --danger:#A3302B; --lime:#151515; --lime-ink:#FFFFFF;
-  --c-biz:#151515; --on-ac:#FFFFFF;
-  --bz-hi:#FFFFFF; --bz-avi:#FFFFFF; --bz-track:#DCDAD5; --bz-mv:#A8613A; --bz-pl:#4C7C4A;
-  --tb-blue:#DEE5F6; --tf-blue:#33509A; --tb-green:#DCEEDF; --tf-green:#2A6B43; --tb-red:#F6DDDA; --tf-red:#A3302B;
-  --tb-amber:#F3E5C6; --tf-amber:#7E550C; --tb-grey:#E4E2DE; --tf-grey:#4F4C47;
-  --shadow:0 1px 2px rgba(27,27,27,.04),0 10px 24px -20px rgba(27,27,27,.28);
-}
-@media (prefers-color-scheme: dark){:root[data-bz]:not([data-theme="light"]){
-  color-scheme:dark;
-  --bg:#0A0A0B; --outer:#0A0A0B; --inner:#121214; --card:#19191C; --surface:#19191C; --solid:#19191C; --field:#202024; --sunk:#202024;
-  --ink:#EEEDE9; --muted:#A29F99; --line:rgba(238,237,233,.09); --pri:#EEEDE9; --on-pri:#121212; --accent:#EEEDE9; --on-accent:#121212;
-  --good:#98D6AE; --warn:#E9C887; --warn-bg:rgba(226,182,92,.16); --danger:#F4A79F; --lime:#EEEDE9; --lime-ink:#121212;
-  --c-biz:#EEEDE9; --on-ac:#121212;
-  --bz-hi:#2A2A2F; --bz-avi:#121212; --bz-track:#2D2D32; --bz-mv:#E0996B; --bz-pl:#8EC489;
-  --tb-blue:rgba(128,155,232,.16); --tf-blue:#AFC0F3; --tb-green:rgba(112,190,140,.15); --tf-green:#98D6AE; --tb-red:rgba(236,120,110,.17); --tf-red:#F4A79F;
-  --tb-amber:rgba(226,182,92,.16); --tf-amber:#E9C887; --tb-grey:rgba(238,237,233,.08); --tf-grey:#C6C3BD;
-  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 16px 34px -24px rgba(0,0,0,.9);
-}}
-:root[data-bz][data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#0A0A0B; --outer:#0A0A0B; --inner:#121214; --card:#19191C; --surface:#19191C; --solid:#19191C; --field:#202024; --sunk:#202024;
-  --ink:#EEEDE9; --muted:#A29F99; --line:rgba(238,237,233,.09); --pri:#EEEDE9; --on-pri:#121212; --accent:#EEEDE9; --on-accent:#121212;
-  --good:#98D6AE; --warn:#E9C887; --warn-bg:rgba(226,182,92,.16); --danger:#F4A79F; --lime:#EEEDE9; --lime-ink:#121212;
-  --c-biz:#EEEDE9; --on-ac:#121212;
-  --bz-hi:#2A2A2F; --bz-avi:#121212; --bz-track:#2D2D32; --bz-mv:#E0996B; --bz-pl:#8EC489;
-  --tb-blue:rgba(128,155,232,.16); --tf-blue:#AFC0F3; --tb-green:rgba(112,190,140,.15); --tf-green:#98D6AE; --tb-red:rgba(236,120,110,.17); --tf-red:#F4A79F;
-  --tb-amber:rgba(226,182,92,.16); --tf-amber:#E9C887; --tb-grey:rgba(238,237,233,.08); --tf-grey:#C6C3BD;
-  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 16px 34px -24px rgba(0,0,0,.9);
-}
+/* 0.7: the Planex tokens moved to px.css, for all of HAMWE 2. */
 body:has(.inner[data-app="biz"]){background:var(--outer)}
 @media (min-width:900px){.inner[data-app="biz"]{background:var(--inner)}}
 .inner[data-app="biz"] .tabs button[aria-current="page"],.inner[data-app="biz"] ~ .bnav button[aria-current="page"]{background:var(--pri);color:var(--on-pri)}
@@ -2685,6 +2644,335 @@ button.bz-tlr:hover{background:var(--bz-hi);border-radius:10px}
   .bz-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
   .bz-chip{flex:none}
 }
+/* ===================== HAMWE 2 · Planex, everywhere (0.7) =====================
+   Grill, 4 Dec 2026: the Planex look of Business 0.6 becomes the look of all of HAMWE 2, THE FRAME included.
+   Warm grey and white cards by day, near-black by night (follows the theme). Black is the command center's colour;
+   inside an app, its own colour fills the active tab and the main buttons. Red, amber, green and blue mean status only.
+   This file is loaded last: it sets every token the older stylesheets read, and reshapes their controls. */
+
+/* ---- tokens: light ---- */
+:root{
+  color-scheme:light;
+  --bg:#DDDBD7; --outer:#DDDBD7; --inner:#ECEAE6; --card:#F6F5F2; --surface:#F6F5F2; --solid:#F6F5F2; --field:#FFFFFF; --sunk:#E4E2DE;
+  --ink:#1B1B1B; --muted:#67645F; --line:rgba(27,27,27,.09); --pri:#151515; --on-pri:#FFFFFF; --accent:#151515; --on-accent:#FFFFFF;
+  --good:#2A6B43; --warn:#7E550C; --warn-bg:#F3E5C6; --danger:#A3302B;
+  --lime:#151515; --lime-ink:#FFFFFF; --brief:#FFFFFF; --brief-ink:#1B1B1B; --brief-muted:#67645F; --hatch:#D3D0CA;
+  --sh2:#4F4C47; --sh3:#7A7671; --sh4:#A29E98; --sh5:#C2BFB9; --sh6:#D6D3CD;
+  --shadow:0 1px 2px rgba(27,27,27,.04),0 10px 24px -20px rgba(27,27,27,.28);
+  --bz-hi:#FFFFFF; --bz-avi:#FFFFFF; --bz-track:#DCDAD5; --bz-mv:#A8613A; --bz-pl:#4C7C4A;
+  --tb-blue:#DEE5F6; --tf-blue:#33509A; --tb-green:#DCEEDF; --tf-green:#2A6B43; --tb-red:#F6DDDA; --tf-red:#A3302B;
+  --tb-amber:#F3E5C6; --tf-amber:#7E550C; --tb-grey:#E4E2DE; --tf-grey:#4F4C47;
+  /* the apps: a = fill, on = text on the fill, t = the colour as text */
+  --a-cc:#151515; --on-cc:#FFFFFF; --t-cc:#151515;
+  --a-sw:#007ACC; --on-sw:#FFFFFF; --t-sw:#0065A9;
+  --a-str:#B04F2B; --on-str:#FFFFFF; --t-str:#A0461F;
+  --a-ai:#7454D2; --on-ai:#FFFFFF; --t-ai:#6A48C9;
+  --a-ent:#0B6B60; --on-ent:#FFFFFF; --t-ent:#0B6B60;
+  --a-frame:#D8AC4E; --on-frame:#1A1306; --t-frame:#8A6413; --g-frame:#B8861F; --fr-body:#D6D3CD;
+  --a-biz:#151515; --on-biz:#FFFFFF; --t-biz:#151515;
+  --a-rev:#8C8984; --a-build:#007ACC;
+  --c-sw:var(--a-sw); --c-str:var(--a-str); --c-ai:var(--a-ai); --c-ent:var(--a-ent); --c-frame:var(--a-frame); --c-biz:var(--a-biz); --c-rev:var(--a-rev); --c-build:var(--a-build);
+  --ac:var(--ink); --on-ac:var(--on-pri); --ac-t:var(--ink);
+  --r:22px;
+}
+/* ---- tokens: dark ---- */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#0A0A0B; --outer:#0A0A0B; --inner:#121214; --card:#19191C; --surface:#19191C; --solid:#19191C; --field:#202024; --sunk:#202024;
+  --ink:#EEEDE9; --muted:#A29F99; --line:rgba(238,237,233,.09); --pri:#EEEDE9; --on-pri:#121212; --accent:#EEEDE9; --on-accent:#121212;
+  --good:#98D6AE; --warn:#E9C887; --warn-bg:rgba(226,182,92,.16); --danger:#F4A79F;
+  --lime:#EEEDE9; --lime-ink:#121212; --brief:#202024; --brief-ink:#EEEDE9; --brief-muted:#A29F99; --hatch:#34343A;
+  --sh2:#C6C3BD; --sh3:#9C9993; --sh4:#77746F; --sh5:#56544F; --sh6:#3A3936;
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 16px 34px -24px rgba(0,0,0,.9);
+  --bz-hi:#2A2A2F; --bz-avi:#121212; --bz-track:#2D2D32; --bz-mv:#E0996B; --bz-pl:#8EC489;
+  --tb-blue:rgba(128,155,232,.16); --tf-blue:#AFC0F3; --tb-green:rgba(112,190,140,.15); --tf-green:#98D6AE; --tb-red:rgba(236,120,110,.17); --tf-red:#F4A79F;
+  --tb-amber:rgba(226,182,92,.16); --tf-amber:#E9C887; --tb-grey:rgba(238,237,233,.08); --tf-grey:#C6C3BD;
+  --a-cc:#EEEDE9; --on-cc:#121212; --t-cc:#EEEDE9;
+  --a-sw:#1F9CF0; --on-sw:#04121F; --t-sw:#4FB3F6;
+  --a-str:#EF9E7A; --on-str:#2A1308; --t-str:#F3AA88;
+  --a-ai:#B9A4FF; --on-ai:#1A1036; --t-ai:#C4B2FF;
+  --a-ent:#6CCFBE; --on-ent:#06241F; --t-ent:#79D8C8;
+  --a-frame:#E0B85E; --on-frame:#1A1306; --t-frame:#E6C273; --g-frame:#E0B85E; --fr-body:#2B2A27;
+  --a-biz:#EEEDE9; --on-biz:#121212; --t-biz:#EEEDE9;
+  --a-rev:#77746F; --a-build:#1F9CF0;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0A0A0B; --outer:#0A0A0B; --inner:#121214; --card:#19191C; --surface:#19191C; --solid:#19191C; --field:#202024; --sunk:#202024;
+  --ink:#EEEDE9; --muted:#A29F99; --line:rgba(238,237,233,.09); --pri:#EEEDE9; --on-pri:#121212; --accent:#EEEDE9; --on-accent:#121212;
+  --good:#98D6AE; --warn:#E9C887; --warn-bg:rgba(226,182,92,.16); --danger:#F4A79F;
+  --lime:#EEEDE9; --lime-ink:#121212; --brief:#202024; --brief-ink:#EEEDE9; --brief-muted:#A29F99; --hatch:#34343A;
+  --sh2:#C6C3BD; --sh3:#9C9993; --sh4:#77746F; --sh5:#56544F; --sh6:#3A3936;
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 16px 34px -24px rgba(0,0,0,.9);
+  --bz-hi:#2A2A2F; --bz-avi:#121212; --bz-track:#2D2D32; --bz-mv:#E0996B; --bz-pl:#8EC489;
+  --tb-blue:rgba(128,155,232,.16); --tf-blue:#AFC0F3; --tb-green:rgba(112,190,140,.15); --tf-green:#98D6AE; --tb-red:rgba(236,120,110,.17); --tf-red:#F4A79F;
+  --tb-amber:rgba(226,182,92,.16); --tf-amber:#E9C887; --tb-grey:rgba(238,237,233,.08); --tf-grey:#C6C3BD;
+  --a-cc:#EEEDE9; --on-cc:#121212; --t-cc:#EEEDE9;
+  --a-sw:#1F9CF0; --on-sw:#04121F; --t-sw:#4FB3F6;
+  --a-str:#EF9E7A; --on-str:#2A1308; --t-str:#F3AA88;
+  --a-ai:#B9A4FF; --on-ai:#1A1036; --t-ai:#C4B2FF;
+  --a-ent:#6CCFBE; --on-ent:#06241F; --t-ent:#79D8C8;
+  --a-frame:#E0B85E; --on-frame:#1A1306; --t-frame:#E6C273; --g-frame:#E0B85E; --fr-body:#2B2A27;
+  --a-biz:#EEEDE9; --on-biz:#121212; --t-biz:#EEEDE9;
+  --a-rev:#77746F; --a-build:#1F9CF0;
+}
+/* Apps keep their own colours on the command center too (0.2 drew them in shades of ink there). */
+.inner[data-app="cc"],#attn,.inner:not([data-app="cc"]){--c-sw:var(--a-sw);--c-str:var(--a-str);--c-ai:var(--a-ai);--c-ent:var(--a-ent);--c-frame:var(--a-frame);--c-biz:var(--a-biz);--c-rev:var(--a-rev);--c-build:var(--a-build)}
+.inner[data-app="cc"],#attn{--accent:var(--ink)}
+/* Inside an app, the app's colour is the accent: active tab, main buttons, highlights. */
+.inner:not([data-app="cc"]){--accent:var(--ac);--lime:var(--ac);--lime-ink:var(--on-ac)}
+body,.inner,.inner:not([data-app="cc"]){background-image:none}
+body,body:has(.inner:not([data-app="cc"])){background:var(--outer)}
+@media (min-width:900px){.inner,.inner:not([data-app="cc"]){background:var(--inner)}}
+::selection{background:color-mix(in srgb,var(--ac) 22%,transparent);color:inherit}
+
+/* ---- type and heads ---- */
+h1,h2,h3{letter-spacing:-.01em}
+.head2 h1,.th-text h2{font-size:32px;font-weight:400;letter-spacing:-.01em}
+.illu,.today-head .sk{display:none}
+
+/* ---- surfaces and controls ---- */
+.card{border-radius:22px}
+.folder{border-radius:24px}
+.btn{border-radius:12px}
+.btn.sm{border-radius:10px}
+.btn.lg,.btn.go{border-radius:14px}
+.btn.pri,.btn.lime{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
+.inner:not([data-app="cc"]) .btn.pri,.inner:not([data-app="cc"]) .btn.lime,.inner:not([data-app="cc"]) .btn.go{background:var(--ac);border-color:var(--ac);color:var(--on-ac)}
+.btn.go{background:var(--pri);border-color:var(--pri);color:var(--on-pri);padding:6px 6px 6px 18px}
+.btn.go .gi{background:color-mix(in srgb,currentColor 18%,transparent);color:inherit;border-radius:10px}
+.tag{border-radius:7px}
+.tag.sug{background:var(--ac);color:var(--on-ac)}
+.inner[data-app="cc"] .tag.sug{background:var(--pri);color:var(--on-pri)}
+.tag.good{background:var(--tb-green);color:var(--tf-green)}
+.tag.warn{background:var(--tb-amber);color:var(--tf-amber)}
+.badge{background:var(--tf-red);color:#FFFFFF}
+.seg{border-radius:12px}
+.seg button{border-radius:9px}
+.chiprow button{border-radius:12px}
+.brief{border:1px solid var(--line);box-shadow:var(--shadow)}
+.brief .bh .bl{color:var(--ac-t)}
+.brief .bn{background:var(--sunk)}
+.brief .btn.ghost{border-color:var(--line);color:var(--ink)}
+.brief .seg{background:var(--sunk)}
+.brief .seg button[aria-pressed="true"]{background:var(--ac);color:var(--on-ac)}
+.daybars .db.now .tk i{background:var(--ac)}
+.pill .live{background:var(--tf-red);box-shadow:0 0 0 3px color-mix(in srgb,var(--tf-red) 30%,transparent)}
+dialog{border-radius:22px}
+input[type=text],input[type=number],input[type=date],input[type=search],select,textarea{border-radius:10px}
+
+/* ---- the shell ---- */
+.rbrand[aria-current="page"] i svg{box-shadow:0 0 0 2px var(--outer),0 0 0 3.5px var(--ink)}
+.ritem[data-app="sw"]{--rc:var(--a-sw);--ro:var(--on-sw)}.ritem[data-app="str"]{--rc:var(--a-str);--ro:var(--on-str)}
+.ritem[data-app="ai"]{--rc:var(--a-ai);--ro:var(--on-ai)}.ritem[data-app="ent"]{--rc:var(--a-ent);--ro:var(--on-ent)}
+.ritem[data-app="frame"]{--rc:var(--a-frame);--ro:var(--on-frame)}.ritem[data-app="biz"]{--rc:var(--a-biz);--ro:var(--on-biz)}
+.ritem .rico .ring .pg,.ritem[aria-current="page"] .rico .ring .pg{stroke:var(--rc,var(--ink))}
+.ritem .rico{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.ritem .rico > svg:not(.ring){position:relative}
+.ritem[aria-current="page"] .rico{background:var(--rc);color:var(--ro);box-shadow:0 0 0 4px var(--outer),0 0 0 5px var(--line)}
+@media (min-width:900px){.app .rail .ritem[aria-current="page"] .rico{box-shadow:none}}
+.ritem[aria-current="page"] .rico .ring{opacity:0}
+.appchip svg{color:var(--ac-t)}
+.inner:not([data-app="cc"]) .appchip > svg{background:var(--ac);color:var(--on-ac);border-radius:50%;padding:4px;width:26px;height:26px;box-sizing:border-box;margin-left:-6px}
+.tabs button[aria-current="page"],.inner[data-app="cc"] .tabs button[aria-current="page"]{background:var(--pri);color:var(--on-pri)}
+.inner:not([data-app="cc"]) .tabs button[aria-current="page"],.inner:not([data-app="cc"]) ~ .bnav button[aria-current="page"]{background:var(--ac);color:var(--on-ac)}
+.wkmeta{box-shadow:none}
+.top .ibtn,.top .pill{box-shadow:none}
+
+/* ---- the command center and study Homes: Planex pages wide on big screens ---- */
+main[data-view]:has(.px-page){max-width:2200px}
+.px-page{display:flex;flex-direction:column;gap:16px;width:100%;margin:0 auto;min-width:0;font-size:14px}
+.px-page button{font:inherit;color:inherit}
+
+/* today's agenda: the day as a route */
+.px-agenda{padding:18px 22px}
+.px-agw{display:flex;align-items:stretch;gap:22px;min-width:0}
+.px-agh{display:flex;flex-direction:column;gap:6px;flex:0 0 200px;padding-right:22px;border-right:1px solid var(--line)}
+.px-agh b{font-size:26px;font-weight:400;letter-spacing:-.01em}
+.px-agh small{font-size:12.5px;color:var(--muted);line-height:1.4}
+.px-route{list-style:none;margin:0;padding:0;display:flex;flex:1;min-width:0;gap:0}
+.px-step{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;position:relative;padding-right:14px}
+.px-step.done{opacity:.6}
+.px-step::after{content:"";position:absolute;top:12px;left:30px;right:6px;height:2px;background:var(--bz-track)}
+.px-step.done::after{background:var(--ink)}
+.px-step:last-child::after{display:none}
+.px-node{display:flex;align-items:center;gap:8px}
+.px-node > i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;z-index:1;box-sizing:border-box;background:var(--card);border:2px solid var(--sc,var(--ink));color:#FFFFFF}
+.px-step.done .px-node > i{background:var(--sc,var(--ink));border-color:var(--sc,var(--ink));color:var(--card)}
+.px-step.now .px-node > i{background:var(--pri);border-color:var(--pri);color:var(--on-pri);box-shadow:0 0 0 5px color-mix(in srgb,var(--pri) 14%,transparent)}
+.px-node > i svg{width:13px;height:13px}
+.px-node small{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.px-step .px-app{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.px-step .px-app i{width:7px;height:7px;border-radius:50%;background:var(--sc,var(--ink))}
+.px-step > b{font-size:13.5px;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.px-step.done > b{text-decoration:line-through}
+.px-step > small{font-size:12px;color:var(--muted)}
+.px-step .bz-btn{align-self:flex-start;margin-top:2px}
+.px-step .px-skip{background:none;border:0;padding:0;font-size:12px;color:var(--muted);cursor:pointer;align-self:flex-start;text-decoration:underline;text-underline-offset:2px}
+@container (max-width:900px){
+  .px-agw{flex-direction:column}
+  .px-agh{flex:none;border-right:0;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:12px}
+  .px-route{flex-direction:column}
+  .px-step{display:grid;grid-template-columns:26px minmax(0,1fr) auto;column-gap:12px;row-gap:2px;padding:0 0 14px}
+  .px-step::after{top:28px;bottom:0;left:12px;right:auto;width:2px;height:auto}
+  .px-step .px-node{grid-row:1 / span 3;align-self:start}
+  .px-step .px-node small{display:none}
+  .px-step > b,.px-step > small,.px-step .px-app{grid-column:2}
+  .px-step .bz-btn,.px-step .px-skip{grid-column:3;grid-row:1;margin:0}
+}
+
+/* the apps table */
+.px-atab{--cols:minmax(190px,1.5fr) minmax(100px,.8fr) minmax(140px,1fr) minmax(160px,1.4fr) 104px 32px}
+.px-an{display:flex;gap:10px;align-items:center;min-width:0}
+.px-an > span:last-child{display:flex;flex-direction:column;min-width:0}
+.px-an b{font-weight:500;font-size:14px}
+.px-an small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.px-chip{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--sc);color:var(--so)}
+.px-chip svg{width:15px;height:15px}
+.px-wk{display:flex;align-items:center;gap:8px}
+.px-wk small{font-size:12px;color:var(--muted);white-space:nowrap}
+.px-go{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:none;cursor:pointer;padding:0}
+.px-go svg{width:14px;height:14px}
+.bz-bar.sc i{background:var(--sc)}
+@container (max-width:880px){.px-atab{--cols:minmax(170px,1.5fr) minmax(90px,.8fr) minmax(120px,1fr) 100px 32px}.px-atab > * > :nth-child(4){display:none}}
+@container (max-width:600px){
+  .px-atab .bz-th{display:none}
+  .px-atab .bz-tr{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+  .px-atab .bz-tr > :nth-child(2),.px-atab .bz-tr > :nth-child(3){grid-column:1 / 3}
+  .px-atab .bz-tr > :nth-child(6){display:none}
+}
+.px-keys{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.px-keys li{display:flex;flex-direction:column;gap:5px}
+.px-keys li > span{display:flex;justify-content:space-between;font-size:13px;gap:8px}
+.px-keys small{color:var(--muted)}
+.px-wkg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center}
+@container (max-width:620px){.px-wkg{grid-template-columns:minmax(0,1fr)}}
+.px-svg .f-sw{fill:var(--a-sw)}.px-svg .f-str{fill:var(--a-str)}.px-svg .f-ai{fill:var(--a-ai)}.px-svg .f-ent{fill:var(--a-ent)}.px-svg .f-rev{fill:var(--a-rev)}.px-svg .f-ac{fill:var(--ac)}
+.px-svg .tgt{stroke:var(--ink);stroke-dasharray:4 4;opacity:.5}
+.bz-leg i.f-sw{background:var(--a-sw)}.bz-leg i.f-str{background:var(--a-str)}.bz-leg i.f-ai{background:var(--a-ai)}.bz-leg i.f-ent{background:var(--a-ent)}.bz-leg i.f-rev{background:var(--a-rev)}.bz-leg i.f-ac{background:var(--ac)}
+.bz-dot.d-sw{background:var(--a-sw)}.bz-dot.d-str{background:var(--a-str)}.bz-dot.d-ai{background:var(--a-ai)}.bz-dot.d-ent{background:var(--a-ent)}.bz-dot.d-frame{background:var(--a-frame)}.bz-dot.d-biz{background:var(--a-biz)}.bz-dot.d-rev{background:var(--a-rev)}.bz-dot.d-ink{background:var(--ink)}
+.bz-cd i.sw{background:var(--a-sw)}.bz-cd i.str{background:var(--a-str)}.bz-cd i.ai{background:var(--a-ai)}.bz-cd i.ent{background:var(--a-ent)}.bz-cd i.frame{background:var(--g-frame)}.bz-cd i.biz{background:var(--a-biz)}.bz-cd i.ac{background:var(--ac)}.bz-cd i.green{background:var(--tf-green)}
+.bz-cd.now i{background:currentColor!important}
+.inner:not([data-app="cc"]) .bz-cd.now{background:var(--ac);color:var(--on-ac)}
+.px-revs{list-style:none;margin:0;padding:0}
+.px-revs li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.px-revs li:first-child{border-top:0;padding-top:0}
+.px-revs .ri{width:34px;height:34px;border-radius:10px;background:var(--sunk);display:grid;place-items:center}
+.px-revs .ri svg{width:16px;height:16px}
+.px-revs b{display:block;font-size:13.5px;font-weight:500}
+.px-revs small{font-size:12px;color:var(--muted)}
+.px-revs em{font-style:normal;font-size:20px;font-variant-numeric:tabular-nums}
+.px-revs button.rl{background:none;border:0;padding:0;text-align:left;cursor:pointer;min-width:0}
+.px-wide{width:100%;justify-content:center}
+.inner:not([data-app="cc"]) .bz-btn.pri{background:var(--ac);border-color:var(--ac);color:var(--on-ac)}
+.inner:not([data-app="cc"]) .bz-gtabs button[aria-pressed="true"]{background:var(--ac);color:var(--on-ac)}
+
+/* a study app's Home */
+.px-top{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:1100px){.px-top{grid-template-columns:minmax(0,1.2fr) minmax(0,2.8fr)}}
+.px-top .bz-tiles{align-content:stretch}
+.px-res{background:var(--bz-hi);gap:12px}
+.px-res .px-rh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.px-res code{font-size:13px;color:var(--ac-t);font-weight:600;font-family:var(--font)}
+.px-res h2{margin:0;font-size:20px;font-weight:500;line-height:1.3}
+.px-seg{display:flex;gap:4px}
+.px-seg i{flex:1;height:6px;border-radius:3px;background:var(--bz-track)}
+.px-seg i.dn{background:var(--ac)}
+.px-seg i.cur{background:color-mix(in srgb,var(--ac) 35%,var(--bz-track))}
+.px-res small{font-size:12.5px;color:var(--muted)}
+.px-ltab{--cols:118px minmax(0,2.2fr) 104px minmax(110px,.9fr) 52px 96px}
+.px-ltab .px-code{font-size:12.5px;color:var(--ac-t);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.px-ltab .px-lt{background:none;border:0;padding:0;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.px-ltab .px-lt:hover{text-decoration:underline}
+.px-ltab small{font-size:12.5px;color:var(--muted)}
+.px-ltab .bz-tr.cur{background:color-mix(in srgb,var(--ac) 7%,transparent);border-radius:12px}
+@container (max-width:640px){.px-ltab{--cols:minmax(0,2.2fr) 100px minmax(90px,.9fr)}.px-ltab > * > :nth-child(1),.px-ltab > * > :nth-child(5),.px-ltab > * > :nth-child(6){display:none}}
+@container (max-width:480px){.px-ltab .bz-th{display:none}.px-ltab .bz-tr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.px-ltab .bz-tr > :nth-child(4){grid-column:1 / 3}}
+.px-mstack{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--bz-track)}
+.px-mstack i{display:block;height:100%}
+.px-mleg{list-style:none;margin:0;padding:0}
+.px-mleg li{display:flex;justify-content:space-between;font-size:13px;padding:5px 0}
+.px-mleg li span{display:inline-flex;gap:8px;align-items:center}
+.px-mleg li span i{width:10px;height:10px;border-radius:3px}
+.px-sc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+.px-sc small{display:block;font-size:12px;color:var(--muted)}
+.px-prac .ri{background:color-mix(in srgb,var(--ac) 14%,var(--card));color:var(--ac-t)}
+.px-ship{display:flex;flex-direction:column;gap:6px;padding:9px 0;border-top:1px solid var(--line)}
+.px-ship:first-of-type{border-top:0;padding-top:0}
+.px-ship > span{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px}
+.px-ship small{font-size:12px;color:var(--muted)}
+.bz-bar.ac i{background:var(--ac)}
+@media (max-width:1100px){.px-top .bz-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){
+  .px-top .bz-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .px-top .bz-tiles > :last-child{grid-column:1 / 3}
+}
+
+/* THE FRAME on Planex: wide pages, the way back as a route, light-coloured tiles and calendar dots */
+main[data-view]:has(.fx-page){max-width:2200px}
+.fx-page{max-width:none}
+.px-way .px-node > i{width:auto;min-width:30px;height:26px;padding:0 8px;border-radius:13px;font-size:11.5px;font-weight:600;font-style:normal;color:var(--muted);background:var(--card);border-color:var(--bz-track)}
+.px-way .px-step.done .px-node > i{background:var(--g-frame);border-color:var(--g-frame);color:var(--on-frame)}
+.px-way .px-step.now .px-node > i{background:var(--a-frame);border-color:var(--a-frame);color:var(--on-frame);box-shadow:0 0 0 5px color-mix(in srgb,var(--a-frame) 22%,transparent)}
+.px-way .px-step::after{left:46px}
+.px-way .px-step > b{-webkit-line-clamp:1}
+@container (max-width:900px){.px-way .px-step{grid-template-columns:56px minmax(0,1fr) auto}.px-way .px-step .px-node{justify-content:center}.px-way .px-step::after{left:27px}}
+.bz-tile b.green{color:var(--tf-green)}.bz-tile b.amber{color:var(--tf-amber)}
+.bz-cd i.amber{background:var(--tf-amber)}.bz-cd i.red{background:var(--tf-red)}
+.bz-key i.green{background:var(--tf-green)}.bz-key i.red{background:var(--tf-red)}
+.px-agenda .px-node small{background:var(--card);padding:0 6px 0 4px;position:relative;z-index:1}
+.px-top{align-items:start}
+.px-ltab{--cols:96px minmax(0,2.2fr) 96px minmax(100px,.8fr) 56px 52px}
+.px-ltab .bz-pp small{white-space:nowrap}
+/* the command center practice card: a soft grey, not the old lime mix */
+.inner[data-app="cc"] .lt-tint{background:color-mix(in srgb,var(--ink) 7%,var(--card))}
+
+/* ---- the Calendar page (0.7): the top bar's calendar button opens it ---- */
+.pxc{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:16px;align-items:start}
+.pxc-f{display:flex;flex-wrap:wrap;width:fit-content;margin:0 0 14px;max-width:100%}
+.pxc-page .bz-hr>*{flex:none}
+@media (max-width:760px){.pxc-f{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:auto}.pxc-f button{flex:none}.pxc-f::-webkit-scrollbar{display:none}}
+.pxc-dot{display:inline-block;width:10px;height:10px;border-radius:99px;background:var(--sc,var(--muted));flex:none}
+.pxc-f .pxc-dot{width:8px;height:8px}
+.pxc-dot.s-plan{background:transparent;box-shadow:inset 0 0 0 2px var(--sc,var(--muted))}
+.pxc-dot.s-late{background:var(--tf-red)}
+.pxc-dot.s-gate{border-radius:2px;transform:rotate(45deg) scale(.85)}
+.pxc-m{container-type:inline-size;padding:14px}
+.pxc-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.pxc-wd span{font-size:11.5px;color:var(--muted);padding:0 8px 6px;text-transform:uppercase;letter-spacing:.06em}
+.pxc-d{border:0;font:inherit;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:4px;min-height:108px;padding:6px;border-radius:10px;background:var(--inner);cursor:pointer;min-width:0;overflow:hidden}
+.pxc-d:hover{background:color-mix(in srgb,var(--ink) 5%,var(--inner))}
+.pxc-d:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.pxc-d.out{background:transparent;color:var(--muted);opacity:.55}
+.pxc-d.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.pxc-n{font-size:12.5px;font-weight:600;width:24px;height:24px;display:grid;place-items:center;border-radius:99px;flex:none}
+.pxc-d.past .pxc-n{color:var(--muted);font-weight:500}
+.pxc-d.now .pxc-n{background:var(--ink);color:var(--card)}
+.pxc-evs{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pxc-ev{display:block;font-size:11.5px;line-height:1.3;padding:2px 6px 2px 7px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--ink);background:color-mix(in srgb,var(--sc,var(--muted)) 15%,var(--card));box-shadow:inset 2px 0 0 var(--sc,var(--muted))}
+.pxc-ev.s-plan{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc,var(--muted)) 45%,transparent);color:var(--muted)}
+.pxc-ev.s-due{background:color-mix(in srgb,var(--sc,var(--muted)) 7%,var(--card))}
+.pxc-ev.s-gate{background:var(--sc,var(--ink));color:var(--so,var(--card));box-shadow:none;font-weight:600}
+.pxc-ev.s-late{background:color-mix(in srgb,var(--tf-red) 12%,var(--card));box-shadow:inset 2px 0 0 var(--tf-red);color:var(--tf-red)}
+.pxc-more{font-size:11px;color:var(--muted);padding-left:7px}
+.pxc-dots{display:none;gap:3px;justify-content:center;margin-top:auto}
+.pxc-dots i{width:6px;height:6px;border-radius:99px;background:var(--sc)}
+.pxc-dots i.s-plan{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sc)}
+.pxc-dots i.s-late{background:var(--tf-red)}
+@container (max-width:640px){.pxc-evs{display:none}.pxc-dots{display:flex}.pxc-d{min-height:54px;align-items:center;padding:4px 2px}.pxc-wd span{padding:0 0 6px;text-align:center;letter-spacing:0}}
+.pxc-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12px;color:var(--muted)}
+.pxc-key span{display:inline-flex;align-items:center;gap:6px}
+.pxc-key .pxc-ev{width:18px;height:10px;padding:0;--sc:var(--muted);--so:var(--card)}
+.pxc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pxc-list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pxc-list li:first-child{border-top:0}
+.pxc-list li.pxc-none{display:block}
+.pxc-list b{display:block;font-weight:500;font-size:14px;line-height:1.3}
+.pxc-list small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.pxc-list li.late b{color:var(--tf-red)}
+.pxc-lk{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.pxc-lk:hover{text-decoration:underline}
+@media (max-width:1100px){.pxc{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -2705,7 +2993,7 @@ button.bz-tlr:hover{background:var(--bz-hi);border-radius:10px}
 "use strict";
 /* HAMWE 2: the mini-apps version of HAMWE. Six apps report to one command center.
    build.py assembles this file and the rest of source/src into one offline index.html. */
-const VERSION = "0.6.1";
+const VERSION = "0.7";
 /* HAMWE 2 keeps its own storage, so it can share a GitHub Pages address with HAMWE 1,
    which uses the IndexedDB "unity" and the localStorage prefix "unity.". */
 const STORE = { db: "hamwe2", state: "hamwe2.state", k: "hamwe2.k." };
@@ -3204,9 +3492,11 @@ function railLine(a, r) {
 function renderNav() {
   const a = ctx(), sec = curSec(), cur = ' aria-current="page"', parked = S.ideas.filter(i => i.st === "parked").length;
   const st = weekStatus(monday(todayIso())), goal = st.plan.goal, pct = goal ? Math.min(100, st.mins / (goal * 60) * 100) : 0;
-  const inner = $("#inner"); inner.dataset.app = a ? a.id : "cc"; document.documentElement.style.setProperty("--ac", a ? `var(--c-${a.id})` : "var(--ink)");
-  const fr = !!a && a.id === "frame", bz = !!a && a.id === "biz"; document.documentElement.toggleAttribute("data-fr", fr); document.documentElement.toggleAttribute("data-bz", bz);   // 0.6: Business wears the Planex look, light or dark
-  for (const m of document.querySelectorAll('meta[name="theme-color"]')) { if (!m.dataset.c) m.dataset.c = m.content; m.content = fr ? "#09090A" : bz ? (/dark/.test(m.media || "") ? "#0A0A0B" : "#DDDBD7") : m.dataset.c; }   // 0.4: THE FRAME is dark on every page
+  const inner = $("#inner"), R = document.documentElement, k = a ? a.id : "cc"; inner.dataset.app = k;
+  /* 0.7: Planex everywhere. The open app's colour: --ac fills, --on-ac is text on it, --ac-t is the colour as text. */
+  R.style.setProperty("--ac", `var(--a-${k})`); R.style.setProperty("--on-ac", `var(--on-${k})`); R.style.setProperty("--ac-t", `var(--t-${k})`);
+  R.toggleAttribute("data-fr", k === "frame"); R.toggleAttribute("data-bz", k === "biz");
+  for (const m of document.querySelectorAll('meta[name="theme-color"]')) { const dk = S.settings.theme === "dark" || (S.settings.theme !== "light" && /dark/.test(m.media || "")); m.content = dk ? "#0A0A0B" : "#DDDBD7"; }
   $("#rail").innerHTML = `<button class="rbrand" data-act="view" data-v="home" aria-label="Command center"${a ? "" : cur}><i>${wmark("wmR")}</i><b>HAMWE 2</b></button>` +
     APPS.map(x => { const r = st.rows.find(y => y.tr.id === x.id), p = railPct(x, r), C = 2 * Math.PI * 23;
       return (x.id === "frame" ? `<span class="rsep" role="separator"></span>` : "") + `<button class="ritem" data-act="app" data-app="${x.id}" aria-label="${esc(x.name)}"${a && a.id === x.id ? cur : ""}><span class="rico"><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle class="tr" cx="26" cy="26" r="23"></circle><circle class="pg" cx="26" cy="26" r="23" stroke-dasharray="${(p * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 26 26)"></circle></svg>${ico(x.icon)}</span><span class="rlbl">${esc(x.name)}<small class="num">${railLine(x, r)}</small></span></button>`; }).join("");
@@ -3224,6 +3514,7 @@ function renderNav() {
   $("#topmeta").innerHTML = (S.timer ? `<button class="pill" data-act="to-timer" aria-label="Session running, open it"><i class="live"></i><span id="clock2">00:00</span></button>` : (S.rt && S.view !== "read" ? `<button class="pill" data-act="read-item" data-it="${esc(S.rt.it)}" aria-label="Reading paused, back to the lesson" title="Reading paused. Back to the lesson">${ico("read", 15)}<span>${rtText()}</span></button>` : "")) +
     hoursPill + (a ? "" : (n => `<button class="ibtn" data-act="attn" aria-label="Needs attention${n ? ": " + n : ""}" title="Needs attention"${UI.attn ? cur : ""}>${ico("bell")}${n ? `<span class="badge">${n}</span>` : ""}</button>`)(attention().length + nudges().length)) +
     `<button class="ibtn" data-act="quick-idea" aria-label="Park an idea" title="Park an idea">${ico("plus")}</button>
+    <button class="ibtn" data-act="cal-open" aria-label="Calendar" title="Calendar"${S.view === "cal" ? cur : ""}>${ico("pxcal")}</button>
     <button class="ibtn" data-act="theme" aria-label="Switch theme" title="Theme: ${esc(S.settings.theme || "auto")}">${ico("theme")}</button>
     <button class="ibtn" data-act="view" data-v="more" aria-label="Settings and backup" title="Settings and backup"${S.view === "more" ? cur : ""}>${ico("more")}</button>`;
 }
@@ -3233,7 +3524,7 @@ function appHead(a, title, lede, right) {
 }
 function viewApp() { const a = appOf(S.planTrack); return a ? a.view(appSec(a.id)) : viewHome(); }
 
-const VIEWS = { reread: viewReread, review: viewReview, library: viewLibrary, read: viewRead, check: viewCheck, home: viewHome, track: viewApp, week: viewWeek, plan: viewPlan, ideas: viewIdeas, proof: viewProof, more: viewMore, welcome: viewWelcome };
+const VIEWS = { reread: viewReread, review: viewReview, library: viewLibrary, read: viewRead, check: viewCheck, home: viewHome, track: viewApp, week: viewWeek, plan: viewPlan, cal: viewCal, ideas: viewIdeas, proof: viewProof, more: viewMore, welcome: viewWelcome };
 function render() {
   if (!S.fr || !Array.isArray(S.port) || !Array.isArray(S.cards) || !Array.isArray(S.notes)) migrate();
   // HAMWE 1's cross-track Today lives on the command center's Home here; a running session opens in its own app.
@@ -4216,7 +4507,7 @@ function download(name, text, type) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
-function backupText() { const c = JSON.parse(JSON.stringify(S)); c.timer = null; c.format = "unity-backup"; c.app = "HAMWE 2"; c.appVersion = VERSION; c.exportedAt = new Date().toISOString(); return JSON.stringify(c); }
+function backupText() { const c = JSON.parse(JSON.stringify(S)); c.timer = null; if (c.view === "cal") c.view = "home"; c.format = "unity-backup"; c.app = "HAMWE 2"; c.appVersion = VERSION; c.exportedAt = new Date().toISOString(); return JSON.stringify(c); }
 function mergeById(a, b) { const m = new Map(a.map(x => [x.id, x])); for (const y of b || []) { const x = m.get(y.id); if (!x || (y.u || 0) > (x.u || 0)) m.set(y.id, y); } return [...m.values()]; }
 function importData(o, mode) {
   if (!o || !Array.isArray(o.items) || !Array.isArray(o.sessions)) { toast("That file is not a HAMWE backup."); return; }
@@ -4715,6 +5006,334 @@ function startCheck(o) {
     if (S.rt && S.rt.start) rtPause("check");
     S.view = "check"; save(); render(); toTop();
   });
+}
+/* ===== engines/px.js ===== */
+/* ---------- Planex everywhere (0.7): the parts the command center and the study apps share ----------
+   Grill, 4 Dec 2026: Business's look for all of HAMWE 2. Pages are built from Business's cards, tiles, tables
+   and charts (the bz- classes) plus a few of their own (px-). Inside an app its colour is --ac. */
+Object.assign(ICON, {
+  pxplay: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>', pxskip: '<path d="M6 6l8 6-8 6zM18 6v12"/>',
+  pxwalk: '<path d="M13 4.5a1.5 1.5 0 110 .01M10 21l2-6 3 3v3M8 12l3-3 3 2 3 1M11 9l-1 5"/>', pxlayers: '<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
+  pxbook: '<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/>', pxcard: '<path d="M4 6h16v12H4zM8 10h8M8 14h5"/>',
+  pxnote: '<path d="M5 4h10l4 4v12H5zM15 4v4h4"/>', pxq: '<path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.6 9.2a2.5 2.5 0 014.8 1c0 1.6-2.4 2-2.4 3.6M12 17h.01"/>',
+  pxidea: '<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>', pxtarget: '<path d="M12 21a9 9 0 110-18 9 9 0 010 18zM12 16a4 4 0 110-8 4 4 0 010 8zM12 12h.01"/>',
+  pxfire: '<path d="M12 21c-4 0-6-2.7-6-6 0-4 4-6 4-10 3 2 6 5 6 9 1-1 1.6-2 1.8-3 1.2 1.6 2.2 3.4 2.2 5 0 3-3 5-8 5z"/>', pxflag: '<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+  pxcal: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.2h.01M12 17.2h.01" stroke-width="2.4" stroke-linecap="round"/>',
+  pxwrench: '<path d="M14.5 6.5a4 4 0 00-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 005.3-5.3l-2.5 2.5-2.3-.7-.7-2.3z"/>'
+});
+const PX_STUDY = ["sw", "str", "ai", "ent"];
+const pxName = k => k === "rev" ? "Review" : (appOf(k) || {}).name || (track(k) || {}).name || k;
+const pxSc = k => k === "rev" ? `--sc:var(--a-rev)` : `--sc:var(--a-${k});--so:var(--on-${k})`;
+const pxH = m => { const h = Math.floor(m / 60), r = Math.round(m % 60); return h ? `${h} h${r ? " " + r + " min" : ""}` : `${r} min`; };
+const pxChip = k => `<span class="px-chip" style="${pxSc(k)}">${ico((appOf(k) || {}).icon || "home", 15)}</span>`;
+function pxGreet() { const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; }
+function pxStatusTag(s) { return s === "paused" ? bzTag("Paused", "grey") : s === "behind" ? bzTag("Room left", "amber") : bzTag("On track", "green"); }
+
+/* Stacked bars: labels across, series [{k, v:[...]}], with an optional dashed target line. */
+function pxStacked(labels, series, w, h, target, aria) {
+  const n = labels.length, tot = labels.map((_, i) => series.reduce((a, s) => a + (s.v[i] || 0), 0));
+  const raw = Math.max(1, ...tot, target || 0), mx = bzNice(raw), L = 28, B = h - 22, slot = (w - L) / n, bw = Math.min(42, slot * .58), sc = (B - 8) / mx;
+  let s = `<svg viewBox="0 0 ${w} ${h}" class="bz-svg px-svg" role="img" aria-label="${esc(aria || "")}">`;
+  for (let q = 0; q <= 4; q++) { const v = mx / 4 * q, y = B - v * sc; s += `<line x1="${L}" x2="${w}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="gl"/><text x="0" y="${(y + 4).toFixed(1)}" class="ax">${+v.toFixed(1)}</text>`; }
+  labels.forEach((lab, i) => { const x = L + i * slot + (slot - bw) / 2; let y = B;
+    for (const ser of series) { const v = ser.v[i] || 0; if (!v) continue; const hh = v * sc; y -= hh; s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, hh - 2).toFixed(1)}" rx="4" class="f-${ser.k}"><title>${esc(pxName(ser.k))}: ${+v.toFixed(1)}</title></rect>`; }
+    if (n <= 10 || i % 2 === 0 || i === n - 1) s += `<text x="${(x + bw / 2).toFixed(1)}" y="${h - 5}" text-anchor="middle" class="ax">${esc(lab)}</text>`; });
+  if (target) { const y = B - target * sc; s += `<line x1="${L}" x2="${w}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="tgt"/>`; }
+  return s + "</svg>";
+}
+/* A month calendar: dots(day) gives the dot classes for a day; the list underneath is the next few things. */
+function pxCalendar(dots, list, sub, keys, listTitle) {
+  const t = todayIso(), m = UI.pxCal || t.slice(0, 7), first = m + "-01", start = monday(first), days = [];
+  for (let d = start; days.length < 42; d = addDays(d, 1)) { days.push(d); if (days.length >= 35 && d.slice(0, 7) !== m && parse(d).getDay() === 0) break; }
+  const cells = days.map(d => { const ds = d.slice(0, 7) === m ? dots(d).slice(0, 3) : []; return `<span class="bz-cd${d.slice(0, 7) === m ? "" : " out"}${d === t ? " now" : ""}">${parse(d).getDate()}<span style="display:flex;gap:2px;height:5px">${ds.map(c => `<i class="${c}"></i>`).join("")}</span></span>`; }).join("");
+  const right = `<span class="bz-nav"><button class="bz-ib sm" data-act="px-cal" data-d="-1" aria-label="Previous month">${ico("bzleft", 15)}</button><button class="bz-ib sm" data-act="px-cal" data-d="1" aria-label="Next month">${ico("bzright", 15)}</button></span>`;
+  const li = list.slice(0, 6).map(([d, txt, k]) => `<li><span class="num">${d === t ? "Today" : /^\d{4}-/.test(d) ? bzD(d, { weekday: "short", day: "numeric" }) : esc(d || "")}</span><span>${esc(txt)}</span>${bzDot(k)}</li>`).join("");
+  return `<article class="bz-card bz-cal">${bzCardH("Calendar", sub, right)}<b class="bz-month">${fmtDate(first, { month: "long", year: "numeric" })}</b>
+    <div class="bz-cg bz-wd">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(x => `<span>${x}</span>`).join("")}</div><div class="bz-cg">${cells}</div>
+    ${keys ? `<div class="bz-key">${keys.map(([c, n]) => `<span><i style="background:${c === "ac" ? "var(--ac)" : ["sw", "str", "ai", "ent", "frame", "biz"].includes(c) ? `var(--a-${c})` : `var(--tf-${c})`}"></i>${esc(n)}</span>`).join("")}</div>` : ""}
+    <div><span class="bz-lbl">${esc(listTitle || "Next 7 days")}</span><ul class="bz-next">${li || `<li><span></span><span class="bz-muted">Nothing dated.</span><span></span></li>`}</ul></div></article>`;
+}
+const pxWeeks = n => { const wk = monday(todayIso()), out = []; for (let k = n - 1; k >= 0; k--) out.push(addDays(wk, -7 * k)); return out; };
+const pxMinsIn = (tr, a, b) => live().filter(s => (!tr || s.tr === tr) && s.d >= a && s.d <= b).reduce((x, s) => x + s.m, 0);
+const pxIsLesson = i => PX_STUDY.includes(i.tr) && isLesson(i);
+
+/* ---------------- the command center's Home ---------------- */
+/* Today's agenda, worked into Home as the day's route: what is done, the one to do now, then the rest in order. */
+function pxAgendaSteps() {
+  const t = todayIso(), now = new Date(), skip = ((S.h2 || {}).agSkip || {})[t] || [], steps = [];
+  const ses = live().filter(s => s.d === t).sort((a, b) => a.ts - b.ts), seen = {};
+  for (const s of ses) { const key = s.tr + "|" + (s.it || s.label || ""); if (seen[key]) { seen[key].mins += s.m; continue; }
+    const at = new Date(s.ts - s.m * 60000); seen[key] = { id: "s|" + key, k: appOf(s.tr) || s.tr === "rev" ? s.tr : "rev", t: sessionLabel(s), mins: s.m, st: "done", when: `${pad(at.getHours())}:${pad(at.getMinutes())}` }; steps.push(seen[key]); }
+  const todo = [], has = (k, it) => steps.some(x => x.k === k && (!it || x.it === it));
+  const ft = frameToday();
+  if (ft && !ft.done && !has("frame")) {
+    const pre = typeof ft.d === "string", aim = pre ? frWalkAim(t) : 0;
+    todo.push({ id: "frame", k: "frame", t: pre ? ft.i.ses : ft.i.ses, sub: pre ? `About ${aim} min${ft.i.settle ? ", in 2–3 short walks" : ""}` : "THE FRAME today", mins: pre ? aim : 50, act: `data-act="app" data-app="frame"`, go: "Open" });
+  }
+  const cq = cardQueue().all.length, nq = noteQueue().length;
+  if (cq + nq) todo.push({ id: "rev", k: "rev", t: "Cards and notes", sub: [cq ? `${cq} card${cq === 1 ? "" : "s"}` : "", nq ? `${nq} note${nq === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · "), mins: Math.max(5, Math.round(cq * .75 + nq * 3)), act: cq ? `data-act="rv-start"` : `data-act="rr-start"`, go: "Start" });
+  const st = weekStatus(monday(t)), left = Math.max(1, 7 - (parse(t).getDay() + 6) % 7), study = [];
+  for (const sg of suggestions()) { if (!sg.it || !PX_STUDY.includes(sg.r.tr.id) || study.length >= 3) continue;
+    const want = Math.max(0, sg.r.target * 60 - sg.r.mins) / left, mins = Math.max(30, Math.min(120, Math.round(want / 15) * 15)), ps = isLesson(sg.it) ? partsState(sg.it) : null;
+    study.push({ id: "i|" + sg.it.id, k: sg.r.tr.id, it: sg.it.id, t: `${sg.it.id.replace(/^FSE\./, "")} · ${sg.it.t}`, sub: `${ps ? `Part ${ps.cur + 1} of ${ps.n} · ` : ""}${pxH(mins)}`, mins, act: `data-act="start" data-tr="${sg.r.tr.id}" data-it="${esc(sg.it.id)}"`, go: "Start" }); }
+  const biz = S.items.filter(i => i.tr === "biz" && i.st === "open" && i.due && i.due <= t), bt = biz.filter(i => i.due === t), bl = biz.filter(i => i.due < t);
+  const bstep = biz.length ? { id: "biz", k: "biz", t: (bt[0] || bl[0]).t, sub: [bt.length ? `${bt.length} due today` : "", bl.length ? `${bl.length} overdue` : ""].filter(Boolean).join(" · "), mins: 30, act: `data-act="sec" data-app="biz" data-v="tasks"`, go: "Open", late: bl.length } : null;
+  if (study.length) todo.push(study[0]); if (bstep) todo.push(bstep); todo.push(...study.slice(1));
+  const slots = ["Morning", "Late morning", "Midday", "Afternoon", "Late afternoon", "Evening", "Evening"];
+  let si = Math.min(5, Math.max(0, Math.floor((now.getHours() - 6) / 2.5)));
+  const rest = todo.filter(x => !skip.includes(x.id) && !(x.it && has(x.k, x.it)));
+  rest.forEach((x, n) => { x.st = n === 0 ? "now" : "next"; x.when = n === 0 ? "Now" : slots[Math.min(slots.length - 1, si + n)]; });
+  return { steps: steps.concat(rest), skipped: todo.length - rest.length };
+}
+function pxAgenda() {
+  const { steps, skipped } = pxAgendaSteps(), done = steps.filter(x => x.st === "done").length, left = steps.filter(x => x.st !== "done").reduce((a, x) => a + (x.mins || 0), 0);
+  const cell = x => `<li class="px-step ${x.st}" style="${pxSc(x.k)}"><span class="px-node"><i>${x.st === "done" ? ico("bztick", 13) : x.st === "now" ? ico("pxplay", 11) : ""}</i><small>${esc(x.when || "")}</small></span>
+    <span class="px-app"><i></i>${esc(pxName(x.k))}${x.late ? ` · <span class="t-red">${x.late} overdue</span>` : ""}</span><b>${esc(x.t)}</b><small>${esc(x.st === "done" ? pxH(x.mins) : x.sub || "")}</small>
+    ${x.st === "now" ? `<button class="bz-btn sm pri" ${x.act}>${ico("pxplay", 11)}${esc(x.go)}</button>` : x.st === "next" ? `<button class="px-skip" data-act="px-skip" data-id="${esc(x.id)}">Skip today</button>` : ""}</li>`;
+  return `<article class="bz-card px-agenda" aria-label="Today's agenda"><div class="px-agw"><div class="px-agh"><span class="bz-lbl">Today</span><b class="num">${steps.length ? `${done} of ${steps.length} done` : "Nothing yet"}</b>
+      <small>${left ? `About ${pxH(left)} left, in order. Skip any; the rest move up.` : steps.length ? "All done for today." : "Log a session or start one below."}${skipped ? ` ${skipped} skipped${skipped ? ` · <button class="px-skip" data-act="px-unskip">bring back</button>` : ""}` : ""}</small>${bzBar(steps.length ? done / steps.length * 100 : 0, "thin")}</div>
+    <ol class="px-route">${steps.map(cell).join("") || `<li class="px-step next"><b>Your study queues are empty.</b><small>Add lessons in Plan.</small></li>`}</ol></div></article>`;
+}
+function pxCcTiles(st, t) {
+  const wk = monday(t), goal = st.plan.goal, ws = weekSessions(wk).filter(s => !isSide(s.tr)), td = ws.filter(s => s.d === t).length;
+  const les = S.items.filter(i => pxIsLesson(i) && i.st === "done"), lw = les.filter(i => i.doneAt && i.doneAt >= wk).length;
+  const cq = cardQueue().all.length, nq = noteQueue().length;
+  const late = S.items.filter(i => i.tr === "biz" && i.st === "open" && i.due && i.due < t).length, g = typeof bzNextGate === "function" ? bzNextGate("all") : null;
+  return `<div class="bz-tiles">` +
+    bzTile("bzclock", `${hrs(st.mins)} h`, "Study hours this week", goal ? `of ${hnum(goal)} h · ${esc(homeEyebrow(st, t))}` : esc(homeEyebrow(st, t)), "", goal ? st.mins / (goal * 60) * 100 : 0) +
+    bzTile("bzcheck", ws.length, "Sessions this week", `${td} today`) +
+    bzTile("pxbook", les.length, "Lessons finished", `${lw} this week`) +
+    bzTile("pxcard", cq, "Cards due", nq ? `${nq} note${nq === 1 ? "" : "s"} to re-read` : "No notes to re-read") +
+    bzTile("biz", late, "Business overdue", g ? `${BZV[g.v]}'s ${g.gate.name} in ${daysBetween(t, g.gate.date)} days` : "Business tasks past their date", late ? "red" : "") + `</div>`;
+}
+function pxAppsCard(st, t) {
+  const rows = APPS.map(a => { const s = a.summary(), r = st.rows.find(x => x.tr.id === a.id); let stage = "", pct = 0, wk, status;
+    if (PX_STUDY.includes(a.id)) { const pd = planData(a.id, logged()), cur = pd.stages.find(x => x.cur) || pd.stages.find(x => !x.allDone) || pd.stages[0];
+      stage = cur ? cur.name : ""; pct = cur ? cur.pct : 0; wk = r && r.target > 0 ? `<span class="px-wk">${bzBar(r.mins / (r.target * 60) * 100, "sc")}<small class="num">${hrs(r.mins)} of ${hnum(r.target)} h</small></span>` : `<small class="bz-muted num">${hrs(r ? r.mins : 0)} h</small>`; status = pxStatusTag(s.status); }
+    else if (a.id === "frame") { const i = typeof frDk(t) === "string" ? frPreInfo(t) : null; stage = i ? i.block : `Day ${frDk(t)} of 120`;
+      pct = i && i.pre === "p0" ? Math.min(100, daysBetween(S.fr.p0 || "2026-12-03", t) / Math.max(1, daysBetween(S.fr.p0 || "2026-12-03", S.fr.rb)) * 100) : i ? i.wk / 8 * 100 : frDk(t) / 120 * 100;
+      wk = `<small class="bz-muted">${railLine(a, r)}</small>`; status = bzTag("On track", "green"); }
+    else { const p = (S.bzp || []).filter(x => x.st === "prog").sort((x, y) => (x.end || "").localeCompare(y.end || ""))[0], late = S.items.filter(i => i.tr === "biz" && i.st === "open" && i.due && i.due < t).length;
+      stage = p ? `${BZV[p.v]} · ${p.name}` : "Projects and tasks"; pct = p ? bzProjPct(p) : 0; wk = `<small class="bz-muted">${railLine(a, r)}</small>`; status = late ? bzTag("At risk", "red") : bzTag("On track", "green"); }
+    return `<div class="bz-tr" role="row" style="${pxSc(a.id)}"><span class="px-an">${pxChip(a.id)}<span><b>${esc(a.name)}</b><small>${esc(stage)}</small></span></span>
+      <span class="bz-pp">${bzBar(pct)}<small class="num">${Math.round(pct)}%</small></span>${wk}<span class="bz-nx">${esc(s.next ? s.next.t : "Nothing open")}</span>${status}
+      <button class="px-go" data-act="app" data-app="${a.id}" aria-label="Open ${esc(a.name)}">${ico("bzright", 14)}</button></div>`; }).join("");
+  return `<article class="bz-card">${bzCardH("Apps", `Six apps · ${esc(homeEyebrow(st, t))}`, `<button class="bz-btn sm" data-act="view" data-v="week">${ico("bzchart", 14)}Week</button>`)}
+    <div class="bz-table px-atab" role="table" aria-label="Apps"><div class="bz-th" role="row"><span>App</span><span>Stage progress</span><span>This week</span><span>Next</span><span>Status</span><span></span></div>${rows}</div></article>`;
+}
+function pxWeekCard(st, t) {
+  const wk = monday(t), ks = PX_STUDY.concat(st.rows.some(r => r.tr.id === "rev") ? ["rev"] : []), days = [0, 1, 2, 3, 4, 5, 6].map(n => addDays(wk, n));
+  const series = ks.map(k => ({ k, v: days.map(d => pxMinsIn(k, d, d) / 60) })), goal = st.plan.goal;
+  const li = ks.map(k => { const r = st.rows.find(x => x.tr.id === k) || { mins: 0, target: 0 }; return `<li style="${pxSc(k)}"><span><span style="display:inline-flex;gap:7px;align-items:center">${bzDot(k)}${esc(pxName(k))}</span><small class="num">${hrs(r.mins)}${r.target > 0 ? ` of ${hnum(r.target)}` : ""} h</small></span>${bzBar(r.target > 0 ? r.mins / (r.target * 60) * 100 : 0, "sc")}</li>`; }).join("");
+  return `<article class="bz-card">${bzCardH("This week", `${hrs(st.mins)}${goal ? ` of ${hnum(goal)}` : ""} h${goal ? " · the dashed line is a day's share" : ""}`, `<button class="bz-btn sm" data-act="view" data-v="plan">Plan the week</button>`)}
+    <div class="px-wkg"><div>${pxStacked(days.map(d => bzD(d, { weekday: "short" })), series, 420, 200, goal ? goal / 6 : 0, "Study hours by day and app")}</div><ul class="px-keys">${li}</ul></div></article>`;
+}
+function pxCcCalendar(t) {
+  const dots = d => { const out = [], ss = live().filter(s => s.d === d); for (const k of PX_STUDY) if (ss.some(s => s.tr === k)) out.push(k);
+    if (S.items.some(i => i.tr === "biz" && i.st !== "removed" && i.due === d)) out.push("biz"); if (ss.some(s => s.tr === "frame")) out.push("frame"); return out.length > 3 ? out.slice(0, 3) : out; };
+  const list = [];
+  for (let k = 0; k <= 7; k++) { const d = addDays(t, k);
+    if (k && parse(d).getDay() === 1) { const p = weekPlan(d); if (p.goal) list.push([d, `${p.mode === "ramp" ? "Ramp week" : "Week"}: ${hnum(p.goal)} h planned`, "ink"]); }
+    for (const i of S.items.filter(i => i.st === "open" && i.due === d && i.tr !== "biz")) list.push([d, i.t, i.tr]);
+    const bz = S.items.filter(i => i.tr === "biz" && i.st === "open" && i.due === d); if (bz.length) list.push([d, bz.length > 1 ? `${bz[0].t} and ${bz.length - 1} more` : bz[0].t, "biz"]);
+    if (S.fr && [S.fr.rb, S.fr.start].includes(d)) list.push([d, d === S.fr.rb ? "THE FRAME: the Rebuild can start" : "THE FRAME: Phase I, Day 1", "frame"]); }
+  return pxCalendar(dots, list, "Study days, Business dates, THE FRAME", [["sw", "Study"], ["biz", "Business"], ["frame", "THE FRAME"]]);
+}
+function pxCcGraph() {
+  const k = UI.pxG || 0, wks = pxWeeks(7), lab = wks.map(w => bzD(w, { day: "numeric", month: "short" })), ks = PX_STUDY.concat(["rev"]);
+  let title, sub, body;
+  if (k === 1) { title = "Mastery"; sub = "Each study app's current stage, by level";
+    const cols = ["var(--bz-track)", "var(--tf-grey)", "var(--tf-amber)", "var(--tf-blue)", "var(--tf-green)"];
+    body = PX_STUDY.map(id => { const pd = planData(id, logged()), cur = pd.stages.find(x => x.cur) || pd.stages[0]; if (!cur) return ""; const ls = stageLessons(id, cur.name), c = levelCounts(ls), n = ls.length || 1;
+      return `<div class="px-ship" style="${pxSc(id)}"><span><span style="display:inline-flex;gap:7px;align-items:center">${bzDot(id)}<b style="font-weight:500">${esc(appOf(id).name)}</b></span><small class="num">${c[3] + c[4]} of ${ls.length} Proficient or better</small></span><span class="px-mstack">${[4, 3, 2, 1].map(l => c[l] ? `<i style="width:${c[l] / n * 100}%;background:${cols[l]}"></i>` : "").join("")}</span><small>${esc(cur.name)}</small></div>`; }).join("") +
+      bzLegend([["green", "Mastered"], ["blue", "Proficient"], ["amber", "Familiar"], ["grey", "Started"]]).replace(/f-(green|blue|amber|grey)"/g, (m, c) => `" style="background:var(--tf-${c})"`); }
+  else if (k === 2) { title = "Rhythm"; sub = "Study days each week against the week's plan";
+    const days = wks.map(w => { let n = 0; for (let d = 0; d < 7; d++) { const x = addDays(w, d); if (live().filter(s => !isSide(s.tr) && s.d === x).reduce((a, s) => a + s.m, 0) >= 30) n++; } return n; });
+    body = kpisHtml([[`${days[days.length - 1]}`, "study days this week"], [`${rhythm().days}`, "planned this week"]]) + pxStacked(lab, [{ k: "ac", v: days }], 460, 190, rhythm().days, "Study days each week"); }
+  else if (k === 3) { title = "Lessons finished"; sub = "Each week, by app";
+    const series = PX_STUDY.map(id => ({ k: id, v: wks.map(w => S.items.filter(i => i.tr === id && pxIsLesson(i) && i.st === "done" && i.doneAt && i.doneAt >= w && i.doneAt <= addDays(w, 6)).length) }));
+    body = pxStacked(lab, series, 460, 190, 0, "Lessons finished each week") + bzLegend(PX_STUDY.map(id => [id, appOf(id).name])); }
+  else { title = "Hours by app"; sub = "The last seven weeks";
+    const series = ks.map(id => ({ k: id, v: wks.map(w => pxMinsIn(id, w, addDays(w, 6)) / 60) })), tot = wks.map((w, i) => series.reduce((a, s) => a + s.v[i], 0)), avg = tot.slice(0, -1).reduce((a, x) => a + x, 0) / Math.max(1, tot.length - 1);
+    body = kpisHtml([[`${hnum(tot[tot.length - 1])} h`, "this week so far"], [`${hnum(avg)} h`, "a week, the six before"]]) + pxStacked(lab, series, 460, 190, 0, "Hours by app each week") + bzLegend(ks.map(id => [id, pxName(id)])); }
+  const right = `<span class="bz-nav"><button class="bz-ib sm" data-act="px-g" data-d="-1" aria-label="Previous graph">${ico("bzleft", 15)}</button><button class="bz-ib sm" data-act="px-g" data-d="1" aria-label="Next graph">${ico("bzright", 15)}</button></span>`;
+  return `<article class="bz-card bz-car">${bzCardH(title, sub, right)}${body}<div class="bz-gtabs">${["Hours by app", "Mastery", "Rhythm", "Lessons"].map((n, j) => `<button data-act="px-g" data-k="${j}" aria-pressed="${j === k}">${n}</button>`).join("")}</div></article>`;
+}
+const kpisHtml = pairs => `<div class="bz-kpis">${pairs.map(([a, b]) => `<span><b class="num">${a}</b><small>${esc(b)}</small></span>`).join("")}</div>`;
+function pxReviewsCard() {
+  const cq = cardQueue().all.length, nq = noteQueue().length, ip = S.ideas.filter(i => i.st === "parked").length, oq = openQs().length;
+  const row = (icon, n, name, sub, act) => `<li><span class="ri">${ico(icon, 16)}</span><button class="rl" ${act}><b>${esc(name)}</b><small>${esc(sub)}</small></button><em>${n}</em></li>`;
+  const mins = Math.round(cq * .75 + nq * 3);
+  return `<article class="bz-card">${bzCardH("Reviews and ideas", "Across every app")}<ul class="px-revs">
+    ${row("pxcard", cq, "Cards due", cq ? `about ${Math.max(1, Math.round(cq * .75))} min` : "Nothing due", `data-act="rv-start"`)}${row("pxnote", nq, "Notes to re-read", nq ? "spaced re-reading" : "None due", `data-act="rr-start"`)}
+    ${row("pxidea", ip, "Ideas parked", ip ? "waiting for a decision" : "None waiting", `data-act="view" data-v="ideas"`)}${row("pxq", oq, "Open questions", oq ? "to answer or ask AI about" : "None open", `data-act="lib-notes" data-v="open"`)}</ul>
+    ${cq + nq ? `<button class="bz-btn pri px-wide" data-act="${cq ? "rv-start" : "rr-start"}">${ico("pxplay", 12)}Start a review · about ${Math.max(1, mins)} min</button>` : ""}</article>`;
+}
+function pxCcHome() {
+  const t = todayIso(), st = weekStatus(monday(t)), tm = S.timer, p = pauseOn(t), last = lastSession(), ag = pxAgendaSteps().steps, nw = ag.find(x => x.st === "now");
+  let hint = "";
+  if (p) hint = `<div class="banner"><div><b>Paused for: ${esc(p.reason || "an engagement")}</b>, until ${fmtDate(p.until)}. The study queues are frozen where you left them.</div><div class="row"><button class="btn sm" data-act="end-pause">End the pause now</button></div></div>`;
+  else if (S.pause && S.pause.until < t) hint = `<div class="banner good"><div><b>Your engagement ended ${fmtDate(S.pause.until)}.</b> Each queue resumes at the same item.</div><div class="row"><button class="btn sm" data-act="end-pause">Resume the full plan</button></div></div>`;
+  else if (!tm && last && daysBetween(last.d, t) >= 3) hint = `<div class="hint"><b>Welcome back.</b> Your last session was ${fmtDate(last.d)}: ${esc(sessionLabel(last))}. The queues did not move while you were away.</div>`;
+  const bits = [bzD(t), esc(homeEyebrow(st, t)), st.plan.goal ? `${hrs(st.mins)} of ${hnum(st.plan.goal)} h done` : ""];
+  const bp = (S.bzp || []).filter(x => x.st === "prog" && x.start <= t && x.end >= t).sort((a, b) => a.end.localeCompare(b.end))[0]; if (bp) bits.push(`${esc(bp.name)} until ${bzD(bp.end)}`);
+  const go = tm ? `<button class="bz-btn pri" data-act="to-timer">${ico("pxplay", 12)}Back to the session</button>` : nw ? `<button class="bz-btn pri" ${nw.act}>${ico("pxplay", 12)}${esc(nw.go === "Start" ? `Start: ${pxName(nw.k)}${nw.mins ? ", " + pxH(nw.mins) : ""}` : `Open ${pxName(nw.k)}`)}</button>` : "";
+  const head = `<div class="bz-head"><div class="bz-ht"><h1>${pxGreet()}</h1><p>${bits.filter(Boolean).join(" · ")}</p></div><div class="bz-hr"><button class="bz-btn" data-act="quick-idea">${ico("pxidea", 16)}Park an idea</button><button class="bz-btn" data-act="view" data-v="week">${ico("bzchart", 16)}Week</button>${go}</div></div>`;
+  return `<div class="px-page">${head}${hint}${tm ? briefRunning() : ""}${pxAgenda()}${pxCcTiles(st, t)}
+    <div class="bz-hg"><div class="bz-colm bz-ga">${pxAppsCard(st, t)}${pxWeekCard(st, t)}</div><div class="bz-colm bz-gb">${pxCcCalendar(t)}</div><div class="bz-colm bz-gc">${pxCcGraph()}${pxReviewsCard()}</div></div></div>`;
+}
+
+/* ---------------- a study app's Home ---------------- */
+function pxStudyHome(id) {
+  const a = appOf(id), t = todayIso(), st = weekStatus(monday(t)), r = st.rows.find(x => x.tr.id === id) || { mins: 0, target: 0 }, L = logged(), pd = planData(id, L);
+  const ri = resumeItem(id) || nextItem(id), cur = ri ? stageOf(ri)[0] : (pd.stages.find(x => x.cur) || pd.stages[0] || {}).name || "", ls = cur ? stageLessons(id, cur, L) : [], c = levelCounts(ls);
+  const s = a.summary(), status = STATUS_TXT[s.status] || "";
+  const btns = `<button class="bz-btn" data-act="quick-idea">${ico("pxidea", 16)}Park an idea</button><button class="bz-btn" data-act="sec" data-app="${id}" data-v="learn">${ico("pxbook", 16)}Open Learn</button>` +
+    (S.timer ? `<button class="bz-btn pri" data-act="to-timer">${ico("pxplay", 12)}Back to the session</button>` : nextItem(id) ? `<button class="bz-btn pri" data-act="start" data-tr="${id}" data-it="${esc(nextItem(id).id)}" title="${esc(nextItem(id).t)}">${ico("pxplay", 12)}Start session</button>` : "");   // the queue's next item, as the brief started before
+  const head = `<div class="bz-head"><div class="bz-ht"><h1>${esc(a.name)}</h1><p>${[esc(cur), esc(weekNote(st.plan)), r.target > 0 ? `${hrs(r.mins)} of ${hnum(r.target)} h this week` : `${hrs(r.mins)} h this week`].filter(Boolean).join(" · ")}</p></div><div class="bz-hr">${btns}</div></div>`;
+  let res;
+  if (ri) { const ps = isLesson(ri) ? partsState(ri) : null, lv = lessonLevel(ri, L), h = (L[ri.id] || 0) / 60;
+    res = `<article class="bz-card px-res"><span class="px-rh"><span class="bz-lbl">${lv ? "Resume" : "Start here"}</span>${bzTag(LVN[lv], ["grey", "grey", "amber", "blue", "green"][lv])}</span><code>${esc(ri.id)}</code><h2>${esc(ri.t)}</h2>
+      ${ps ? `<span class="px-seg">${ps.les.P.read.map((_, n) => `<i class="${ps.r.includes(n) ? "dn" : n === ps.cur ? "cur" : ""}"></i>`).join("")}</span><small>Part ${ps.cur + 1} of ${ps.n} · ${esc(ps.part ? ps.part.t : "")} · ${hrs(h * 60)}${ri.h > 0 ? ` of ${hnum(ri.h)}` : ""} h</small>` : `<small>${ri.h > 0 ? `${hrs(h * 60)} of ${hnum(ri.h)} h · ` : ""}No volume yet: work from the plan item, notes and Ask AI.</small>`}
+      <span class="bz-row">${isLesson(ri) ? `<button class="bz-btn pri" data-act="lesson-open" data-it="${esc(ri.id)}">${ico("pxplay", 12)}${lv ? "Continue" : "Open the lesson"}</button>` : ""}<button class="bz-btn" data-act="start" data-tr="${id}" data-it="${esc(ri.id)}">${ico("bzclock", 14)}Time a session</button></span></article>`; }
+  else res = `<article class="bz-card px-res"><span class="bz-lbl">Learn</span><h2>Every lesson here is done.</h2><small>Practice keeps it: cards, drills and the stage check.</small></article>`;
+  const rh = rhythm(), cq = cardQueue(id).all.length, stageDone = ls.filter(x => x.i.st === "done").length;
+  const tiles = `<div class="bz-tiles">` + bzTile("bzclock", `${hrs(r.mins)} h`, "Hours this week", r.target > 0 ? `of ${hnum(r.target)} h · ${esc(status.toLowerCase())}` : "no target this week", "", r.target > 0 ? r.mins / (r.target * 60) * 100 : null) +
+    bzTile("pxbook", stageDone, "Lessons finished", `of ${ls.length} in ${esc(cur || "this stage")}`) + bzTile("pxtarget", c[3] + c[4], "Proficient or better", `${c[2]} Familiar · ${c[1]} started`) +
+    bzTile("pxcard", cq, "Cards due", cq ? `about ${Math.max(1, Math.round(cq * .75))} min` : "None due") + bzTile("pxfire", `${rh.done} of ${rh.days}`, "Study days", `this week, all apps · ${rh.min >= 60 ? hnum(rh.min / 60) + " h" : rh.min + " min"} a day`) + `</div>`;
+  const nx = ri ? ri.id : "";
+  const rows = ls.slice(Math.max(0, ls.findIndex(x => x.i.id === nx) - 4)).slice(0, 10).map(({ i, lv }) => { const ps = partsState(i), h = (L[i.id] || 0) / 60;
+    return `<div class="bz-tr${i.id === nx ? " cur" : ""}" role="row"><span class="px-code">${esc(i.id.replace(/^FSE\./, ""))}</span><button class="px-lt" data-act="lesson-open" data-it="${esc(i.id)}" title="${esc(i.t)}">${esc(i.t)}</button>${bzTag(LVN[lv], ["grey", "grey", "amber", "blue", "green"][lv])}
+      <span class="bz-pp">${ps ? `${bzBar(ps.r.length / ps.n * 100, "ac")}<small class="num">${ps.r.length}/${ps.n}</small>` : `<small class="bz-muted">no volume</small>`}</span><small class="num">${hnum(h)}${i.h > 0 ? "/" + hnum(i.h) : ""} h</small><small>${i.st === "done" ? "Done" : i.id === nx ? "Next" : i.due ? bzD(i.due, { day: "numeric", month: "short" }) : ""}</small></div>`; }).join("");
+  const lessons = `<article class="bz-card">${bzCardH("Lessons", `${esc(cur)} · in plan order · ${stageDone} of ${ls.length} finished`, `<button class="bz-btn sm" data-act="sec" data-app="${id}" data-v="learn">${ico("pxbook", 14)}All in Learn</button>`)}
+    <div class="bz-table px-ltab" role="table" aria-label="Lessons"><div class="bz-th" role="row"><span>Code</span><span>Lesson</span><span>Level</span><span>Parts read</span><span>Hours</span><span></span></div>${rows || bzEmpty("No lessons in this stage.")}</div></article>`;
+  const side = id === "sw" ? pxSwShips() : id === "str" ? pxStrReg() : pxComing(id);
+  const days = d => live().some(x => x.tr === id && x.d === d) ? ["ac"] : [];
+  const up = openItems(id).slice(0, 6).map((i, n) => [n === 0 ? "Next" : "Then", `${i.id.replace(/^FSE\./, "")} · ${i.t}`, id]);
+  const cal = pxCalendar(days, up, "Study days and what comes next", [["ac", "Studied"]], "Next up");
+  const cols = ["var(--bz-track)", "var(--tf-grey)", "var(--tf-amber)", "var(--tf-blue)", "var(--tf-green)"], n = ls.length || 1, sc = ((S.h2.sc || {})[id + "|" + cur] || {}), ci = cur ? stageCheckInfo(id, cur) : { open: false };
+  const mast = `<article class="bz-card">${bzCardH("Stage mastery", `${esc(cur)} · ${ls.length} lessons`)}<span class="px-mstack">${[4, 3, 2, 1, 0].map(l => c[l] ? `<i style="width:${c[l] / n * 100}%;background:${cols[l]}"></i>` : "").join("")}</span>
+    <ul class="px-mleg">${[4, 3, 2, 1, 0].map(l => `<li><span><i style="background:${cols[l]}"></i>${LVN[l]}</span><b class="num" style="font-weight:500">${c[l]}</b></li>`).join("")}</ul>
+    <div class="px-sc"><span><b style="font-weight:500">Stage check</b><small>${sc.pass ? "Passed" : ci.open ? "Ready: every lesson is Familiar" : "Opens when every lesson is Familiar"}</small></span>${sc.pass ? bzTag("Passed", "green") : ci.open ? `<button class="bz-btn sm pri" data-act="stage-check" data-tr="${id}" data-s="${esc(cur)}">Take it</button>` : bzTag("Not yet", "grey")}</div></article>`;
+  const wks = pxWeeks(7), hv = wks.map(w => pxMinsIn(id, w, addDays(w, 6)) / 60), tgt = r.target || 0;
+  const g = UI.pxGa || 0, gbody = g === 1 ? pxStacked(wks.map(w => bzD(w, { day: "numeric", month: "short" })), [{ k: "ac", v: wks.map(w => S.items.filter(i => i.tr === id && pxIsLesson(i) && i.st === "done" && i.doneAt && i.doneAt >= w && i.doneAt <= addDays(w, 6)).length) }], 460, 190, 0, "Lessons finished each week")
+    : kpisHtml([[`${hnum(hv[hv.length - 1])} h`, "this week so far"], [`${hnum(tgt)} h`, "this week's plan"], [`${hnum(hv.reduce((x, y) => x + y, 0))} h`, "in seven weeks"]]) + pxStacked(wks.map(w => bzD(w, { day: "numeric", month: "short" })), [{ k: "ac", v: hv }], 460, 190, tgt, "Hours each week") + bzLegend([["ac", "Hours"]]);
+  const car = `<article class="bz-card bz-car">${bzCardH(g === 1 ? "Lessons finished" : "Hours each week", "The last seven weeks", `<span class="bz-nav"><button class="bz-ib sm" data-act="px-ga" data-d="-1" aria-label="Previous graph">${ico("bzleft", 15)}</button><button class="bz-ib sm" data-act="px-ga" data-d="1" aria-label="Next graph">${ico("bzright", 15)}</button></span>`)}${gbody}
+    <div class="bz-gtabs">${["Hours", "Lessons"].map((nm, j) => `<button data-act="px-ga" data-k="${j}" aria-pressed="${j === g}">${nm}</button>`).join("")}</div></article>`;
+  const p = practiceFor(id), prow = (icon, name, sub, m, act) => `<li><span class="ri">${ico(icon, 16)}</span><button class="rl" ${act}><b>${esc(name)}</b><small>${esc(sub)}</small></button><small class="num">${m}</small></li>`;
+  const first = p.cards ? `data-act="rv-start" data-tr="${id}"` : p.note ? `data-act="rr-start"` : p.drill ? `data-act="read-open" data-vol="${esc(p.drill.v)}" data-s="${p.drill.k}"` : "";
+  const prac = `<article class="bz-card px-prac">${bzCardH("Today's practice", "Cards, a drill and notes from lessons you have read")}<ul class="px-revs">
+    ${prow("pxcard", `${p.cards} card${p.cards === 1 ? "" : "s"} due`, p.cards ? "spaced review" : "none due", p.cards ? `${Math.max(1, Math.round(p.cards * .75))} min` : "", p.cards ? `data-act="rv-start" data-tr="${id}"` : "")}
+    ${p.drill ? prow("pxwrench", `Drill · ${p.drill.t}`, `${p.drill.id}, no AI`, p.drill.min ? p.drill.min + " min" : "", `data-act="read-open" data-vol="${esc(p.drill.v)}" data-s="${p.drill.k}"`) : ""}
+    ${prow("pxnote", `${p.notes} note${p.notes === 1 ? "" : "s"} to re-read`, p.notes ? "from your lessons" : "none due", p.notes ? `${p.notes * 3} min` : "", p.notes ? `data-act="rr-start"` : "")}</ul>
+    ${p.any ? `<button class="bz-btn pri px-wide" ${first}>${ico("pxplay", 12)}Start practice · ${p.mins} min</button>` : `<p class="bz-muted" style="margin:0;font-size:13px">Nothing due. Passing a lesson's check releases its cards.</p>`}</article>`;
+  return `<div class="px-page">${head}${S.timer ? briefRunning() : ""}<div class="px-top">${res}${tiles}</div>
+    <div class="bz-hg"><div class="bz-colm bz-ga">${lessons}${side}</div><div class="bz-colm bz-gb">${cal}${mast}</div><div class="bz-colm bz-gc">${car}${prac}</div></div></div>`;
+}
+function pxSwShips() {
+  const es = port("sw"), ms = S.items.filter(i => i.prod && i.st !== "removed").sort((a, b) => a.o - b.o);
+  const rows = es.slice(0, 4).map(e => { const own = e.id === "P01" ? ms : [], d = own.filter(i => i.st === "done").length, nxm = own.find(i => i.st !== "done");
+    return `<div class="px-ship"><span><b style="font-weight:500">${esc(e.name)}</b>${bzTag(PST[e.st] || e.st, e.st === "shipped" ? "green" : e.st === "building" ? "blue" : "grey")}</span>${own.length ? bzBar(d / own.length * 100, "ac") : ""}<small>${own.length ? `${d} of ${own.length} milestones${nxm ? ` · next: ${esc(nxm.t)}` : ""}` : esc(e.why || e.stack || "")}</small></div>`; }).join("");
+  return `<article class="bz-card">${bzCardH("Products", `${es.filter(x => x.st === "shipped").length} of ${es.length} shipped`, `<button class="bz-btn sm" data-act="sec" data-app="sw" data-v="products">All ${es.length}</button>`)}${rows || bzEmpty("No products yet.")}</article>`;
+}
+function pxStrReg() {
+  const xs = S.items.filter(i => i.tr === "str" && /Registration/i.test(i.g || "") && i.st !== "removed").sort((a, b) => a.o - b.o);
+  return `<article class="bz-card">${bzCardH("Registration route", "EBK and KETRB", `<button class="bz-btn sm" data-act="sec" data-app="str" data-v="reg">Open</button>`)}${xs.map(i => `<div class="px-ship"><span><b style="font-weight:500">${esc(i.t)}</b>${i.st === "done" ? bzTag("Done", "green") : bzTag("Open", "blue")}</span><small>${esc(i.next || i.n || i.id)}</small></div>`).join("") || bzEmpty("No registration steps in the plan.")}</article>`;
+}
+function pxComing(id) {
+  const xs = openItems(id).slice(1, 6);
+  return `<article class="bz-card">${bzCardH("Coming up", `${openItems(id).length} open in ${esc(appOf(id).name)}`, `<button class="bz-btn sm" data-act="sec" data-app="${id}" data-v="queue">The path</button>`)}${xs.map(i => `<div class="px-ship"><span><b style="font-weight:500">${esc(i.t)}</b><small class="num">${i.h > 0 ? hnum(i.h) + " h" : ""}</small></span><small>${esc(stageOf(i)[0] || "")}</small></div>`).join("") || bzEmpty("Nothing after the next item.")}</article>`;
+}
+/* Structural's registration route: the EBK and KETRB steps from the plan, with their notes. */
+function pxStrRegPage() {
+  const a = appOf("str"), xs = S.items.filter(i => i.tr === "str" && /Registration/i.test(i.g || "") && i.st !== "removed").sort((a, b) => a.o - b.o);
+  const rows = xs.map(i => `<div class="bz-li${i.st === "done" ? " done" : ""}"><input type="checkbox" data-chg="px-done" data-id="${esc(i.id)}"${i.st === "done" ? " checked" : ""} aria-label="Done: ${esc(i.t)}"><span>${esc(i.t)}</span><small class="bz-muted">${i.h > 0 ? hnum(i.h) + " h" : ""}</small>${i.st === "done" ? bzTag("Done", "green") : bzTag("Open", "blue")}</div>${i.n ? `<p class="bz-muted" style="margin:0 0 6px 36px;font-size:13px">${esc(i.n)}</p>` : ""}`).join("");
+  return `<div class="px-page"><div class="bz-head"><div class="bz-ht"><h1>Registration</h1><p>The route to registration: EBK's Engineering Conversion Programme, and KETRB as a technologist</p></div></div>
+    <article class="bz-card">${bzCardH("The steps", `${xs.filter(i => i.st === "done").length} of ${xs.length} done`)}<div class="bz-list">${rows || bzEmpty("No registration steps in the plan.")}</div></article></div>`;
+}
+/* ===== engines/pxcal.js ===== */
+/* ---------------- the Calendar page (0.7) ----------------
+   Opened from the calendar button in the top bar, next to Park an idea. One month of every app:
+   sessions done, THE FRAME's planned days and milestones, Business deadlines, gates and decisions,
+   dated study items, cards due and each week's plan. From inside an app it opens filtered to that app. */
+const PXC_KEYS = ["sw", "str", "ai", "ent", "frame", "biz", "rev"];
+const PXC_ORDER = { gate: 0, late: 1, done: 2, due: 3, plan: 4 };
+function pxcEvents(d) {
+  const t = todayIso(), out = [], add = (k, txt, o) => out.push(Object.assign({ k, t: txt, st: "plan" }, o || {}));
+  // what was done that day: one line per app with its hours (the day panel lists each session)
+  const ss = live().filter(s => s.d === d);
+  for (const k of PXC_KEYS) {
+    const xs = ss.filter(s => k === "rev" ? !appOf(s.tr) : s.tr === k); if (!xs.length) continue;
+    const m = xs.reduce((a, s) => a + s.m, 0); add(k, k === "frame" ? `THE FRAME · ${hrs(m)} h` : `${pxName(k)} · ${hrs(m)} h`, { st: "done", ses: xs });
+  }
+  // THE FRAME: the planned day from today on, and its milestones
+  if (S.fr) {
+    if (d >= t && !ss.some(s => s.tr === "frame")) { const x = frInfo(frDk(d)); if (x && (x.pre || x.in)) add("frame", x.pre === "p0" && parse(d).getDay() === 2 ? x.ses + " + check-in" : x.ses, { sub: x.block }); }
+    const ms = [["The Rebuild can start", S.fr.rb], ["Rebuild exit tests", S.fr.rb && addDays(S.fr.rb, 49)], ["Phase I, Day 1", S.fr.start],
+      ["Test day (Day 43)", S.fr.start && frDate(43)], ["Test day (Day 85)", S.fr.start && frDate(85)], ["Day 120: final tests", S.fr.start && frDate(120)]];
+    for (const [n, dd] of ms) if (dd === d) add("frame", n, { st: "gate" });
+    if (d >= t && frPreInfo(d).pre === "p0" && frPreInfo(d).pd === 15) add("frame", "Settle ends; Recover begins", { st: "gate" });
+  }
+  // Business: gates, decisions, tasks (both ventures), and anything late shows on today too
+  for (const p of (S.bzp || []).filter(p => p.gate && p.gate.date === d)) add("biz", `${BZV[p.v] || ""} ${p.gate.name}`.trim(), { st: "gate" });
+  for (const x of (S.bzd || []).filter(x => x.st === "pend" && x.by === d)) add("biz", `Decide ${x.code}: ${x.t}`, { st: x.by < t ? "late" : "due" });
+  for (const i of bzTasks({ all: 1 }).sort(bzSort)) {
+    if (i.st === "done") { if (i.doneAt === d) add("biz", i.t, { st: "done", it: i.id }); continue; }
+    if (i.due === d) add("biz", i.t, { st: i.ms ? "gate" : bzLate(i) ? "late" : "due", it: i.id });
+  }
+  if (d === t) { const n = bzTasks({ all: 1 }).filter(bzLate).length; if (n) add("biz", `${n} overdue task${n === 1 ? "" : "s"}`, { st: "late", over: 1 }); }
+  // study items with a date, cards due, and each Monday's week plan
+  for (const i of S.items.filter(i => i.tr !== "biz" && i.st === "open" && i.due === d)) add(i.tr, i.t, { st: d < t ? "late" : "due", it: i.id });
+  if (d >= t) { const n = cardsLive().filter(c => c.state !== "new" && c.due && (d === t ? c.due <= t : c.due === d)).length; if (n) add("rev", `${n} card${n === 1 ? "" : "s"} due`, { st: "due" }); }
+  if (parse(d).getDay() === 1 && d >= monday(t)) { const p = weekPlan(d); if (p.goal) add("cc", `${p.mode === "ramp" ? "Ramp week" : "Week"}: ${hnum(p.goal)} h planned`); }
+  return out.sort((a, b) => PXC_ORDER[a.st] - PXC_ORDER[b.st]);
+}
+const pxcShow = e => !UI.calF || e.k === UI.calF;
+const pxcState = e => e.st === "done" ? "Done" : e.st === "late" ? "Overdue" : e.st === "due" ? "Due" : e.st === "gate" ? "Milestone" : "Planned";
+const pxcName = k => k === "cc" ? "This week" : k === "frame" ? "THE FRAME" : pxName(k);
+function pxcOpen(e) {
+  if (e.k === "cc") return `data-act="view" data-v="week"`;
+  if (e.k === "rev") return `data-act="view" data-v="library"`;
+  if (e.k === "biz") return `data-act="sec" data-app="biz" data-v="tasks"`;
+  return `data-act="sec" data-app="${e.k}" data-v="today"`;
+}
+function pxcMonthLine(m) {
+  const a = m + "-01", b = addDays(addDays(a, 31).slice(0, 7) + "-01", -1), xs = live().filter(s => s.d >= a && s.d <= b && pxcShow({ k: appOf(s.tr) ? s.tr : "rev" }));
+  let dated = 0, ms = 0; for (let d = a; d <= b; d = addDays(d, 1)) for (const e of pxcEvents(d).filter(pxcShow)) { if (e.st === "gate") ms++; else if (e.st === "due" || e.st === "late") dated++; }
+  return [fmtDate(a, { month: "long", year: "numeric" }), `${xs.length} session${xs.length === 1 ? "" : "s"}, ${hrs(xs.reduce((x, s) => x + s.m, 0))} h`, dated ? `${dated} due` : "", ms ? `${ms} milestone${ms === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ");
+}
+function viewCal() {
+  const t = todayIso(), m = UI.calM || t.slice(0, 7), sel = UI.calDay || t, first = m + "-01", days = [];
+  for (let d = monday(first); days.length < 42; d = addDays(d, 1)) { days.push(d); if (days.length >= 35 && d.slice(0, 7) !== m && parse(d).getDay() === 0) break; }
+  const f = UI.calFrom || {}, fromApp = f.view === "track" && appOf(f.tr);
+  const back = fromApp ? `<button class="bz-btn" data-act="cal-back">${ico("bzleft", 15)}${esc(fromApp.name)}</button>` : f.view && !["home", "cal"].includes(f.view) ? `<button class="bz-btn" data-act="cal-back">${ico("bzleft", 15)}Back</button>` : "";
+  const nav = `<span class="bz-nav"><button class="bz-ib" data-act="cal-m" data-d="-1" aria-label="Previous month">${ico("bzleft", 16)}</button><button class="bz-btn" data-act="cal-m" data-d="0">Today</button><button class="bz-ib" data-act="cal-m" data-d="1" aria-label="Next month">${ico("bzright", 16)}</button></span>`;
+  const head = `<div class="bz-head"><div class="bz-ht"><h1>Calendar</h1><p class="num">${esc(pxcMonthLine(m))}</p></div><div class="bz-hr">${back}${nav}</div></div>`;
+  const chips = `<div class="bz-sw pxc-f" role="group" aria-label="Show">${[["", "All"]].concat(PXC_KEYS.map(k => [k, pxcName(k)])).map(([k, n]) =>
+    `<button data-act="cal-f" data-k="${k}" aria-pressed="${(UI.calF || "") === k}">${k ? `<i class="pxc-dot" style="${pxSc(k)}"></i>` : ""}${esc(n)}</button>`).join("")}</div>`;
+  const cells = days.map(d => {
+    const inM = d.slice(0, 7) === m, evs = inM ? pxcEvents(d).filter(pxcShow) : [], n = parse(d).getDate();
+    const pills = evs.slice(0, 3).map(e => `<span class="pxc-ev s-${e.st}" style="${pxSc(e.k)}">${esc(e.t)}</span>`).join("") + (evs.length > 3 ? `<span class="pxc-more">+${evs.length - 3} more</span>` : "");
+    const lab = fmtDate(d, { weekday: "long", day: "numeric", month: "long" }) + (evs.length ? `, ${evs.length} thing${evs.length === 1 ? "" : "s"}` : "");
+    return `<button class="pxc-d${inM ? "" : " out"}${d === t ? " now" : ""}${d === sel ? " sel" : ""}${d < t ? " past" : ""}" data-act="cal-day" data-d="${d}" aria-label="${esc(lab)}"${d === sel ? ` aria-current="date"` : ""}>
+      <span class="pxc-n num">${n}</span><span class="pxc-evs">${pills}</span><span class="pxc-dots" aria-hidden="true">${evs.slice(0, 4).map(e => `<i class="s-${e.st}" style="${pxSc(e.k)}"></i>`).join("")}</span></button>`;
+  }).join("");
+  const month = `<article class="bz-card pxc-m"><div class="pxc-g pxc-wd">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(x => `<span>${x}</span>`).join("")}</div><div class="pxc-g">${cells}</div>
+    <div class="pxc-key"><span><i class="pxc-ev s-done"></i>Done</span><span><i class="pxc-ev s-plan"></i>Planned</span><span><i class="pxc-ev s-due"></i>Due</span><span><i class="pxc-ev s-gate"></i>Milestone</span><span><i class="pxc-ev s-late"></i>Overdue</span></div></article>`;
+  // the chosen day, every line in full
+  const evs = pxcEvents(sel).filter(pxcShow), rows = [];
+  for (const e of evs) {
+    if (e.ses) { for (const s of e.ses) rows.push(`<li style="${pxSc(e.k)}"><i class="pxc-dot s-done"></i><span><b>${esc(sessionLabel(s))}</b><small>${esc(pxcName(e.k))} · ${hrs(s.m)} h${s.note ? " · " + esc(s.note) : ""}</small></span><button class="bz-btn sm" ${pxcOpen(e)}>Open</button></li>`); continue; }
+    rows.push(`<li style="${pxSc(e.k)}"${e.st === "late" ? ` class="late"` : ""}><i class="pxc-dot s-${e.st}"></i><span><b>${esc(e.t)}</b><small>${esc(pxcName(e.k))} · ${pxcState(e)}${e.sub ? " · " + esc(e.sub) : ""}</small></span><button class="bz-btn sm" ${pxcOpen(e)}>Open</button></li>`);
+  }
+  const dayAct = sel <= t ? `<button class="bz-btn sm" data-act="cal-past">${ico("plus", 14)}Log a session${sel === t ? "" : " on this day"}</button>` : "";
+  const dayCard = `<article class="bz-card pxc-day">${bzCardH(sel === t ? "Today" : fmtDate(sel, { weekday: "long", day: "numeric", month: "long" }), sel === t ? fmtDate(sel, { weekday: "long", day: "numeric", month: "long" }) : sel < t ? "Looking back" : `In ${daysBetween(t, sel)} day${daysBetween(t, sel) === 1 ? "" : "s"}`, dayAct)}
+    <ul class="pxc-list">${rows.join("") || `<li class="pxc-none"><span class="bz-muted">${sel < t ? "Nothing logged that day." : "Nothing on the calendar."}</span></li>`}</ul></article>`;
+  // the next two weeks, not done yet
+  const nx = []; for (let k = 1; k <= 14 && nx.length < 10; k++) { const d = addDays(t, k); for (const e of pxcEvents(d).filter(pxcShow)) if (e.st !== "done" && !(e.k === "frame" && e.st === "plan" && UI.calF !== "frame")) nx.push([d, e]); }
+  const soon = `<article class="bz-card">${bzCardH("Coming up", "The next two weeks")}
+    <ul class="bz-next">${nx.slice(0, 10).map(([d, e]) => `<li><button class="pxc-lk num" data-act="cal-day" data-d="${d}">${esc(bzD(d, { weekday: "short", day: "numeric", month: "short" }))}</button><span>${esc(e.t)}</span><i class="pxc-dot s-${e.st}" style="${pxSc(e.k)}" title="${esc(pxcName(e.k))}"></i></li>`).join("") || `<li><span></span><span class="bz-muted">Nothing dated in the next two weeks.</span><span></span></li>`}</ul></article>`;
+  return `<div class="px-page pxc-page">${head}${chips}<div class="pxc">${month}<div class="bz-colm pxc-side">${dayCard}${soon}</div></div></div>`;
 }
 /* ===== apps/frkit.js ===== */
 /* ---------- THE FRAME kit (0.4): what each move is, its drawn figure and muscles, the morning check-in,
@@ -5593,7 +6212,7 @@ function frSummary() {
 }
 registerApp({
   id: "frame", name: "THE FRAME", icon: "frame", study: false, line: "Training in blocks, at three levels, measured by tests.",
-  sections: [["today", "Today", "today"], ["train", "Train", "frame"], ["progress", "Progress", "chart"], ["fuel", "Fuel", "bowl"], ["playbook", "Playbook", "read"]],
+  sections: [["today", "Home", "home"], ["train", "Train", "frame"], ["progress", "Progress", "chart"], ["fuel", "Fuel", "bowl"], ["playbook", "Playbook", "read"]],
   view: frView, summary: frSummary,
   sync() { if (S.planTrack === "frame" && UI.frTab && FR_SEC[UI.frTab]) setSec("frame", FR_SEC[UI.frTab]); },
   onSec(sec) { if (FR_SEC[UI.frTab] !== sec) UI.frTab = frDefSec(sec); }
@@ -5857,7 +6476,42 @@ function frTodayPre() {
   const mv = rbLift && !mob ? `<article class="fx-card fx-moves"><div class="fx-ch"><span class="fx-lbl">${esc(i.ses)} · Stage ${i.st} · the moves</span><span class="fx-meta">${frPlace(t) === "G" ? "Gym" : "Home"} · ${esc(i.sg.tempo.toLowerCase())}</span></div>${frMoveRows(i.base, t)}</article>`
     : i.base === "Rebuild walk" ? `<article class="fx-card fx-moves"><div class="fx-ch"><span class="fx-lbl">The mobility circuit</span><span class="fx-meta">after the walk</span></div>${frMoveRows("Rebuild mobility", t)}</article>` : "";
   const due = frRbDue(t) ? frRbDueCard(t) : "";
-  return `<div class="fx-page fx-today fx-pre">${head}<div class="fx-tgrid"><div class="fx-c1">${due}${hero}${mv}${i.pre === "p0" ? frWalkTile(t) : ""}</div><div class="fx-c2">${ci}${frPreStats(t)}${i.pre === "rb" ? frRbWeekTile(t) : ""}${frMilestones(t)}</div></div></div>`;
+  /* 0.7: the Planex Home: head, the way back, five tiles, then the day, the calendar and the milestones with fuel. */
+  const pxh = `<div class="bz-head"><div class="bz-ht"><h1>${i.pre === "rb" ? `Rebuild · week ${i.wk} of 8` : `Phase 0 · day ${i.pd}`}</h1><p>${[dte, esc(i.block), i.pre === "rb" ? `Phase I from ${fmtDate(S.fr.start, { weekday: "short", day: "numeric", month: "short" })}` : `the Rebuild from ${fmtDate(S.fr.rb, { weekday: "short", day: "numeric", month: "short" })}${S.fr.rbok ? "" : ", once the physio agrees"}`].join(" · ")}</p></div>
+    <div class="bz-hr"><button class="bz-btn" data-act="fr-tab" data-tab="ci">${ico("moon", 16)}Morning check-in</button><button class="bz-btn" data-act="fr-tab" data-tab="tw">${ico("cal", 16)}Plan dates</button>${done && i.pre !== "p0" ? "" : `<button class="bz-btn pri" data-act="fr-start" data-day="${t}">${ico("pxplay", 12)}${i.pre === "p0" ? (wm ? "Another walk" : "Start a walk") : "Start session"}</button>`}</div></div>`;
+  return `<div class="px-page fx-today fx-pre">${pxh}${frWayBack(t)}${frTilesPx(t)}<div class="bz-hg"><div class="bz-colm bz-ga">${due}${hero}${mv}${i.pre === "p0" ? frWalkTile(t) : ""}</div><div class="bz-colm bz-gb">${ci}${frCalPx(t)}</div><div class="bz-colm bz-gc">${frMilestones(t)}${frFuelPx(t)}${i.pre === "rb" ? frRbWeekTile(t) : ""}</div></div></div>`;
+}
+/* The way back as a route: Phase 0, the Rebuild's three stages, the exit tests, Phase I and Gate 1. */
+function frWayBack(t) {
+  const p0 = S.fr.p0 || "2026-12-03", rb = S.fr.rb, on = !!S.fr.rbok, i = frPreInfo(t);
+  const L = [["P0", "Phase 0", p0, "From"], ["R1–R2", "Rebuild, stage 1", rb, on ? "" : "once the physio agrees ·"], ["R3–R5", "Stage 2", addDays(rb, 14), ""], ["R6–R8", "Stage 3", addDays(rb, 35), ""], ["Tests", "Exit tests", addDays(rb, 49), ""], ["I", "Phase I, Day 1", S.fr.start, ""], ["G1", "Gate 1", addDays(S.fr.start, 119), ""]];
+  const cur = i.pre === "p0" ? 0 : i.st === 1 ? 1 : i.st === 2 ? 2 : i.wk === 8 && i.dow === 0 ? 4 : 3;
+  const cells = L.map(([c, n, d, pre], k) => `<li class="px-step ${k < cur ? "done" : k === cur ? "now" : "next"}" style="--sc:var(--g-frame)"><span class="px-node"><i>${esc(c)}</i></span><b>${esc(n)}</b><small>${esc((pre ? pre + " " : "") + fmtDate(d, { weekday: "short", day: "numeric", month: "short" }))}</small></li>`).join("");
+  return `<article class="bz-card px-way">${bzCardH("The way back", i.pre === "p0" ? `V2R, back first: you are in Phase 0, day ${i.pd} (${i.settle ? "Settle" : "Recover"})` : `V2R: Rebuild week ${i.wk} of 8, stage ${i.st}`)}<ol class="px-route">${cells}</ol></article>`;
+}
+function frTilesPx(t) {
+  const r = frRow("frd", t) || {}, bs = frNum(r.bs), li = frLight(bs), aim = frWalkAim(t), wm = frNum(r.wm) || 0, tg = frTargets(t), eat = frDayTot(t), pr = frEaten(t).length ? eat.p : (frNum(r.pr) || 0);
+  const L = [["the Rebuild", S.fr.rb], ["the exit tests", addDays(S.fr.rb, 49)], ["Phase I", S.fr.start], ["Gate 1", addDays(S.fr.start, 119)]], nx = L.find(x => x[1] > t);
+  return `<div class="bz-tiles">` + bzTile("spine", bs == null ? "—" : bs, "Back this morning", bs == null ? "Not scored yet · check in" : `${FR_LIGHT[li]} light${r.leg === "Yes" ? " · leg symptoms" : " · no leg symptoms"}`, li) +
+    bzTile("pxwalk", wm, "Minutes walked today", `of about ${aim} min`, "", Math.min(100, wm / Math.max(1, aim) * 100)) +
+    bzTile("bzcheck", r.phys ? "Done" : "Not yet", "Physio exercises", r.phys ? "Marked done today" : "Tick them on the day card") +
+    bzTile("bowl", `${Math.round(pr)} g`, "Protein so far", `of ${tg.p} g · eat at maintenance`, "", Math.min(100, pr / Math.max(1, tg.p) * 100)) +
+    bzTile("bzclock", nx ? daysBetween(t, nx[1]) : "—", nx ? `Days to ${nx[0]}` : "Milestones", nx ? fmtDate(nx[1], { weekday: "short", day: "numeric", month: "short" }) + (nx[1] === S.fr.rb && !S.fr.rbok ? ", once the physio agrees" : "") : "All passed") + `</div>`;
+}
+function frCalPx(t) {
+  const dots = d => { const r = frRow("frd", d); if (!r) return []; const li = frLight(frNum(r.bs)), w = frNum(r.wm) || 0, c = frRow("frc", "X" + d); return (w || (c && c.st === "Done")) ? [li || "frame"] : li ? [li] : []; };
+  const list = [], p0 = S.fr.p0 || "2026-12-03";
+  for (let k = 0; k <= 7; k++) { const d = addDays(t, k), x = frPreInfo(d);
+    if (x.pre === "rb") list.push([d, x.ses, "frame"]); else if (k === 0) list.push([d, `Walk about ${frWalkAim(d)} min and the physio's work`, "frame"]);
+    if (x.pre === "p0" && x.pd === 15) list.push([d, "Settle ends; Recover begins", "frame"]);
+    if (parse(d).getDay() === 2 && k) list.push([d, "Tuesday reset: weekly check-in", "frame"]);
+    for (const [n, dd] of [["The Rebuild can start", S.fr.rb], ["Exit tests", addDays(S.fr.rb, 49)], ["Phase I, Day 1", S.fr.start]]) if (dd === d) list.push([d, n, "frame"]); }
+  return pxCalendar(dots, list, "Walk days by the morning light, and what is next", [["green", "Green"], ["amber", "Amber"], ["red", "Red"]]);
+}
+function frFuelPx(t) {
+  const tg = frTargets(t), e = frDayTot(t), row = (n, a, b) => `<li><span><span>${n}</span><small class="num">${Math.round(a)} of ${b}</small></span>${bzBar(a / Math.max(1, b) * 100, "ac")}</li>`;
+  return `<article class="bz-card">${bzCardH("Fuel today", "Maintenance while the back heals · protein stays at " + tg.p + " g", `<button class="bz-btn sm" data-act="sec" data-app="frame" data-v="fuel">Open Fuel</button>`)}
+    <ul class="px-keys">${row("Energy (kcal)", e.kcal, tg.kcal)}${row("Protein (g)", e.p, tg.p)}${row("Carbs (g)", e.c, tg.c)}${row("Fat (g)", e.f, tg.f)}</ul></article>`;
 }
 function frRbDueCard(t) {
   const late = t > S.fr.rb, nx = frTue(t > S.fr.rb ? t : S.fr.rb), list = frRbEntry(t);
@@ -6584,11 +7238,11 @@ function swView(sec) {
       `<div class="folder"><div class="lv home"><section>${swPracticeHtml()}</section><section>${twCards("sw").replace('<div class="lv home">', '<div class="lv">')}</section></div></div>`;
   }
   if (sec === "products") return appHead(a, "Products", "The nine apps the craft ships, from P01 Chama to P09 the tourism website.") + `<div class="folder">${swProducts()}</div>`;
-  return swToday();
+  return pxStudyHome("sw");   // 0.7: the Planex dashboard (swToday was 0.2's field-studio page)
 }
 registerApp({
   id: "sw", name: "Software", icon: "sw", study: true, line: "A craft, learned by shipping.",
-  sections: [["today", "Today", "today"], ["path", "Path", "plan"], ["learn", "Learn", "read"], ["practice", "Practice", "cards"], ["products", "Products", "proof"]],
+  sections: [["today", "Home", "home"], ["learn", "Learn", "read"], ["path", "Path", "plan"], ["practice", "Practice", "cards"], ["products", "Products", "proof"]],
   view: swView, summary: () => queueSummary("sw")
 });
 /* ===== apps/plain.js ===== */
@@ -6604,9 +7258,11 @@ function plainView(id) {
     const a = appOf(id), later = `<span class="later">Coming in a later version: ${esc(LATER[id])}</span>`;
     if (sec === "queue") {
       const pd = planData(id, logged());
-      return appHead(a, "Queue", `${pd.open.length} open · work the top item; move things when the order is wrong.`) + `<div class="folder">${queueBoard(id)}</div>`;
+      return appHead(a, "Path", `${pd.open.length} open · work the top item; move things when the order is wrong.`) + `<div class="folder">${queueBoard(id)}</div>`;
     }
     if (sec === "learn") return learnView(id);
+    if (sec === "reg" && id === "str") return pxStrRegPage();
+    return pxStudyHome(id);   // 0.7: the Planex dashboard
     const nx = nextItem(id), st = nx ? stageOf(nx) : ["", ""];
     return todayLayout(todayHead(id, esc(st[0] || a.name), a.name, `${esc(tw(id).line)}<br>${later}`), ladderCard(id), briefStudy(id) + weekCard(id), comingCard(id, 4) + sessionsCard(id));
   };
@@ -6615,12 +7271,13 @@ for (const [id, name, icon, line] of [
   ["str", "Structural", "str", "Engineering judgement, built by hand calculation and checked in software."],
   ["ai", "AI", "ai", "Use it, build with it, build systems of it, then direct it."],
   ["ent", "Entrepreneurship", "ent", "A business, proved by customers who pay."]
-]) registerApp({ id, name, icon, line, study: true, sections: [["today", "Today", "today"], ["learn", "Learn", "read"], ["queue", "Queue", "plan"]], view: plainView(id), summary: () => queueSummary(id) });
+]) registerApp({ id, name, icon, line, study: true, sections: [["today", "Home", "home"], ["learn", "Learn", "read"], ["queue", "Path", "plan"]].concat(id === "str" ? [["reg", "Registration", "pxflag"]] : []), view: plainView(id), summary: () => queueSummary(id) });
 /* Business registers itself in apps/bz.js (0.6). */
 /* The rail and Home list the apps in this order: the four study apps, then THE FRAME and Business. */
 APPS.sort((x, y) => ["sw", "str", "ai", "ent", "frame", "biz"].indexOf(x.id) - ["sw", "str", "ai", "ent", "frame", "biz"].indexOf(y.id));
 /* ===== cc/home.js ===== */
-/* ---------- command center: Home (0.2, field studio) ----------
+/* ---------- command center: Home ----------
+   0.7 draws it in engines/px.js; the week line below is shared. (0.2's field-studio week hero and tiles stay for reference.)
    The week is the hero: study hours against the plan, by day and split by app. Beside it, the brief: one plain
    sentence and one action. Below, one tile per app, drawn only from each app's summary(). */
 function homeEyebrow(st, t) {
@@ -6650,19 +7307,8 @@ function appTile(a, s, room) {
     <div class="tnext"><span class="lbl">Next</span><span class="clamp2">${s.next ? esc(s.next.t) : "Nothing open"}</span></div>
     <div class="tst${room ? " room" : ""}"><i></i><span class="clamp1">${room ? "Most room left" : esc(s.status === "paused" ? "Paused" : s.line || STATUS_TXT[s.status] || "")}</span></div></article>`;
 }
-function viewHome() {
-  const t = todayIso(), st = weekStatus(monday(t)), tm = S.timer, p = pauseOn(t), last = lastSession();
-  let hint = "";
-  if (p) hint = `<div class="banner"><div><b>Paused for: ${esc(p.reason || "an engagement")}</b>, until ${fmtDate(p.until)}. The study queues are frozen where you left them.</div><div class="row"><button class="btn sm" data-act="end-pause">End the pause now</button></div></div>`;
-  else if (S.pause && S.pause.until < t) hint = `<div class="banner good"><div><b>Your engagement ended ${fmtDate(S.pause.until)}.</b> Each queue resumes at the same item.</div><div class="row"><button class="btn sm" data-act="end-pause">Resume the full plan</button></div></div>`;
-  else if (!tm && last && daysBetween(last.d, t) >= 3) hint = `<div class="hint"><b>Welcome back.</b> Your last session was ${fmtDate(last.d)}: ${esc(sessionLabel(last))}. The queues did not move while you were away.</div>`;
-  const cq = cardQueue(), nq = noteQueue(), oq = openQs(), sg = suggestions().find(x => appOf(x.r.tr.id) && x.it), room = !tm && sg && st.plan.mode !== "pause" ? sg.r.tr.id : "";
-  const chip = (n, one, many, act) => `<button ${act}><b class="num">${n}</b>${n === 1 ? one : many}</button>`;
-  return `<section class="head2 cc"><div class="ht"><span class="lbl">${esc(homeEyebrow(st, t))}</span><h1>${fmtDate(t, { weekday: "long", day: "numeric", month: "long" })}</h1></div>
-      <div class="chiprow">${chip(cq.all.length, "card due", "cards due", `data-act="rv-start"`)}${chip(nq.length, "note to re-read", "notes to re-read", `data-act="rr-start"`)}${chip(oq.length, "open question", "open questions", `data-act="lib-notes" data-v="open"`)}</div></section>
-    ${hint}<div class="hrow">${weekHero(st, t)}${briefHome()}</div>
-    <section class="tiles2" aria-label="Apps">${APPS.map(a => appTile(a, a.summary(), a.id === room)).join("")}</section>`;
-}
+/* 0.7: Planex. Home is a dashboard like Business's, with today's agenda worked in as the day's route (engines/px.js). */
+function viewHome() { return pxCcHome(); }
 /* ===== cc/week.js ===== */
 function viewWeek() {
   const t = todayIso(), wk = viewWk(), off = UI.wkOff || 0, st = weekStatus(wk), ws = weekSessions(wk), goal = st.plan.goal, mode = st.plan.mode, h = [];
@@ -7451,6 +8097,27 @@ document.addEventListener("drop", e => { const z = e.target.closest && e.target.
 { const sec0 = ACT.sec, app0 = ACT.app;
   ACT.sec = function (el, e) { if (el.dataset.app === "biz") { UI.bzP = null; UI.bzRep = null; UI.bzMenu = null; } return sec0.call(this, el, e); };
   ACT.app = function (el, e) { if (el.dataset.app === "biz") { UI.bzRep = null; UI.bzMenu = null; } return app0.call(this, el, e); }; }
+
+/* ---------- 0.7: the Planex Home pages ---------- */
+Object.assign(ACT, {
+  "px-skip"(el) { const t = todayIso(); S.h2.agSkip = { [t]: [...(((S.h2.agSkip || {})[t]) || []), el.dataset.id] }; save(); render(); },
+  "px-unskip"() { S.h2.agSkip = {}; save(); render(); },
+  "px-cal"(el) { const m = UI.pxCal || todayIso().slice(0, 7), d = parse(m + "-01"); d.setMonth(d.getMonth() + (+el.dataset.d)); UI.pxCal = iso(d).slice(0, 7); render(); },
+  "px-g"(el) { UI.pxG = el.dataset.k != null ? +el.dataset.k : ((UI.pxG || 0) + (+el.dataset.d) + 4) % 4; render(); },
+  "px-ga"(el) { UI.pxGa = el.dataset.k != null ? +el.dataset.k : ((UI.pxGa || 0) + (+el.dataset.d) + 2) % 2; render(); }
+});
+document.addEventListener("change", e => { const el = e.target; if (!el.dataset || el.dataset.chg !== "px-done") return; const i = item(el.dataset.id); if (!i) return;
+  if (el.checked) { i.st = "done"; i.doneAt = todayIso(); } else { i.st = "open"; delete i.doneAt; } touch(i); save(); render(); });
+
+/* the Calendar page (0.7): opened from the top bar; inside an app it starts filtered to that app */
+Object.assign(ACT, {
+  "cal-open"() { const a = ctx(), t = todayIso(); if (S.view !== "cal") UI.calFrom = { view: S.view, tr: S.planTrack }; UI.calF = a ? a.id : ""; UI.calM = t.slice(0, 7); UI.calDay = t; S.view = "cal"; save(); render(); toTop(); },
+  "cal-back"() { const f = UI.calFrom || { view: "home" }; S.view = f.view || "home"; if (f.tr) S.planTrack = f.tr; save(); render(); toTop(); },
+  "cal-m"(el) { const d = +el.dataset.d, t = todayIso(); if (!d) { UI.calM = t.slice(0, 7); UI.calDay = t; } else { const [y, m] = (UI.calM || t.slice(0, 7)).split("-").map(Number), n = new Date(y, m - 1 + d, 1); UI.calM = `${n.getFullYear()}-${pad(n.getMonth() + 1)}`; } render(); },
+  "cal-day"(el) { UI.calDay = el.dataset.d; UI.calM = el.dataset.d.slice(0, 7); render(); },
+  "cal-f"(el) { UI.calF = el.dataset.k; render(); },
+  "cal-past"() { const k = UI.calF; pastSessionDlg(k && appOf(k) && k !== "biz" ? k : undefined); const i = $("#p-d"); if (i && UI.calDay && UI.calDay <= todayIso()) i.value = UI.calDay; }
+});
 /* ===== boot.js ===== */
 /* ---------- boot ---------- */
 (async function boot() {
