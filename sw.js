@@ -1,7 +1,7 @@
 /* HAMWE 2 offline cache. Network first, so updates arrive when online; its own cache when offline.
    Only caches named "hamwe2-..." are ever cleared or read, so HAMWE 1 ("unity-...") on the same address keeps its own. */
-const CACHE = "hamwe2-v0.7";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "favicon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
+const CACHE = "hamwe2-v0.8";
+const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "favicon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "img/basecamp-day.webp", "img/basecamp-dusk.webp",
   "fonts/google-sans-latin-400-normal.woff2", "fonts/google-sans-latin-500-normal.woff2", "fonts/google-sans-latin-600-normal.woff2", "fonts/google-sans-latin-700-normal.woff2",
   "lib/marked.min.js", "lib/katex.min.js",
   "volumes/Mvuke_Programme_Control_Pack.md", "volumes/Mvuke_V01_Foundation_People_Governance.md", "volumes/Mvuke_V04_Sourcing_Growing_Quality.md", "volumes/Mvuke_V05_Products_Pricing.md", "volumes/Mvuke_V06_Marketing_Sales.md", "volumes/Mvuke_V07_Operations_Fulfilment.md", "volumes/Mvuke_V08_Finance_Funding.md", "volumes/Mvuke_V09_Technology.md", "volumes/Mvuke_V11_Group_Merger_Shop.md", "volumes/Planties_Pilot_Holiday_Market_Test.md", "volumes/Planties_R04_Horticulture_Production.md", "volumes/Planties_V00_Overview.md", "volumes/Planties_V06_Marketing_Sales.md", "volumes/Planties_V07_Operations_Fulfilment.md",
