@@ -2271,7 +2271,8 @@ body:has(.inner[data-app="biz"]){background:var(--outer)}
 .inner[data-app="biz"] .tabs button[aria-current="page"],.inner[data-app="biz"] ~ .bnav button[aria-current="page"]{background:var(--pri);color:var(--on-pri)}
 
 /* ---- page and head ---- */
-.bz-page{display:flex;flex-direction:column;gap:16px;width:100%;max-width:1360px;margin:0 auto;min-width:0;font-size:14px}
+main[data-view]:has(.bz-page){max-width:2200px}
+.bz-page{display:flex;flex-direction:column;gap:16px;width:100%;margin:0 auto;min-width:0;font-size:14px}
 .bz-page button{font:inherit;color:inherit}
 .bz-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 20px;flex-wrap:wrap;min-width:0;padding:2px 2px 4px}
 .bz-ht{min-width:0;display:flex;flex-direction:column;gap:4px}
@@ -2351,6 +2352,17 @@ body:has(.inner[data-app="biz"]){background:var(--outer)}
 .bz-two{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
 @media (min-width:1100px){.bz-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.bz-grid.wide{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.bz-grid.side{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
 @media (min-width:1000px){.bz-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bz-two.w{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+/* Home: projects and the board; calendar and decisions; graphs and Ask AI. One column on the phone, two on a laptop, three on a wide screen. */
+.bz-hg{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+@media (min-width:1100px){.bz-hg{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"a b" "a c";grid-template-rows:auto 1fr}.bz-ga{grid-area:a}.bz-gb{grid-area:b}.bz-gc{grid-area:c}}
+@media (min-width:1700px){.bz-hg{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a b c";grid-template-rows:auto}}
+/* Projects: the decision log beside the table once there is room for both. */
+@media (min-width:1100px){.bz-grid.pj{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1500px){.bz-grid.pj{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+/* Numbers: two across on a laptop, three on a wide screen (import, week, spend; then sales, work, pipeline). */
+.bz-ng{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch}
+@media (min-width:1000px){.bz-ng{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (min-width:1700px){.bz-ng{grid-template-columns:repeat(3,minmax(0,1fr))}.bz-ng > :nth-child(1){order:1}.bz-ng > :nth-child(2){order:2}.bz-ng > :nth-child(4){order:3}.bz-ng > :nth-child(3){order:4}.bz-ng > :nth-child(5){order:5}.bz-ng > :nth-child(6){order:6}}
 
 /* ---- Home tiles ---- */
 .bz-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
@@ -2369,7 +2381,7 @@ body:has(.inner[data-app="biz"]){background:var(--outer)}
 .bz-th{font-size:12px;color:var(--muted);padding:0 8px 8px}
 .bz-tr{padding:10px 8px;border:0;border-top:1px solid var(--line);background:none;text-align:left;width:100%;font:inherit;color:inherit}
 button.bz-tr{cursor:pointer}
-button.bz-tr:hover{background:var(--sunk);border-radius:12px;border-top-color:transparent}
+button.bz-tr:hover{background:var(--bz-hi);border-radius:12px;border-top-color:transparent}
 .bz-tr > *{min-width:0}
 .bz-tr > .bz-tag{justify-self:start}
 .bz-ptab{--cols:minmax(150px,1.6fr) 96px minmax(80px,.8fr) 70px minmax(120px,1.5fr) 88px 66px}
@@ -2478,6 +2490,26 @@ button.bz-tr:hover{background:var(--sunk);border-radius:12px;border-top-color:tr
 .bz-ask b{font-size:15px;font-weight:600}
 .bz-ask small{font-size:12.5px;color:var(--muted)}
 .bz-askb{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---- the projects timeline ---- */
+.bz-tline{position:relative;display:flex;flex-direction:column;--nw:200px}
+.bz-tlr{display:grid;grid-template-columns:var(--nw) minmax(0,1fr);gap:12px;align-items:center;min-height:44px;border:0;border-top:1px solid var(--line);background:none;padding:0 4px;text-align:left;width:100%;cursor:pointer}
+.bz-tlr.hd{min-height:22px;border-top:0;cursor:default}
+button.bz-tlr:hover{background:var(--bz-hi);border-radius:10px}
+.bz-tln{display:flex;align-items:center;gap:8px;min-width:0;font-size:13.5px;font-weight:500}
+.bz-tln > span:last-child{display:flex;flex-direction:column;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bz-tln small{font-size:11.5px;color:var(--muted);font-weight:400}
+.bz-tlt{position:relative;height:100%;min-height:22px;align-self:stretch}
+.bz-tlr.hd small{position:absolute;top:2px;font-size:11.5px;color:var(--muted);white-space:nowrap;padding-left:4px}
+.bz-tlm{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.bz-tlb{position:absolute;top:50%;height:14px;margin-top:-7px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.bz-tlb.f-mv{background:color-mix(in srgb,var(--bz-mv) 30%,transparent)}.bz-tlb.f-pl{background:color-mix(in srgb,var(--bz-pl) 30%,transparent)}
+.bz-tlb b{display:block;height:100%;background:var(--ink);border-radius:99px}
+.bz-tlb.f-mv b{background:var(--bz-mv)}.bz-tlb.f-pl b{background:var(--bz-pl)}
+.bz-tlb.risk{outline:2px solid var(--tf-red);outline-offset:1px}
+.bz-tlg{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;background:var(--ink);transform:rotate(45deg);border-radius:2px;border:2px solid var(--card)}
+.bz-tlnow{position:absolute;top:0;bottom:0;left:calc(var(--nw) + 16px + (100% - var(--nw) - 20px) * var(--x) / 100);width:2px;background:var(--ink);opacity:.45;z-index:1;pointer-events:none;border-radius:2px}
+@container (max-width:560px){.bz-tline{--nw:118px}.bz-tln small{display:none}}
 
 /* ---- project page ---- */
 .bz-sum{gap:16px}
@@ -2673,7 +2705,7 @@ button.bz-tr:hover{background:var(--sunk);border-radius:12px;border-top-color:tr
 "use strict";
 /* HAMWE 2: the mini-apps version of HAMWE. Six apps report to one command center.
    build.py assembles this file and the rest of source/src into one offline index.html. */
-const VERSION = "0.6";
+const VERSION = "0.6.1";
 /* HAMWE 2 keeps its own storage, so it can share a GitHub Pages address with HAMWE 1,
    which uses the IndexedDB "unity" and the localStorage prefix "unity.". */
 const STORE = { db: "hamwe2", state: "hamwe2.state", k: "hamwe2.k." };
@@ -6200,20 +6232,36 @@ function bzContext() {
 function bzHome() {
   const v = bzVen(), ps = bzProjects().filter(p => p.st !== "done"), dec = bzDecisions().filter(d => d.st === "pend").sort((a, b) => (a.by || "9999").localeCompare(b.by || "9999")).slice(0, 4);
   return bzHead(bzGreet(), bzContext()) + bzTiles() +
-    `<div class="bz-grid"><div class="bz-colm">
+    `<div class="bz-hg"><div class="bz-colm bz-ga">
       <article class="bz-card">${bzCardH("Projects", `${v === "all" ? "Both businesses" : BZV[v]} · ${ps.length} active`, `<button class="bz-btn sm" data-act="bz-go" data-s="projects">View all${ico("bzright", 14)}</button>`)}${bzProjTable(ps.slice(0, 7))}</article>
-      <article class="bz-card">${bzCardH("Task board", `Everyone's tasks${v === "all" ? ", both businesses" : ", " + BZV[v]}`, `<button class="bz-btn sm pri" data-act="bz-task">${ico("plus", 14)}Add task</button>`)}${bzBoard(bzTasks(), 2)}</article>
-      ${bzAskCard()}</div>
-    <div class="bz-colm">${bzCalendar(1)}${bzCarousel()}${bzDecCard(dec, "Decisions pending", v === "all" ? "From both decision logs" : `From ${BZV[v]}'s decision log`)}</div></div>`;
+      <article class="bz-card">${bzCardH("Task board", `Everyone's tasks${v === "all" ? ", both businesses" : ", " + BZV[v]}`, `<button class="bz-btn sm pri" data-act="bz-task">${ico("plus", 14)}Add task</button>`)}${bzBoard(bzTasks(), 2)}</article></div>
+    <div class="bz-colm bz-gb">${bzCalendar(1)}${bzAskCard()}</div>
+    <div class="bz-colm bz-gc">${bzCarousel()}${bzDecCard(dec, "Decisions pending", v === "all" ? "From both decision logs" : `From ${BZV[v]}'s decision log`)}</div></div>`;
 }
 
 /* ---------- Projects ---------- */
+/* A timeline of the projects: one bar each from start to end, filled as far as its tasks are done, its gate marked, today a line. */
+function bzTimeline(list) {
+  if (!list.length) return "";
+  const t = bzT(), ends = list.map(p => (p.gate && p.gate.date > (p.end || "") ? p.gate.date : p.end) || t), starts = list.map(p => p.start || t);
+  const a = [...starts, t].sort()[0].slice(0, 7) + "-01", bd = parse([...ends, t].sort().pop()); bd.setMonth(bd.getMonth() + 1, 1); const b = iso(bd), span = Math.max(1, daysBetween(a, b));
+  const pos = d => Math.max(0, Math.min(100, daysBetween(a, d) / span * 100)), months = [];
+  for (const m = parse(a); iso(m) < b; m.setMonth(m.getMonth() + 1)) months.push(iso(m));
+  const step = months.length > 9 ? 2 : 1;
+  const head = `<div class="bz-tlr hd"><span></span><span class="bz-tlt">${months.map((m, k) => k % step ? "" : `<small style="left:${pos(m).toFixed(2)}%">${fmtDate(m, { month: "short" })}${m.slice(5, 7) === "01" || k === 0 ? " " + m.slice(2, 4) : ""}</small>`).join("")}</span></div>`;
+  const rows = list.map(p => { const l = pos(p.start || t), r = pos(p.end || p.start || t), pct = bzProjPct(p), st = bzProjSt(p);
+    return `<button class="bz-tlr" data-act="bz-proj" data-id="${esc(p.id)}"><span class="bz-tln">${bzDot(p.v)}<span>${esc(p.name)}<small>${esc(BZV[p.v])}</small></span></span>
+      <span class="bz-tlt">${months.map(m => `<i class="bz-tlm" style="left:${pos(m).toFixed(2)}%"></i>`).join("")}<i class="bz-tlb f-${p.v}${st === "risk" ? " risk" : ""}" style="left:${l.toFixed(2)}%;width:${Math.max(1.2, r - l).toFixed(2)}%" title="${esc(`${bzD(p.start)} – ${bzD(p.end)} · ${Math.round(pct)}% done`)}"><b style="width:${pct.toFixed(1)}%"></b></i>${p.gate ? `<em class="bz-tlg" style="left:${pos(p.gate.date).toFixed(2)}%" title="${esc(p.gate.name + " · " + bzD(p.gate.date))}"></em>` : ""}</span></button>`; }).join("");
+  return `<article class="bz-card">${bzCardH("Timeline", `${fmtDate(a, { month: "long", year: "numeric" })} to ${fmtDate(iso(new Date(bd.getTime() - 864e5)), { month: "long", year: "numeric" })} · the line is today, the diamond a gate`)}
+    <div class="bz-tline"><div class="bz-tlnow" style="--x:${pos(t).toFixed(2)}"></div>${head}${rows}</div></article>`;
+}
+
 function bzProjectsPage() {
   const all = bzProjects(), act = all.filter(p => p.st !== "done"), fin = all.filter(p => p.st === "done");
   return bzHead("Projects", `${act.length} active${fin.length ? ` · ${fin.length} done` : ""} · each with its tasks, gate and decisions`) +
-    `<article class="bz-card">${bzCardH("Projects", "Open one to see its tasks, gate and decision log", `<button class="bz-btn sm pri" data-act="bz-pedit">${ico("plus", 14)}New project</button>`)}${bzProjTable(act, { gateCol: 1 })}</article>` +
-    (fin.length ? `<article class="bz-card">${bzCardH("Done", "")}${bzProjTable(fin)}</article>` : "") +
-    bzDecCard(bzDecisions().sort((a, b) => ((a.st !== "pend") - (b.st !== "pend")) || (a.by || a.made || "").localeCompare(b.by || b.made || "")), "Decision log", `${bzDecisions().filter(d => d.st === "pend").length} pending · ${bzDecisions().filter(d => d.st === "made").length} made`);
+    `<div class="bz-grid pj"><div class="bz-colm"><article class="bz-card">${bzCardH("Projects", "Open one to see its tasks, gate and decision log", `<button class="bz-btn sm pri" data-act="bz-pedit">${ico("plus", 14)}New project</button>`)}${bzProjTable(act, { gateCol: 1 })}</article>` +
+    bzTimeline(act) + (fin.length ? `<article class="bz-card">${bzCardH("Done", "")}${bzProjTable(fin)}</article>` : "") + `</div><div class="bz-colm">` +
+    bzDecCard(bzDecisions().sort((a, b) => ((a.st !== "pend") - (b.st !== "pend")) || (a.by || a.made || "").localeCompare(b.by || b.made || "")), "Decision log", `${bzDecisions().filter(d => d.st === "pend").length} pending · ${bzDecisions().filter(d => d.st === "made").length} made`) + `</div></div>`;
 }
 function bzProjectPage(id) {
   const p = bzProj(id); if (!p) { UI.bzP = null; return bzProjectsPage(); }
@@ -6295,8 +6343,8 @@ function bzNumbersPage() {
       <div class="bz-wg" style="--n:${vs.length}"><span></span>${vs.map(x => `<span class="bz-vh">${bzVLine(x)}</span>`).join("")}${fields.map(([k, n]) => `<span>${n}</span>${vs.map(x => { const r = (S.bzw || []).find(w => w.id === `${x}|${wk}`) || {}; return `<input type="number" min="0" step="any" name="${x}.${k}" value="${r[k] ?? ""}" aria-label="${n}, ${BZV[x]}">`; }).join("")}`).join("")}</div>
       <div class="bz-row"><button class="bz-btn sm pri" type="submit">Save the week</button><small class="bz-muted">Sales and orders here count only for weeks with no imported days.</small></div></form></article>`;
   const caps = `<div class="bz-caps">${["mv", "pl"].filter(x => v === "all" || x === v).map(x => `<label><span class="bz-capl">${bzVLine(x)}<span>cap, KES</span></span><input type="number" min="0" step="500" data-chg="bz-cap" data-v="${x}" value="${(S.bz.cap || {})[x] ?? ""}"></label>`).join("")}</div>`;
-  const g = [0, 1, 2, 3].map(k => { const x = bzGraph(k, k === 0 ? 680 : 560); return `<article class="bz-card">${bzCardH(x.title, x.sub)}${x.body}${k === 1 ? caps : ""}</article>`; });
-  return bzHead("Numbers", "From the Sheet and your weekly entries · the four graphs on Home", "", 1) + `<div class="bz-two">${impCard}${wkCard}</div><div class="bz-two w">${g[0]}${g[1]}</div><div class="bz-two">${g[2]}${g[3]}</div>`;
+  const g = [0, 1, 2, 3].map(k => { const x = bzGraph(k, k === 0 ? 560 : 480); return `<article class="bz-card">${bzCardH(x.title, x.sub)}${x.body}${k === 1 ? caps : ""}</article>`; });
+  return bzHead("Numbers", "From the Sheet and your weekly entries · the four graphs on Home", "", 1) + `<div class="bz-ng">${impCard}${wkCard}${g[0]}${g[1]}${g[2]}${g[3]}</div>`;
 }
 
 /* ---------- Playbooks ---------- */

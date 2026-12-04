@@ -1,6 +1,6 @@
 /* HAMWE 2 offline cache. Network first, so updates arrive when online; its own cache when offline.
    Only caches named "hamwe2-..." are ever cleared or read, so HAMWE 1 ("unity-...") on the same address keeps its own. */
-const CACHE = "hamwe2-v0.6";
+const CACHE = "hamwe2-v0.6.1";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "favicon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
   "fonts/google-sans-latin-400-normal.woff2", "fonts/google-sans-latin-500-normal.woff2", "fonts/google-sans-latin-600-normal.woff2", "fonts/google-sans-latin-700-normal.woff2",
   "lib/marked.min.js", "lib/katex.min.js",
