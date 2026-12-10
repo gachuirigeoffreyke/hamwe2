@@ -26,6 +26,9 @@ self.onmessage = async (ev) => {
       py.setStdout({ raw: c => { buf += String.fromCharCode(c); } });
       py.setStderr({ batched: s => { flush(); out.push({ t: 'err', s }); } });
       py.setStdin({ stdin: () => { asked++; if (!lines.length) return undefined; const l = lines.shift(); buf += l + '\n'; return l; } });
+      // a lesson's files (P06 on): each run starts in a fresh folder holding just them; other runs start at home
+      if (m.files) { py.globals.set('__files', py.toPy(m.files)); py.runPython("import os, shutil\nos.chdir('/home/pyodide')\nd = '/home/pyodide/lesson'\nshutil.rmtree(d, ignore_errors=True)\nos.makedirs(d)\nfor k, v in __files.items():\n    p = os.path.join(d, k)\n    os.makedirs(os.path.dirname(p), exist_ok=True)\n    open(p, 'w').write(v)\nos.chdir(d)\ndel __files"); }
+      else py.runPython("import os\nos.chdir('/home/pyodide')");
       // a fresh namespace per run, so one Try it doesn't leak into the next
       const ns = py.globals.get('dict')();
       try {

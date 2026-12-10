@@ -4,10 +4,10 @@
 
 | Field | Value |
 |---|---|
-| Version / date | 0.2 · 10 Dec 2026 (batch 2: P03 and P04, built into HAMWE 2 0.13) |
+| Version / date | 0.3 · 10 Dec 2026 (batch 3: P05 and P06, built into HAMWE 2 0.15) |
 | Replaces | C02.M01–M03 (the old Python refresh). They stay in the Library as reference |
 | Prerequisites | Lesson zero. No Python before |
-| Hour budget | P01 2.5 h · P02 2.5 h · P03 3 h · P04 3 h (P05–P09 and Project 1 arrive in later batches) |
+| Hour budget | P01 2.5 h · P02 2.5 h · P03 3 h · P04 3 h · P05 3 h · P06 3 h (P07–P09 and Project 1 arrive in later batches) |
 | AI | Explains only. See lesson zero, part 4 |
 
 ## 0. About this volume
@@ -17,6 +17,8 @@
 The old Python module was a refresh for someone who already programmed. This volume starts from nothing and climbs in rungs, one idea each, like *Workbench from zero*. The two volumes alternate: a Python rung, then a workbench rung.
 
 Python runs inside HAMWE for now. Each Try it has a code box with a **Run** button, so there is nothing to install and nothing to break. In R08 the same programs move onto your laptop.
+
+From P06 on, a lesson can come with files. Each run starts in a fresh folder holding just those files, so a program that writes a file reads it back in the same run, and a mistake never carries into the next Try it.
 
 ### 0.2 The rungs
 
@@ -2892,6 +2894,1515 @@ Use these only for a part that **needed help**, three days later, cold.
 
 ---
 
+## [C02.P05] Dictionaries, sets, tuples: looking things up by key
+
+**Time:** about 3 h over two or three sittings. **AI:** explains only (lesson zero, part 4).
+**You need:** P01 to P04.
+**Practice:** HAMWE's Python, inside each Try it.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Make** a dictionary, look a value up by its key, and add, change and delete entries.
+2. **Ask** safely for a key that may be missing, with `in` and `.get()`.
+3. **Loop** over a dictionary's keys, values and pairs.
+4. **Use** a tuple for a fixed group of values, unpack it, and return two values from a function.
+5. **Count** and **total** with a dictionary: attendance per member, contributions per member.
+6. **Keep** records as a list of dictionaries, and find things in them.
+7. **Use** a set for unique values, and compare two groups with `|`, `&` and `-`.
+8. **Diagnose** `KeyError`, a string key that should have been a name, a list used as a key, changing a tuple, `{}` taken for a set, indexing a set, and a dictionary changed while you loop over it.
+
+### Why this lesson (5 min)
+
+P03's lists find things by **position**: `members[2]`. But you rarely know the position. You know the **name**: how much has Otieno paid? A **dictionary** answers that directly, by key.
+
+Most real data is shaped like this: a member and their phone number, a month and its total, a setting and its value. Chama's database rows reach Python as dictionaries, and JSON, which every web API sends (Stage 2), turns into dictionaries and lists. Tuples and sets are the two smaller tools beside them.
+
+### Part 1 · A dictionary: values by key (20 min)
+
+**The idea.** A dictionary holds **pairs**: a key and its value.
+
+```
+contributions = {"Wanjiku": 500, "Otieno": 1000}
+                  key        value
+```
+
+- Curly brackets, `key: value` pairs, commas between them.
+- **Look up** with the key in square brackets: `contributions["Otieno"]` gives `1000`.
+- **Add or change** the same way: `contributions["Akinyi"] = 300` adds a pair, or replaces the value if `Akinyi` is already there. Each key appears once.
+- **Delete** with `del contributions["Otieno"]`.
+- `len(contributions)` is the number of pairs; `"Kamau" in contributions` checks the **keys**.
+- A dictionary keeps its pairs in the order they were added.
+
+Keys are usually strings or numbers. Values can be anything: numbers, strings, lists, even other dictionaries.
+
+**Worked example.**
+
+```python
+contributions = {"Wanjiku": 500, "Otieno": 1000}
+print(contributions["Otieno"])
+
+contributions["Akinyi"] = 300
+contributions["Wanjiku"] = 700
+print(contributions)
+print(len(contributions))
+
+del contributions["Otieno"]
+print(contributions)
+print("Otieno" in contributions, "Akinyi" in contributions)
+```
+
+```
+1000
+{'Wanjiku': 700, 'Otieno': 1000, 'Akinyi': 300}
+3
+{'Wanjiku': 700, 'Akinyi': 300}
+False True
+```
+
+Setting `Wanjiku` a second time replaced 500 with 700: one key, one value. After `del`, `Otieno` is gone, keys and value together.
+
+**Try it.**
+
+1. Predict every line, then run it.
+```python
+phones = {"Wanjiku": "0712 345 678", "Kamau": "0733 111 222"}
+phones["Chebet"] = "0722 987 654"
+print(len(phones))
+print(phones["Chebet"])
+print("Otieno" in phones)
+```
+2. Make a dictionary `fines` with three members and their fines (any amounts). Then: raise one fine by 50, remove another member, and print the dictionary.
+
+<details><summary>Answer to 1</summary>
+
+```python
+phones = {"Wanjiku": "0712 345 678", "Kamau": "0733 111 222"}
+phones["Chebet"] = "0722 987 654"
+print(len(phones))
+print(phones["Chebet"])
+print("Otieno" in phones)
+```
+
+```
+3
+0722 987 654
+False
+```
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+Raising a fine: read it and write it back in one line, `fines["Kamau"] = fines["Kamau"] + 50`, or the shorter `fines["Kamau"] += 50`.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+fines = {"Kamau": 100, "Otieno": 50, "Njeri": 200}
+fines["Kamau"] += 50
+del fines["Otieno"]
+print(fines)
+```
+
+```
+{'Kamau': 150, 'Njeri': 200}
+```
+</details>
+
+### Part 2 · A key that might be missing (15 min)
+
+**The idea.** Asking for a key that isn't there is an error, `KeyError`, which stops the program. Two safe ways:
+
+- **Check first** with `in`: `if name in contributions:`.
+- **Ask with a fallback** with `.get()`: `contributions.get(name, 0)` gives the value if `name` is a key, and `0` if not. Without the second argument, `.get()` gives `None`.
+
+Use `[]` when the key must be there (a missing one is a mistake you want to hear about), and `.get()` when missing is normal.
+
+**Worked example.**
+
+```python
+contributions = {"Wanjiku": 500, "Otieno": 1000}
+print(contributions.get("Kamau", 0))
+print(contributions.get("Kamau"))
+if "Kamau" in contributions:
+    print("Kamau paid", contributions["Kamau"])
+else:
+    print("Kamau hasn't paid yet")
+print(contributions["Kamau"])
+```
+
+```
+0
+None
+Kamau hasn't paid yet
+Traceback (most recent call last):
+  File "main.py", line 8, in <module>
+    print(contributions["Kamau"])
+          ~~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'Kamau'
+```
+
+The traceback's last line names the missing key. The `~~~^^^` marks show exactly which lookup failed.
+
+**Try it.** `rates = {"normal": 10, "emergency": 5}` holds loan interest rates in percent.
+
+1. Write a function `rate_for(kind)` that returns the rate for a loan kind, or `12` for any kind not in the dictionary. Check it with `assert rate_for("emergency") == 5` and `assert rate_for("school fees") == 12`.
+2. Without running it: what does `rates["Normal"]` do, and why?
+
+<details><summary>Answer to 1</summary>
+
+```python
+rates = {"normal": 10, "emergency": 5}
+
+def rate_for(kind):
+    return rates.get(kind, 12)
+
+assert rate_for("emergency") == 5
+assert rate_for("school fees") == 12
+print("All checks passed")
+```
+
+```
+All checks passed
+```
+</details>
+
+<details><summary>Answer to 2</summary>
+
+`KeyError: 'Normal'`. Keys match exactly, capitals included: `"Normal"` and `"normal"` are different keys.
+</details>
+
+### Part 3 · Looping over a dictionary (20 min)
+
+**The idea.** A `for` loop over a dictionary gives its **keys**. Two methods give the rest:
+
+| Loop | Gives, each time round |
+|---|---|
+| `for name in contributions:` | a key |
+| `for amount in contributions.values():` | a value |
+| `for name, amount in contributions.items():` | a key and its value together |
+
+`sum(contributions.values())` adds every value. `sorted(contributions)` gives the keys in alphabetical order.
+
+**Worked example.**
+
+```python
+contributions = {"Wanjiku": 500, "Otieno": 1000, "Akinyi": 300}
+for name in contributions:
+    print(name)
+print("Total:", sum(contributions.values()))
+for name, amount in contributions.items():
+    print(f"{name:<8} KSh {amount:>5,}")
+for name in sorted(contributions):
+    print(name, contributions[name])
+```
+
+```
+Wanjiku
+Otieno
+Akinyi
+Total: 1800
+Wanjiku  KSh   500
+Otieno   KSh 1,000
+Akinyi   KSh   300
+Akinyi 300
+Otieno 1000
+Wanjiku 500
+```
+
+`{name:<8}` puts the name at the left of a space 8 characters wide; `{amount:>5,}` puts the amount at the right of a space 5 wide, with a comma for thousands. Together they line up a table.
+
+**Try it.** `attendance = {"Wanjiku": 5, "Otieno": 3, "Kamau": 4, "Chebet": 2}` counts meetings attended out of 5.
+
+1. Print each member who came to fewer than 4 meetings, with their count.
+2. Print the average attendance, to one decimal place.
+
+<details><summary>Hint 1 for 1</summary>
+
+`.items()` gives both, and an `if` inside the loop picks the ones you want.
+</details>
+
+<details><summary>Answer</summary>
+
+```python
+attendance = {"Wanjiku": 5, "Otieno": 3, "Kamau": 4, "Chebet": 2}
+for name, count in attendance.items():
+    if count < 4:
+        print(name, count)
+average = sum(attendance.values()) / len(attendance)
+print(f"Average: {average:.1f}")
+```
+
+```
+Otieno 3
+Chebet 2
+Average: 3.5
+```
+</details>
+
+### Part 4 · Tuples: fixed groups of values (20 min)
+
+**The idea.** A **tuple** is like a list in round brackets, `("Wanjiku", 500)`, with one difference: it **can't be changed** after it's made. Use it for a small group of values that belong together and stay together: a payment's name and amount, a point's x and y.
+
+- Read with an index, as with lists: `payment[0]`.
+- **Unpack** into names in one go: `name, amount = payment`.
+- A function can **return two values** as a tuple: `return total, count`, then `total, count = summary(...)`.
+- In a `for` loop over a list of tuples, unpack straight away: `for name, amount in payments:`. That's what `.items()` gave you in part 3.
+
+**Worked example.**
+
+```python
+payments = [("Wanjiku", 500), ("Otieno", 1000), ("Wanjiku", 200)]
+first = payments[0]
+print(first[0], first[1])
+name, amount = first
+print(name, "paid", amount)
+
+for name, amount in payments:
+    print(f"{name}: {amount}")
+
+def summary(payments):
+    total = 0
+    for name, amount in payments:
+        total += amount
+    return total, len(payments)
+
+total, count = summary(payments)
+print(total, count)
+```
+
+```
+Wanjiku 500
+Wanjiku paid 500
+Wanjiku: 500
+Otieno: 1000
+Wanjiku: 200
+1700 3
+```
+
+`return total, len(payments)` sent back one tuple of two values, and `total, count = ...` unpacked it.
+
+**Try it.**
+
+1. Write a function `biggest(payments)` that returns the name and amount of the biggest payment, as a tuple. Test it on the list above with `assert biggest(payments) == ("Otieno", 1000)`.
+2. Predict, then run: `point = (3, 4)`, then `point[0] = 5`.
+
+<details><summary>Hint 1 for 1</summary>
+
+Start with `best = payments[0]`, loop over the payments, and replace `best` when an amount is larger than `best[1]`.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```python
+payments = [("Wanjiku", 500), ("Otieno", 1000), ("Wanjiku", 200)]
+
+def biggest(payments):
+    best = payments[0]
+    for p in payments:
+        if p[1] > best[1]:
+            best = p
+    return best
+
+assert biggest(payments) == ("Otieno", 1000)
+print(biggest(payments))
+```
+
+```
+('Otieno', 1000)
+```
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+point = (3, 4)
+point[0] = 5
+```
+
+```
+Traceback (most recent call last):
+  File "main.py", line 2, in <module>
+    point[0] = 5
+    ~~~~~^^^
+TypeError: 'tuple' object does not support item assignment
+```
+
+A tuple can't be changed. Make a new one instead: `point = (5, point[1])`.
+</details>
+
+### Part 5 · Counting and totalling with a dictionary (25 min)
+
+**The idea.** The most useful dictionary pattern: start empty, and for each item, add to its key's running count or total.
+
+```
+counts = {}
+for name in names:
+    counts[name] = counts.get(name, 0) + 1
+```
+
+The first time a name appears, `.get(name, 0)` gives 0, so its count becomes 1. Each later time it adds one. The same shape totals amounts: `totals[name] = totals.get(name, 0) + amount`.
+
+This is R02's `sort | uniq -c` in Python, and it's how Chama's monthly report adds up contributions per member.
+
+**Worked example.**
+
+```python
+attended = ["Wanjiku", "Otieno", "Kamau", "Wanjiku", "Akinyi", "Kamau", "Wanjiku"]
+counts = {}
+for name in attended:
+    counts[name] = counts.get(name, 0) + 1
+print(counts)
+
+payments = [("Wanjiku", 500), ("Otieno", 1000), ("Wanjiku", 200), ("Kamau", 300), ("Otieno", 500)]
+totals = {}
+for name, amount in payments:
+    totals[name] = totals.get(name, 0) + amount
+for name, total in totals.items():
+    print(f"{name:<8} {total:>6,}")
+```
+
+```
+{'Wanjiku': 3, 'Otieno': 1, 'Kamau': 2, 'Akinyi': 1}
+Wanjiku     700
+Otieno    1,500
+Kamau       300
+```
+
+**Try it.**
+
+1. The chama's April payments are below. Print each member's total, and then the member who paid the most, with the amount.
+```python
+april = [("Akinyi", 300), ("Chebet", 1000), ("Akinyi", 700), ("Mwangi", 500), ("Chebet", 500), ("Mwangi", 250)]
+```
+2. Count how many payments each member made in April (not the amounts: the number of payments).
+
+<details><summary>Hint 1 for 1</summary>
+
+Total first, with the pattern above. Then a second loop over `totals.items()`, keeping the largest so far, as in part 4's `biggest`.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```python
+april = [("Akinyi", 300), ("Chebet", 1000), ("Akinyi", 700), ("Mwangi", 500), ("Chebet", 500), ("Mwangi", 250)]
+totals = {}
+for name, amount in april:
+    totals[name] = totals.get(name, 0) + amount
+print(totals)
+
+top_name, top_total = "", 0
+for name, total in totals.items():
+    if total > top_total:
+        top_name, top_total = name, total
+print(f"Most: {top_name}, KSh {top_total:,}")
+```
+
+```
+{'Akinyi': 1000, 'Chebet': 1500, 'Mwangi': 750}
+Most: Chebet, KSh 1,500
+```
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+april = [("Akinyi", 300), ("Chebet", 1000), ("Akinyi", 700), ("Mwangi", 500), ("Chebet", 500), ("Mwangi", 250)]
+counts = {}
+for name, amount in april:
+    counts[name] = counts.get(name, 0) + 1
+print(counts)
+```
+
+```
+{'Akinyi': 2, 'Chebet': 2, 'Mwangi': 2}
+```
+</details>
+
+### Part 6 · Records, and sets (25 min)
+
+**The idea, records.** One member has several facts: name, phone, the month they joined. A dictionary holds one member's facts by name; a **list of dictionaries** holds many members. Read it with two steps: `members[0]["phone"]` is the first member's phone.
+
+**The idea, sets.** A **set** holds **unique** values, in no fixed order: `{"Wanjiku", "Otieno"}`. Adding a value that's already there changes nothing.
+
+- `set(a_list)` removes the repeats from a list.
+- `in` is fast and simple: `"Kamau" in paid`.
+- Comparing two groups: `a | b` is everyone in either; `a & b` is those in both; `a - b` is those in `a` but not in `b`.
+- An empty set is `set()`. `{}` is an empty **dictionary**.
+
+**Worked example.**
+
+```python
+members = [
+    {"name": "Wanjiku", "phone": "0712 345 678", "joined": 2023},
+    {"name": "Otieno", "phone": "0722 100 200", "joined": 2025},
+    {"name": "Kamau", "phone": "0733 111 222", "joined": 2024},
+]
+print(members[1]["name"], members[1]["phone"])
+for m in members:
+    if m["joined"] >= 2024:
+        print(m["name"], "joined in", m["joined"])
+
+came = set(["Wanjiku", "Kamau", "Wanjiku", "Chebet"])
+paid = {"Wanjiku", "Otieno", "Chebet"}
+print(len(came))
+print(sorted(came & paid))
+print(sorted(came - paid))
+print(sorted(came | paid))
+```
+
+```
+Otieno 0722 100 200
+Otieno joined in 2025
+Kamau joined in 2024
+3
+['Chebet', 'Wanjiku']
+['Kamau']
+['Chebet', 'Kamau', 'Otieno', 'Wanjiku']
+```
+
+`set(...)` dropped the second `Wanjiku`, so `came` has three names. `sorted()` turns a set into an ordered list for printing: a set's own order isn't fixed.
+
+**Try it.**
+
+1. Using `members` above, print the phone number of the member called `Kamau`, by looping (don't use `members[2]`).
+2. `register = {"Wanjiku", "Otieno", "Kamau", "Chebet", "Akinyi"}` is everyone in the chama. Using `came` from above, print, in alphabetical order, the members who missed the meeting.
+
+<details><summary>Answer to 1</summary>
+
+```python
+members = [
+    {"name": "Wanjiku", "phone": "0712 345 678", "joined": 2023},
+    {"name": "Otieno", "phone": "0722 100 200", "joined": 2025},
+    {"name": "Kamau", "phone": "0733 111 222", "joined": 2024},
+]
+for m in members:
+    if m["name"] == "Kamau":
+        print(m["phone"])
+```
+
+```
+0733 111 222
+```
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+register = {"Wanjiku", "Otieno", "Kamau", "Chebet", "Akinyi"}
+came = set(["Wanjiku", "Kamau", "Wanjiku", "Chebet"])
+print(sorted(register - came))
+```
+
+```
+['Akinyi', 'Otieno']
+```
+</details>
+
+### Break it (25 min)
+
+Cause each fault **on purpose**: run the program as given. For each one, write three lines in the box under it:
+
+- what Python said
+- why
+- the fix
+
+Then open the check.
+
+1. A key that isn't there.
+```python
+contributions = {"Wanjiku": 500, "Otieno": 1000}
+print(contributions["Kamau"])
+```
+
+<details><summary>Check 1</summary>
+
+`KeyError: 'Kamau'`. Fix: `contributions.get("Kamau", 0)`, or check with `in` first.
+</details>
+
+2. The key written as a string when a name was meant.
+```python
+contributions = {"Wanjiku": 500, "Otieno": 1000}
+member = "Otieno"
+print(contributions["member"])
+```
+
+<details><summary>Check 2</summary>
+
+`KeyError: 'member'`. In quotes, `"member"` is the word itself, not the name's value. Fix: `contributions[member]`.
+</details>
+
+3. Capitals.
+```python
+rates = {"normal": 10, "emergency": 5}
+print(rates["Normal"])
+```
+
+<details><summary>Check 3</summary>
+
+`KeyError: 'Normal'`. Keys match exactly. Fix: the same spelling as the key, or `.lower()` on what comes in: `rates[kind.lower()]`.
+</details>
+
+4. A list as a key.
+```python
+totals = {}
+totals[["Wanjiku", "April"]] = 500
+```
+
+<details><summary>Check 4</summary>
+
+`TypeError: cannot use 'list' as a dict key (unhashable type: 'list')`. A key must never change, and a list can. Fix: a tuple, `totals[("Wanjiku", "April")] = 500`.
+</details>
+
+5. Changing a tuple.
+```python
+payment = ("Wanjiku", 500)
+payment[1] = 600
+```
+
+<details><summary>Check 5</summary>
+
+`TypeError: 'tuple' object does not support item assignment`. Tuples can't change. Fix: make a new one, `payment = (payment[0], 600)`, or use a list if it must change.
+</details>
+
+6. Unpacking into the wrong number of names.
+```python
+payment = ("Wanjiku", 500, "April")
+name, amount = payment
+```
+
+<details><summary>Check 6</summary>
+
+`ValueError: too many values to unpack (expected 2, got 3)`. The tuple has three values and there were two names. Fix: three names, `name, amount, month = payment`.
+</details>
+
+7. `{}` taken for an empty set.
+```python
+paid = {}
+paid.add("Wanjiku")
+```
+
+<details><summary>Check 7</summary>
+
+`AttributeError: 'dict' object has no attribute 'add'`. `{}` is an empty dictionary. Fix: `paid = set()`.
+</details>
+
+8. A set by position.
+```python
+paid = {"Wanjiku", "Otieno"}
+print(paid[0])
+```
+
+<details><summary>Check 8</summary>
+
+`TypeError: 'set' object is not subscriptable`. A set has no positions. Fix: `sorted(paid)[0]` if you need the first in alphabetical order, or `in` if you were checking membership.
+</details>
+
+9. Deleting while looping.
+```python
+fines = {"Kamau": 0, "Otieno": 50, "Njeri": 0}
+for name in fines:
+    if fines[name] == 0:
+        del fines[name]
+```
+
+<details><summary>Check 9</summary>
+
+`RuntimeError: dictionary changed size during iteration`. Python can't keep its place in a dictionary that shrinks under it. Fix: loop over a copy of the keys, `for name in list(fines):`, or build a new dictionary of what to keep.
+</details>
+
+10. A total that forgets.
+```python
+payments = [("Wanjiku", 500), ("Wanjiku", 200), ("Kamau", 300)]
+totals = {}
+for name, amount in payments:
+    totals[name] = amount
+print(totals)
+```
+
+<details><summary>Check 10</summary>
+
+No error, but Wanjiku shows 200, not 700. Each payment **replaced** the value instead of adding to it. Fix: `totals[name] = totals.get(name, 0) + amount`.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+| | |
+|---|---|
+| `d = {"key": value}` | a dictionary: values by key |
+| `d[key]` | look up; `KeyError` if missing |
+| `d[key] = value` / `del d[key]` | add or change / remove |
+| `key in d`, `d.get(key, 0)` | check / look up with a fallback |
+| `for k in d`, `.values()`, `.items()` | keys / values / pairs |
+| `counts[k] = counts.get(k, 0) + 1` | count; `+ amount` to total |
+| `t = (a, b)`, `a, b = t` | a tuple: fixed; unpack it |
+| `return x, y` | two values back, as a tuple |
+| `[{...}, {...}]`, `rows[0]["name"]` | records |
+| `set(list)`, `set()` | unique values; empty set (not `{}`) |
+| `a \| b`, `a & b`, `a - b` | either / both / in `a` only |
+
+**Three habits**
+
+1. `[]` when the key must be there; `.get()` when missing is normal.
+2. A tuple for a fixed pair; a list for a growing list; a dictionary for "find by name".
+3. Counting or totalling: start empty, `.get(k, 0) + ...`.
+
+### Do it cold (10 min)
+
+No notes, no AI, no scrolling back. Time yourself. Write one program for these May payments:
+
+```python
+may = [("Otieno", 1000), ("Kamau", 300), ("Otieno", 500), ("Njeri", 700), ("Kamau", 300)]
+```
+
+1. Each member's total, one line each, in alphabetical order.
+2. The chama's total for May.
+3. Which members of `{"Otieno", "Kamau", "Njeri", "Wanjiku"}` paid nothing in May.
+
+<details><summary>What it should print</summary>
+
+```python
+may = [("Otieno", 1000), ("Kamau", 300), ("Otieno", 500), ("Njeri", 700), ("Kamau", 300)]
+totals = {}
+for name, amount in may:
+    totals[name] = totals.get(name, 0) + amount
+for name in sorted(totals):
+    print(name, totals[name])
+print("Total:", sum(totals.values()))
+everyone = {"Otieno", "Kamau", "Njeri", "Wanjiku"}
+print(sorted(everyone - set(totals)))
+```
+
+```
+Kamau 600
+Njeri 700
+Otieno 1500
+Total: 2800
+['Wanjiku']
+```
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**.
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"When would you use a list, a tuple, a dictionary and a set? Give one chama example of each."*
+
+### Comeback variants
+
+- **Part 1.** Make a dictionary of three loans by member, increase one, delete one, and print how many are left.
+- **Part 2.** Write `phone_for(name)` that returns the phone number, or `"no number"` when the name isn't in your dictionary.
+- **Part 3.** For `{"Jan": 4200, "Feb": 3900, "Mar": 4600}`, print each month and its total lined up, then the best month.
+- **Part 4.** Write `min_max(amounts)` that returns the smallest and the largest amount as a tuple, and unpack it.
+- **Part 5.** Count how many times each word appears in `"pay pay fine pay loan fine"` (use `.split()`).
+- **Part 6.** Given two sets of names, who attended both meetings, and who attended only the first?
+
+### Self-check quiz C02.Q05
+
+1. How do you look up Otieno's value in a dictionary `d`, and what happens if Otieno isn't a key?
+2. What does `d.get("Kamau", 0)` give when `Kamau` isn't a key? And `d.get("Kamau")`?
+3. What does `"Kamau" in d` check: the keys or the values?
+4. What does a `for` loop over a dictionary give each time round, and how do you get the values too?
+5. What's the difference between a list and a tuple?
+6. How does a function return two values, and how do you receive them?
+7. Write the one line that counts `name` in a dictionary `counts`.
+8. Why can't a list be a dictionary key, and what can you use instead?
+9. What does `set(["a", "b", "a"])` give, and why?
+10. For sets `came` and `paid`, what do `came & paid` and `came - paid` mean?
+11. What is `{}`: an empty set or an empty dictionary? How do you make the other?
+12. Why does deleting from a dictionary inside a `for` loop over it fail, and what's the fix?
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; Q05 ≥ 80%.
+
+**Then, outside:** *100 Days of Code*, Day 9 (dictionaries and nesting: the secret auction) on Sat 9 Jan, with Days 10 and 12. Day 11 (the blackjack capstone) on Sat 23 Jan. Both without AI, as HAMWE plan items with those dates.
+
+---
+
+## [C02.P06] Files and errors: reading and writing files, `try`/`except`, tracebacks
+
+**Time:** about 3 h over two or three sittings. **AI:** explains only (lesson zero, part 4).
+**You need:** P01 to P05.
+**Practice:** HAMWE's Python, inside each Try it. Each run starts in a folder holding this lesson's three files: `members.txt`, `payments.txt` and `minutes.txt`.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Read** a text file, whole or line by line, with `with open(...)`, and clean each line with `.strip()`.
+2. **Write** a new file, and **add** to an existing one, without destroying what you meant to keep.
+3. **Read** a traceback from the bottom up: the kind of error, its message, and the line that caused it.
+4. **Catch** an expected error with `try`/`except`, and carry on.
+5. **Raise** an error of your own when a function gets a value it can't use.
+6. **Put** them together: read a file of payments, skip the bad lines, total them, and write a report.
+7. **Diagnose** a missing file, a newline left on a line, `"w"` emptying a file, a closed file, a bad number, an `except` that hides a real bug, and a write without a newline.
+
+### Why this lesson (5 min)
+
+Every program so far lost its data when it ended. Real data lives in **files**: a member list, a month's payments, a report to send. This rung reads and writes them.
+
+Real data is also messy. A payment typed as `abc`, an empty line, a file that isn't where you said. A program that stops at the first bad line is useless for a treasurer. This rung reads the **traceback** Python prints when something goes wrong, and **catches** the errors you expect, so one bad line is reported and skipped.
+
+Project 1, the contributions ledger, is mostly this rung and P05.
+
+**On your laptop.** Each run in HAMWE starts with the three files ready. To try a program on the laptop (after R08), make them in a folder first:
+
+```
+mkdir -p ~/rung6py && cd ~/rung6py
+printf 'Wanjiku\nOtieno\nAkinyi\nKamau\nChebet\n' > members.txt
+printf 'Wanjiku,500\nOtieno,1000\nAkinyi,300\nWanjiku,200\nKamau,abc\nOtieno,500\n\nChebet,1000\n' > payments.txt
+printf 'Meeting of 5 December\nPresent: 9\nAgreed: fines go up to KSh 100 in January\n' > minutes.txt
+```
+
+### Part 1 · Reading a file (20 min)
+
+**The idea.** `open(name)` opens a file for reading. Use it with `with`, which closes the file for you when the block ends:
+
+```
+with open("members.txt") as f:
+    text = f.read()
+```
+
+- `f.read()` gives the whole file as one string, newlines and all.
+- `for line in f:` gives one line at a time. **Each line keeps its newline** at the end, `"Wanjiku\n"`; `line.strip()` removes it, and any spaces at either end.
+- `text.splitlines()` splits a whole file into a list of lines, without the newlines.
+
+The file name is looked for in the folder the program runs in. In HAMWE that's the lesson's folder; on the laptop, wherever you ran `python`.
+
+**Worked example.**
+
+```python
+with open("minutes.txt") as f:
+    text = f.read()
+print(text)
+print(len(text.splitlines()), "lines")
+
+with open("members.txt") as f:
+    for line in f:
+        print(repr(line), "->", line.strip())
+```
+
+```
+Meeting of 5 December
+Present: 9
+Agreed: fines go up to KSh 100 in January
+
+3 lines
+'Wanjiku\n' -> Wanjiku
+'Otieno\n' -> Otieno
+'Akinyi\n' -> Akinyi
+'Kamau\n' -> Kamau
+'Chebet\n' -> Chebet
+```
+
+`repr()` shows a string with its quotes and hidden characters, so you can see the `\n` on each line. The blank line after the minutes is the file's own last newline plus `print`'s.
+
+**Try it.**
+
+1. Print how many members are in `members.txt`, and the names in alphabetical order, one per line.
+2. Print only the line of `minutes.txt` that starts with `Agreed`.
+
+<details><summary>Hint 1 for 1</summary>
+
+`.read().splitlines()` gives a clean list; `len()` and `sorted()` (P03) do the rest.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```python
+with open("members.txt") as f:
+    names = f.read().splitlines()
+print(len(names), "members")
+for name in sorted(names):
+    print(name)
+```
+
+```
+5 members
+Akinyi
+Chebet
+Kamau
+Otieno
+Wanjiku
+```
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+with open("minutes.txt") as f:
+    for line in f:
+        if line.startswith("Agreed"):
+            print(line.strip())
+```
+
+```
+Agreed: fines go up to KSh 100 in January
+```
+</details>
+
+### Part 2 · Writing and adding to a file (20 min)
+
+**The idea.** The second argument to `open` says what you'll do:
+
+| Mode | Does | If the file exists |
+|---|---|---|
+| `"r"` (the default) | read | reads it; an error if it doesn't exist |
+| `"w"` | write | **empties it first** |
+| `"a"` | add (append) | keeps it, and writes at the end |
+
+`f.write(text)` writes exactly the text, and **adds no newline**: put `"\n"` at the end yourself. `print(..., file=f)` writes a line like `print` does, newline included.
+
+These are R02's `>` and `>>`, in Python.
+
+**Worked example.**
+
+```python
+with open("report.txt", "w") as f:
+    f.write("Umoja chama, December\n")
+    f.write("Members: 5\n")
+
+with open("report.txt", "a") as f:
+    print("Contributions: KSh 3,500", file=f)
+
+with open("report.txt") as f:
+    print(f.read())
+
+with open("report.txt", "w") as f:
+    f.write("Oops")
+with open("report.txt") as f:
+    print(f.read())
+```
+
+```
+Umoja chama, December
+Members: 5
+Contributions: KSh 3,500
+
+Oops
+```
+
+The second `"w"` emptied the report before writing `Oops`. Nothing warned: that's how `"w"` works.
+
+**Try it.**
+
+1. Add a new member, `Mwangi`, to `members.txt`, then read the file back and print how many members it has now.
+2. Write a file `owing.txt` with one line per member, `NAME: KSh 0`, using the names in `members.txt`. Read it back and print it.
+
+<details><summary>Hint 1 for 1</summary>
+
+Mode `"a"`, and `"Mwangi\n"` with its newline.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```python
+with open("members.txt", "a") as f:
+    f.write("Mwangi\n")
+with open("members.txt") as f:
+    print(len(f.read().splitlines()), "members")
+```
+
+```
+6 members
+```
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+with open("members.txt") as f:
+    names = f.read().splitlines()
+with open("owing.txt", "w") as f:
+    for name in names:
+        print(f"{name}: KSh 0", file=f)
+with open("owing.txt") as f:
+    print(f.read())
+```
+
+```
+Wanjiku: KSh 0
+Otieno: KSh 0
+Akinyi: KSh 0
+Kamau: KSh 0
+Chebet: KSh 0
+
+```
+</details>
+
+### Part 3 · Reading a traceback (15 min)
+
+**The idea.** When Python meets an error it can't handle, it stops and prints a **traceback**. Read it **from the bottom up**:
+
+1. **The last line** says what went wrong: the kind of error, then a message. `ValueError: invalid literal for int() with base 10: 'abc'`.
+2. **Just above it**, the line of your program that failed, with `^^^^` under the exact part.
+3. **Above that**, how the program got there: each `File "main.py", line N, in NAME` is one function call, outermost at the top.
+
+The kinds you'll meet most: `ValueError` (right type, wrong value), `TypeError` (wrong type), `KeyError` and `IndexError` (P05, P03), `FileNotFoundError`, `ZeroDivisionError`, `NameError` (P01).
+
+**Worked example.**
+
+```python
+def amount_from(line):
+    name, amount = line.split(",")
+    return int(amount)
+
+def total(lines):
+    t = 0
+    for line in lines:
+        t += amount_from(line)
+    return t
+
+print(total(["Wanjiku,500", "Kamau,abc"]))
+```
+
+```
+Traceback (most recent call last):
+  File "main.py", line 11, in <module>
+    print(total(["Wanjiku,500", "Kamau,abc"]))
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "main.py", line 8, in total
+    t += amount_from(line)
+         ~~~~~~~~~~~^^^^^^
+  File "main.py", line 3, in amount_from
+    return int(amount)
+ValueError: invalid literal for int() with base 10: 'abc'
+```
+
+From the bottom: a `ValueError`, because `int()` was given `'abc'`. It happened in `amount_from`, line 3. `amount_from` was called by `total` (line 8), which was called from the top of the program (line 11). The first payment was fine; the second wasn't.
+
+**Try it.** Read each traceback before you look at the code's cause. Run them one at a time.
+
+1. 
+```python
+with open("member.txt") as f:
+    print(f.read())
+```
+2. 
+```python
+present = 0
+members = 9
+print(members / present)
+```
+
+For each: what kind of error, which line, and the fix?
+
+<details><summary>Answer to 1</summary>
+
+```python
+with open("member.txt") as f:
+    print(f.read())
+```
+
+```
+Traceback (most recent call last):
+  File "main.py", line 1, in <module>
+    with open("member.txt") as f:
+         ~~~~^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 44] No such file or directory: 'member.txt'
+```
+
+`FileNotFoundError`: there's no `member.txt` (the file is `members.txt`). Fix the name. (`Errno 44` is the number in HAMWE's Python; on the laptop it's `Errno 2`, same meaning.) On the laptop, also check you're in the right folder (`pwd`, `ls`).
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+present = 0
+members = 9
+print(members / present)
+```
+
+```
+Traceback (most recent call last):
+  File "main.py", line 3, in <module>
+    print(members / present)
+          ~~~~~~~~^~~~~~~~~
+ZeroDivisionError: division by zero
+```
+
+`ZeroDivisionError`, line 3. Dividing by zero has no answer. Fix: check `present` first, `if present > 0:`.
+</details>
+
+### Part 4 · Catching an error: `try` and `except` (25 min)
+
+**The idea.** When you expect an error (a bad line in a file, a missing file), you can **catch** it, deal with it, and carry on:
+
+```
+try:
+    lines that might fail
+except ValueError:
+    what to do instead
+```
+
+- Python runs the `try` block. If a `ValueError` happens there, it jumps to the `except` block instead of stopping. If nothing goes wrong, the `except` block is skipped.
+- Name the kind of error you expect. An `except` with no kind, or `except Exception`, catches **everything**, including your own typos, and hides them.
+- `except ValueError as err:` gives you the error, so you can print its message.
+- Keep the `try` block short: just the line that might fail.
+
+**Worked example.**
+
+```python
+lines = ["Wanjiku,500", "Kamau,abc", "Otieno,1000", ""]
+total = 0
+for line in lines:
+    try:
+        name, amount = line.split(",")
+        total += int(amount)
+    except ValueError as err:
+        print(f"Skipped {line!r}: {err}")
+print("Total:", total)
+
+try:
+    with open("budget.txt") as f:
+        print(f.read())
+except FileNotFoundError:
+    print("No budget.txt yet: starting with an empty budget")
+```
+
+```
+Skipped 'Kamau,abc': invalid literal for int() with base 10: 'abc'
+Skipped '': not enough values to unpack (expected 2, got 1)
+Total: 1500
+No budget.txt yet: starting with an empty budget
+```
+
+Two different `ValueError`s were caught: `int('abc')`, and the empty line, which split into one piece, not two. Both lines were skipped with a reason, and the total is the good lines'. `{line!r}` puts the line in quotes, so an empty one shows as `''`.
+
+**Try it.** Read `payments.txt`. Print the total of the lines that have a proper amount, and for each bad line, a message saying which line number it was (count from 1) and what it held.
+
+<details><summary>Hint 1</summary>
+
+`for number, line in enumerate(f, start=1):` gives each line with its number. Strip each line before you split it.
+</details>
+
+<details><summary>Answer</summary>
+
+```python
+total = 0
+with open("payments.txt") as f:
+    for number, line in enumerate(f, start=1):
+        line = line.strip()
+        try:
+            name, amount = line.split(",")
+            total += int(amount)
+        except ValueError:
+            print(f"Line {number} skipped: {line!r}")
+print("Total:", total)
+```
+
+```
+Line 5 skipped: 'Kamau,abc'
+Line 7 skipped: ''
+Total: 3500
+```
+</details>
+
+### Part 5 · Raising an error of your own (15 min)
+
+**The idea.** A function that's given a value it can't use should say so loudly, not carry on with a wrong answer. `raise` stops it with an error of your choosing:
+
+```
+if amount <= 0:
+    raise ValueError(f"amount must be positive, not {amount}")
+```
+
+The caller can catch it like any other error. This is P04's `assert` grown up: `assert` is for checking your own code while you build it, and `raise` is for bad values coming in from outside.
+
+**Worked example.**
+
+```python
+def record(name, amount):
+    if not name:
+        raise ValueError("a payment needs a name")
+    if amount <= 0:
+        raise ValueError(f"amount must be positive, not {amount}")
+    return f"{name}: KSh {amount:,}"
+
+print(record("Wanjiku", 500))
+for name, amount in [("Otieno", -200), ("", 300), ("Kamau", 1000)]:
+    try:
+        print(record(name, amount))
+    except ValueError as err:
+        print("Refused:", err)
+print(record("Chebet", 0))
+```
+
+```
+Wanjiku: KSh 500
+Refused: amount must be positive, not -200
+Refused: a payment needs a name
+Kamau: KSh 1,000
+Traceback (most recent call last):
+  File "main.py", line 14, in <module>
+    print(record("Chebet", 0))
+          ~~~~~~^^^^^^^^^^^^^
+  File "main.py", line 5, in record
+    raise ValueError(f"amount must be positive, not {amount}")
+ValueError: amount must be positive, not 0
+```
+
+The loop caught each refusal and carried on. The last line wasn't inside a `try`, so the error stopped the program with a traceback: a value no one should have passed.
+
+**Try it.** Write `fine_for(days_late)` that returns `days_late * 10`, and raises a `ValueError` with a clear message when `days_late` is negative. Test it: `assert fine_for(3) == 30`, then call it with `-2` inside a `try` and print the message.
+
+<details><summary>Answer</summary>
+
+```python
+def fine_for(days_late):
+    if days_late < 0:
+        raise ValueError(f"days late can't be negative: {days_late}")
+    return days_late * 10
+
+assert fine_for(3) == 30
+try:
+    fine_for(-2)
+except ValueError as err:
+    print("Refused:", err)
+```
+
+```
+Refused: days late can't be negative: -2
+```
+</details>
+
+### Part 6 · Putting it together: a payments report (20 min)
+
+**The idea.** A real program in four steps: **read** the file, **check and convert** each line (skipping bad ones with a reason), **total** per member with a dictionary (P05), and **write** a report.
+
+**Worked example.**
+
+```python
+totals = {}
+skipped = []
+with open("payments.txt") as f:
+    for number, line in enumerate(f, start=1):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            name, amount = line.split(",")
+            totals[name] = totals.get(name, 0) + int(amount)
+        except ValueError:
+            skipped.append(str(number))
+
+with open("report.txt", "w") as out:
+    print("Payments by member", file=out)
+    for name in sorted(totals):
+        print(f"{name:<8} {totals[name]:>6,}", file=out)
+    print(f"Total    {sum(totals.values()):>6,}", file=out)
+    if skipped:
+        print("Skipped lines:", ", ".join(skipped), file=out)
+
+with open("report.txt") as f:
+    print(f.read())
+```
+
+```
+Payments by member
+Akinyi      300
+Chebet    1,000
+Otieno    1,500
+Wanjiku     700
+Total     3,500
+Skipped lines: 5
+
+```
+
+`continue` (P03) skipped the empty line quietly: it isn't an error, just a gap. `", ".join(skipped)` joins a list of strings with `, ` between them, which is why each line number was kept as a string, `str(number)`.
+
+**Try it.** Change the program so that the report also says how many payments each member made, like `Wanjiku    700  (2 payments)`.
+
+<details><summary>Hint 1</summary>
+
+A second dictionary, `counts`, filled in the same loop with `counts.get(name, 0) + 1`.
+</details>
+
+<details><summary>Answer</summary>
+
+```python
+totals = {}
+counts = {}
+with open("payments.txt") as f:
+    for line in f:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            name, amount = line.split(",")
+            totals[name] = totals.get(name, 0) + int(amount)
+            counts[name] = counts.get(name, 0) + 1
+        except ValueError:
+            pass
+
+for name in sorted(totals):
+    word = "payment"
+    if counts[name] > 1:
+        word = "payments"
+    print(f"{name:<8} {totals[name]:>6,}  ({counts[name]} {word})")
+```
+
+```
+Akinyi      300  (1 payment)
+Chebet    1,000  (1 payment)
+Otieno    1,500  (2 payments)
+Wanjiku     700  (2 payments)
+```
+
+`pass` means "do nothing": the bad line is skipped without a message. Kamau's line was bad, so Kamau isn't in the report at all.
+</details>
+
+### Break it (25 min)
+
+Cause each fault **on purpose**: run the program as given. For each one, write three lines in the box under it:
+
+- what Python said (or did)
+- why
+- the fix
+
+Then open the check.
+
+1. A file that isn't there.
+```python
+with open("payment.txt") as f:
+    print(f.read())
+```
+
+<details><summary>Check 1</summary>
+
+`FileNotFoundError: [Errno 44] No such file or directory: 'payment.txt'` (on the laptop the number is 2). The name is wrong: the file is `payments.txt`. On the laptop, also check the folder you ran Python from.
+</details>
+
+2. A newline left on.
+```python
+with open("members.txt") as f:
+    names = list(f)
+print("Kamau" in names)
+```
+
+<details><summary>Check 2</summary>
+
+No error: `False`, though Kamau is in the file. Each line still ends in `\n`, so the list holds `'Kamau\n'`, not `'Kamau'`. Fix: `names = f.read().splitlines()`, or `.strip()` each line.
+</details>
+
+3. `"w"` where `"a"` was meant.
+```python
+with open("members.txt", "w") as f:
+    f.write("Mwangi\n")
+with open("members.txt") as f:
+    print(f.read())
+```
+
+<details><summary>Check 3</summary>
+
+Only `Mwangi`: the other five names are gone. `"w"` emptied the file before writing. Fix: `"a"` to add. On the laptop there's no undo, unless the file is in Git (R05).
+</details>
+
+4. Reading after the `with` block.
+```python
+with open("members.txt") as f:
+    first = f.readline()
+print(f.read())
+```
+
+<details><summary>Check 4</summary>
+
+`ValueError: I/O operation on closed file.` The `with` block closed the file when it ended. Fix: do all the reading inside the block (indented under `with`).
+</details>
+
+5. A number with a comma.
+```python
+amount = int("1,000")
+```
+
+<details><summary>Check 5</summary>
+
+`ValueError: invalid literal for int() with base 10: '1,000'`. `int()` takes digits only. Fix: `int("1,000".replace(",", ""))`, or catch it as a bad line.
+</details>
+
+6. `write` with a number.
+```python
+with open("report.txt", "w") as f:
+    f.write(3500)
+```
+
+<details><summary>Check 6</summary>
+
+`TypeError: write() argument must be str, not int`. `write` takes text only. Fix: `f.write(str(3500) + "\n")`, or `print(3500, file=f)`.
+</details>
+
+7. Lines that run together.
+```python
+with open("out.txt", "w") as f:
+    for name in ["Wanjiku", "Otieno", "Akinyi"]:
+        f.write(name)
+with open("out.txt") as f:
+    print(f.read())
+```
+
+<details><summary>Check 7</summary>
+
+No error: `WanjikuOtienoAkinyi` on one line. `write` adds no newline. Fix: `f.write(name + "\n")`, or `print(name, file=f)`.
+</details>
+
+8. An `except` that catches too much.
+```python
+total = 0
+for line in ["Wanjiku,500", "Otieno,1000"]:
+    try:
+        name, amount = line.split(",")
+        totl += int(amount)
+    except Exception:
+        print("Skipped a bad line")
+print("Total:", total)
+```
+
+<details><summary>Check 8</summary>
+
+Both lines "skipped", and `Total: 0`, though both lines are fine. The real error is a typo, `totl`, a `NameError`, and `except Exception` caught it and hid it. Fix the typo, and catch only what you expect: `except ValueError:`. Then a typo shows up as a traceback, where you can see it.
+</details>
+
+9. The `try` around too much.
+```python
+try:
+    with open("payments.txt") as f:
+        total = 0
+        for line in f:
+            name, amount = line.strip().split(",")
+            total += int(amount)
+    print("Total:", total)
+except ValueError:
+    print("The file has a bad line")
+```
+
+<details><summary>Check 9</summary>
+
+`The file has a bad line`, and no total at all. The first bad line (Kamau's) jumped straight out of the whole loop. Fix: put the `try` inside the loop, around just the conversion, so each bad line is skipped and the rest still count.
+</details>
+
+10. Raising, and catching the wrong kind.
+```python
+def record(amount):
+    if amount <= 0:
+        raise ValueError("amount must be positive")
+    return amount
+
+try:
+    record(-5)
+except TypeError:
+    print("Refused")
+```
+
+<details><summary>Check 10</summary>
+
+A traceback ending `ValueError: amount must be positive`. The `except` was waiting for a `TypeError`, so the `ValueError` went straight past it. Fix: `except ValueError:`, the kind the function raises.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+| | |
+|---|---|
+| `with open(name) as f:` | open, and close when the block ends |
+| `f.read()` / `.splitlines()` | the whole file / its lines, no `\n` |
+| `for line in f:`, `line.strip()` | each line; strip the `\n` |
+| `open(name, "w")` / `"a"` | write (empties it first) / add at the end |
+| `f.write(text + "\n")`, `print(..., file=f)` | write a line |
+| a traceback | read from the bottom: kind, message, line |
+| `try:` ... `except ValueError as err:` | catch what you expect, carry on |
+| `raise ValueError("why")` | refuse a bad value, loudly |
+| `enumerate(f, start=1)` | each line with its number |
+
+**Three habits**
+
+1. Read a traceback from the bottom up before changing anything.
+2. Catch the kind you expect, around the one line that can fail.
+3. `"w"` empties: stop and check before you use it on a file you care about.
+
+### Do it cold (10 min)
+
+No notes, no AI, no scrolling back. Time yourself. Write one program that:
+
+1. Reads `members.txt` and writes `register.txt`, with each member's name and a blank box: `[ ] Wanjiku`.
+2. Reads `payments.txt` and prints the number of good payments, the number of bad lines (not counting the empty one), and the total of the good ones.
+3. Prints `register.txt` at the end.
+
+<details><summary>What it should print</summary>
+
+```python
+with open("members.txt") as f:
+    names = f.read().splitlines()
+with open("register.txt", "w") as f:
+    for name in names:
+        print(f"[ ] {name}", file=f)
+
+good = 0
+bad = 0
+total = 0
+with open("payments.txt") as f:
+    for line in f:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            name, amount = line.split(",")
+            total += int(amount)
+            good += 1
+        except ValueError:
+            bad += 1
+print(good, "good,", bad, "bad, total", total)
+
+with open("register.txt") as f:
+    print(f.read())
+```
+
+```
+6 good, 1 bad, total 3500
+[ ] Wanjiku
+[ ] Otieno
+[ ] Akinyi
+[ ] Kamau
+[ ] Chebet
+
+```
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**.
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"A treasurer's file has some bad lines. How does your program read it, skip the bad lines with a reason, and still give the right total?"*
+
+### Comeback variants
+
+- **Part 1.** Print the longest line in `minutes.txt` and how many characters it has.
+- **Part 2.** Write `apologies.txt` with two names, then add a third, then print the file.
+- **Part 3.** Run `int("12.5")` and read the traceback: kind, message, fix.
+- **Part 4.** Read three amounts from a list of strings `["500", "", "1,000"]`, total the good ones, and say which failed.
+- **Part 5.** Write `percent(part, whole)` that raises `ValueError` when `whole` is 0, and test both cases.
+- **Part 6.** From `payments.txt`, write `top.txt` naming the member who paid the most, and the amount.
+
+### Self-check quiz C02.Q06
+
+1. What does `with` do for a file, and why use it?
+2. What's the difference between `f.read()` and `for line in f`?
+3. Why does `"Kamau\n" == "Kamau"` give `False`, and how do you fix it?
+4. What happens to a file opened with `"w"`? With `"a"`?
+5. Why does `f.write("Wanjiku")` three times give one long line?
+6. Which line of a traceback do you read first, and what does it tell you?
+7. What does `try`/`except ValueError` do when there's no error?
+8. Why is `except Exception:` (or a bare `except:`) risky?
+9. Why keep the `try` block to the line that can fail?
+10. When should a function `raise` an error, rather than return something?
+11. What's the difference between `assert` and `raise`?
+12. What does `enumerate(f, start=1)` give in a loop?
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; Q06 ≥ 80%.
+
+**Then, outside:** *100 Days of Code*, Day 13 (debugging) on Sat 23 Jan, after R09; Day 24 (files, directories and paths) on Sat 13 Feb. Both without AI, as HAMWE plan items with those dates.
+
+---
+
 ## Answer key
 
 <details><summary><b>C02.Q01</b></summary>
@@ -2956,4 +4467,36 @@ Use these only for a part that **needed help**, three days later, cold.
 10. Assigning to `count` inside the function made it local, and it was read before it had a value. Better: pass it in as a parameter and return the new value.
 11. It stops the program with `AssertionError`.
 12. It hides Python's own `sum` function for the rest of the program, so a later `sum(…)` fails with `'int' object is not callable`.
+</details>
+
+<details><summary><b>C02.Q05</b></summary>
+
+1. `d["Otieno"]`. If Otieno isn't a key, a `KeyError` stops the program.
+2. `0`. Without the second argument, `None`.
+3. The keys.
+4. A key. `.items()` gives each key with its value (or `.values()` for the values alone).
+5. A tuple can't be changed after it's made; a list can. Tuples are for small fixed groups.
+6. `return total, count` sends back one tuple; `total, count = summary(...)` unpacks it into two names.
+7. `counts[name] = counts.get(name, 0) + 1`
+8. A key must never change, and a list can. Use a tuple: `d[("Wanjiku", "April")]`.
+9. `{"a", "b"}`: a set keeps each value once.
+10. `came & paid`: those in both. `came - paid`: those who came but didn't pay.
+11. An empty dictionary. `set()` makes an empty set.
+12. Python can't keep its place in a dictionary that changes size under it. Loop over a copy of the keys, `for k in list(d):`, or build a new dictionary.
+</details>
+
+<details><summary><b>C02.Q06</b></summary>
+
+1. It opens the file and closes it when the block ends, even if an error happens, so nothing is left open or half-written.
+2. `f.read()` gives the whole file as one string; `for line in f` gives one line at a time, each ending in `\n`.
+3. The line read from the file still ends in a newline. `.strip()` it, or read with `.read().splitlines()`.
+4. `"w"` empties the file first, then writes. `"a"` keeps what's there and writes at the end.
+5. `write` adds no newline. Add `"\n"` yourself, or use `print(..., file=f)`.
+6. The last: the kind of error and its message. Then the line above it, which failed.
+7. Nothing: the `try` block runs, and the `except` block is skipped.
+8. It catches every error, including your own typos (`NameError`), and hides them as if they were the bad data you expected.
+9. So only the error you expect is caught, at the place you expect it, and one bad line doesn't skip the rest.
+10. When it's given a value it can't use, coming in from outside: carrying on would give a wrong answer.
+11. `assert` checks your own code while you build it; `raise` refuses bad values coming in from outside, with a message the caller can catch.
+12. Each line together with its number, counting from 1: `number, line`.
 </details>

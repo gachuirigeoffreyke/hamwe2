@@ -4,10 +4,10 @@
 
 | Field | Value |
 |---|---|
-| Version / date | 0.4 · 10 Dec 2026 (batch 2: R04 and the full lesson zero, built into HAMWE 2 0.13) |
+| Version / date | 0.5 · 10 Dec 2026 (batch 3: R05 and R06, built into HAMWE 2 0.15) |
 | Replaces | The start of C01.M01, and C01.M02–M03. The old M01 becomes the last rung of this ramp, R12 |
 | Prerequisites | None. Assumes you have never used a terminal |
-| Hour budget | Lesson zero 0.5 h · R01 3.5 h · R02 3 h · R03 3 h · R04 3 h · full lesson zero 1.5 h (R05–R12 arrive in later batches) |
+| Hour budget | Lesson zero 0.5 h · R01 3.5 h · R02 3 h · R03 3 h · R04 3 h · full lesson zero 1.5 h · R05 3 h · R06 2 h (R07–R12 arrive in later batches) |
 | AI | Explains only. See lesson zero, part 4 |
 
 ## 0. About this volume
@@ -67,7 +67,21 @@ Stage 1 ends with the capstone and the Stage 1 check, around Tue 19 Jan 2027. No
 | Mon 21 Dec | L01 Lesson zero, full (every track) |
 | Tue 22 Dec | P04 Functions (in *Python from zero*) |
 
-Batch 3 (R05, P05, R06, P06) arrives before Wed 23 Dec. Comebacks keep coming back in Today's practice three days after a part that needed help.
+**Batch 3 (Wed 23 – Tue 29 Dec).** Built into HAMWE 2 0.15. Structural's batch 2 runs on the same days.
+
+| Day | Do |
+|---|---|
+| Wed 23 Dec | R05 Git and GitHub, the basics (part 6 on the laptop needs github.com) |
+| Thu 24 Dec | P05 Dictionaries, sets, tuples (in *Python from zero*) |
+| Fri 25 Dec | Off |
+| Sat 26 Dec | Outside: *100 Days of Code*, Days 6–8 |
+| Sun 27 Dec | Optional: Shotts, chapter 11 |
+| Mon 28 Dec | R06 Installing software |
+| Tue 29 Dec | P06 Files and errors (in *Python from zero*) |
+
+Batch 4 (R07, P07, R08, P08) arrives before Wed 30 Dec. Comebacks keep coming back in Today's practice three days after a part that needed help.
+
+**From R05 on, the practice shell has Git,** with a pretend GitHub that needs no key: `push` and `clone` work against it, and its refusals are GitHub's. **From R06 on, it has apt and dpkg,** with a small copy of Ubuntu 26.04's catalogue and no internet. Both were checked line by line against the real programs: Git's output against Git itself (commit ids included, for the same name, email and time), apt's against apt's own source.
 
 ### 0.4 The pilot log (the most useful thing you'll send back)
 
@@ -2961,6 +2975,1535 @@ Out loud, two minutes, no notes: *"Why does HAMWE make me predict, wait three da
 
 ---
 
+## [C00.R05] Git and GitHub, the basics: `init`, `add`, `commit`, `log`, `diff`, `.gitignore`, `push`
+
+**Time:** about 3 h over three sittings. **AI:** explains only (lesson zero, part 4).
+**You need:** R01 to R04.
+**Practice:** the practice shell in HAMWE, which has this lesson's files in `~/rung5` and a pretend GitHub. Then your laptop's terminal and github.com, for part 6.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Tell** Git who you are, once per laptop, and read the settings back.
+2. **Make** a folder into a repository, and read `git status` in each of its states.
+3. **Save** a version with `git add` and `git commit`, with a message that says what changed, and read the history with `git log`.
+4. **See** what changed with `git diff`, before and after `git add`, and **undo** a change with `git restore`.
+5. **Keep** secrets and clutter out with `.gitignore`, and say what to do when a secret was already committed.
+6. **Put** a repository on GitHub over SSH, push to it, and clone it back.
+7. **Diagnose** "not a git repository", "nothing to commit", a commit message split into pathspecs, an ignored file, a tracked secret, no push destination, "Repository not found", and lost uncommitted work.
+
+### Why this lesson (5 min)
+
+So far, saving a file replaces what was there. Nothing remembers yesterday's version, who changed it, or why.
+
+**Git** keeps every saved version of a project folder: a **commit**, with who made it, when, and a short message saying why. You can see what changed between any two, and go back. **GitHub** keeps a copy of those commits online, so they survive a broken laptop and others can see them.
+
+From here on, everything you build lives in Git: hello-fse, Chama, ALX's projects. ALX's checker reads your answers from a GitHub repository, which is why ALX's shell projects wait for this rung. This rung and R10 replace C01.M02.
+
+Your laptop already has Git: C01.M01 installed it, and `uv init` made hello-fse a repository. This rung explains what that means.
+
+### Part 1 · Tell Git who you are (15 min)
+
+**The idea.** Every commit records a name and an email. Git asks for them once per laptop and keeps them in `~/.gitconfig`, a text file in your home folder. `--global` means "for every repository on this laptop".
+
+Three settings to make once:
+
+| Setting | What it's for |
+|---|---|
+| `user.name` | your name, as it appears in every commit |
+| `user.email` | the email on every commit; GitHub uses it to link commits to your account |
+| `init.defaultBranch main` | new repositories start on a branch called `main`, as GitHub expects. (A branch is a line of commits; R10 explains branches. Until then you work on one, `main`.) |
+
+`git config NAME` reads one setting back; `git config --global --list` shows them all.
+
+**Your email is public in every commit you push.** GitHub gives you a private address for this. On github.com: your picture, **Settings**, **Emails**. Tick **Keep my email addresses private**, and use the address it shows, which looks like `12345678+gashug@users.noreply.github.com`.
+
+**Worked example.** In the practice shell, use any name and email; on your laptop, use your own.
+
+```
+you@laptop:~$ git --version
+git version 2.51.0
+you@laptop:~$ git config --global user.name "Gashu"
+you@laptop:~$ git config --global user.email "gashu@example.com"
+you@laptop:~$ git config --global init.defaultBranch main
+you@laptop:~$ git config --global core.editor nano
+you@laptop:~$ git config --global --list
+user.name=Gashu
+user.email=gashu@example.com
+init.defaultbranch=main
+core.editor=nano
+you@laptop:~$ cat ~/.gitconfig
+[user]
+	name = Gashu
+	email = gashu@example.com
+[init]
+	defaultBranch = main
+[core]
+	editor = nano
+```
+
+Each `git config` line printed nothing: it only wrote the file. `--list` shows the keys in lower case. `core.editor nano` matters on the laptop: when Git needs you to write a longer message, it opens nano rather than vim, which beginners find hard to leave. (Part 3 shows why you rarely need it.)
+
+**Try it.** Predict first.
+
+1. `git config user.name`
+2. `git config --global user.email`
+3. Which line of `~/.gitconfig` would `git config --global user.name "G. Gachuiri"` change? Don't run it; say what the file would look like afterwards.
+
+<details><summary>Answer to 1 and 2</summary>
+
+```
+you@laptop:~$ git config user.name
+Gashu
+you@laptop:~$ git config --global user.email
+gashu@example.com
+```
+</details>
+
+<details><summary>Answer to 3</summary>
+
+The `name = Gashu` line under `[user]`. It becomes `name = G. Gachuiri`; nothing else in the file changes.
+</details>
+
+**On your laptop.** Run `git config --global --list` first. C01.M01 may have set some of these already. Set any that are missing, with your GitHub private email.
+
+### Part 2 · A repository: `init` and `status` (20 min)
+
+**The idea.** A **repository** (repo) is a project folder whose history Git keeps. `git init` makes one: it adds a hidden folder, `.git`, where every version will live. Never edit `.git` by hand.
+
+Git sees three places:
+
+| Place | What it holds | You move things in with |
+|---|---|---|
+| the **working folder** | the files as they are now, the ones you edit | your editor, `echo`, `cp` |
+| the **staging area** (also called the index) | the changes you've picked for the next commit | `git add` |
+| the **history** | every commit, for good | `git commit` |
+
+`git status` tells you where everything stands. Run it often: before and after every other Git command.
+
+A file Git has never been told about is **untracked**. Git sees it but doesn't keep it.
+
+**Worked example.** `~/rung5/chama-notes` has two files, but isn't a repository yet. (On your laptop, make the same folder with the paste block at the end of this part.)
+
+```
+you@laptop:~$ cd ~/rung5/chama-notes
+you@laptop:~/rung5/chama-notes$ ls -a
+.  ..  members.txt  README.md
+you@laptop:~/rung5/chama-notes$ git status
+fatal: not a git repository (or any of the parent directories): .git
+you@laptop:~/rung5/chama-notes$ git init
+Initialized empty Git repository in /home/you/rung5/chama-notes/.git/
+you@laptop:~/rung5/chama-notes$ ls -a
+.  ..  .git  members.txt  README.md
+you@laptop:~/rung5/chama-notes$ ls .git
+branches  config  description  HEAD  hooks  info  objects  refs
+you@laptop:~/rung5/chama-notes$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	README.md
+	members.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+The first `git status` failed: Git looked in this folder and every folder above it for a `.git`, and found none. After `git init`, `.git` exists and the folder is a repository on branch `main`, with no commits yet. Both files are untracked.
+
+**Try it.** `uv init` made hello-fse a repository when C01.M01 set it up.
+
+1. Predict, then run: `cd ~/code/hello-fse`, then `git status`. Which files are untracked?
+2. hello-fse has a `.venv` folder (`ls -a` shows it). Why isn't it in the list? (Part 5 explains; guess first.)
+
+<details><summary>Answer to 1</summary>
+
+```
+you@laptop:~/rung5/chama-notes$ cd ~/code/hello-fse
+you@laptop:~/code/hello-fse$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+	.python-version
+	README.md
+	main.py
+	pyproject.toml
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+All five files are untracked: `uv init` made the repository but never committed anything.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+hello-fse's `.gitignore` has a line `.venv`. Git leaves out whatever a `.gitignore` names. `.venv` holds a copy of Python and its packages, which can be rebuilt from `pyproject.toml` at any time, so it's never kept.
+</details>
+
+**On your laptop.** Make the same files:
+
+```
+mkdir -p ~/rung5/chama-notes
+cd ~/rung5/chama-notes
+printf '# Chama notes\n\nNotes and lists for the Umoja chama.\n' > README.md
+printf 'Wanjiku\nOtieno\nAkinyi\nKamau\n' > members.txt
+```
+
+Then `git init` and `git status`, as above.
+
+### Part 3 · Saving a version: `add` and `commit` (25 min)
+
+**The idea.** Saving a version takes two steps:
+
+1. `git add FILE` puts the file, as it is right now, into the staging area. `git add .` adds everything in the folder that has changed.
+2. `git commit -m "message"` saves everything in the staging area as one commit in the history.
+
+Why two steps? So that one commit holds one change. If you fixed a typo in one file and started something new in another, you add and commit the typo fix alone.
+
+**A good message** says what the commit does, in a few words, starting with a verb: `Add the member list`, `Fix Otieno's spelling`. Not `update` or `changes`: in six months, the message is all you'll have.
+
+Each commit gets an **id**, 40 letters and digits worked out from its contents, its time and its author. Git usually shows the first seven. **Your ids will differ from the ones here**, because your commits are made at a different time.
+
+`git log` shows the history, newest first. `git log --oneline` shows one line each.
+
+**Worked example.**
+
+```
+you@laptop:~/code/hello-fse$ cd ~/rung5/chama-notes
+you@laptop:~/rung5/chama-notes$ git add README.md
+you@laptop:~/rung5/chama-notes$ git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	members.txt
+
+you@laptop:~/rung5/chama-notes$ git commit -m "Add the README"
+[main (root-commit) e3fc233] Add the README
+ 1 file changed, 3 insertions(+)
+ create mode 100644 README.md
+you@laptop:~/rung5/chama-notes$ git status
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	members.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+you@laptop:~/rung5/chama-notes$ git add members.txt
+you@laptop:~/rung5/chama-notes$ git commit -m "Add the member list"
+[main 0a32c67] Add the member list
+ 1 file changed, 4 insertions(+)
+ create mode 100644 members.txt
+you@laptop:~/rung5/chama-notes$ git log
+commit 0a32c67b78462d6ae44ad8692c69bff532eb58a9 (HEAD -> main)
+Author: Gashu <gashu@example.com>
+Date:   Wed Dec 23 10:25:00 2026 +0300
+
+    Add the member list
+
+commit e3fc233c8b69f1264ac12f0254f97610ab2eb8fb
+Author: Gashu <gashu@example.com>
+Date:   Wed Dec 23 10:22:00 2026 +0300
+
+    Add the README
+you@laptop:~/rung5/chama-notes$ git log --oneline
+0a32c67 (HEAD -> main) Add the member list
+e3fc233 Add the README
+```
+
+After `git add README.md`, the README sat in **Changes to be committed** (the staging area) while `members.txt` was still untracked. The commit took only what was staged. `(root-commit)` marks the very first commit. `HEAD -> main` in the log marks where you are: the latest commit on `main`.
+
+`3 insertions(+)` counts lines: the README's three lines (one of them blank) were new.
+
+**Try it.**
+
+1. Make a file with two lines: `echo "Opening prayer" > agenda.txt`, then `echo "Contributions" >> agenda.txt`. Predict what `git status` will say about it, then check.
+2. Commit it with a good message, then predict how many lines `git log --oneline` will show.
+
+<details><summary>Hint 1 for 2</summary>
+
+Two commands: `git add`, then `git commit -m` with a message starting with a verb.
+</details>
+
+<details><summary>Answer to 1 and 2</summary>
+
+```
+you@laptop:~/rung5/chama-notes$ echo "Opening prayer" > agenda.txt
+you@laptop:~/rung5/chama-notes$ echo "Contributions" >> agenda.txt
+you@laptop:~/rung5/chama-notes$ git status
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	agenda.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+you@laptop:~/rung5/chama-notes$ git add agenda.txt
+you@laptop:~/rung5/chama-notes$ git commit -m "Add the agenda"
+[main 9304cf3] Add the agenda
+ 1 file changed, 2 insertions(+)
+ create mode 100644 agenda.txt
+you@laptop:~/rung5/chama-notes$ git log --oneline
+9304cf3 (HEAD -> main) Add the agenda
+0a32c67 Add the member list
+e3fc233 Add the README
+```
+
+Three commits, newest first.
+</details>
+
+### Part 4 · Seeing and undoing changes: `diff` and `restore` (25 min)
+
+**The idea.** Once a file is tracked, Git notices every change to it.
+
+| Command | Compares | Shows |
+|---|---|---|
+| `git diff` | working folder with the staging area | changes you haven't added yet |
+| `git diff --staged` | staging area with the last commit | what the next commit will hold |
+| `git restore FILE` | — | throws away a file's changes, back to the last add or commit |
+| `git restore --staged FILE` | — | takes a file out of the staging area; its changes stay in the folder |
+
+How to read a diff: lines starting with `-` were taken away, lines starting with `+` were added, and lines starting with a space are unchanged context around the change. `@@ -2,3 +2,4 @@` means "from line 2, 3 lines before became 4 lines after". Git adds the nearest line above that starts with a letter, to help you find the place.
+
+**`git restore FILE` can't be undone.** The changes it throws away were never committed, so Git never had a copy. Use it only when you're sure.
+
+**Worked example.**
+
+```
+you@laptop:~/rung5/chama-notes$ echo Baraka >> members.txt
+you@laptop:~/rung5/chama-notes$ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   members.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+you@laptop:~/rung5/chama-notes$ git diff
+diff --git a/members.txt b/members.txt
+index 6c4a329..1ae70c8 100644
+--- a/members.txt
++++ b/members.txt
+@@ -2,3 +2,4 @@ Wanjiku
+ Otieno
+ Akinyi
+ Kamau
++Baraka
+you@laptop:~/rung5/chama-notes$ git add members.txt
+you@laptop:~/rung5/chama-notes$ git diff
+you@laptop:~/rung5/chama-notes$ git diff --staged
+diff --git a/members.txt b/members.txt
+index 6c4a329..1ae70c8 100644
+--- a/members.txt
++++ b/members.txt
+@@ -2,3 +2,4 @@ Wanjiku
+ Otieno
+ Akinyi
+ Kamau
++Baraka
+you@laptop:~/rung5/chama-notes$ git commit -m "Add Baraka"
+[main 42fe7db] Add Baraka
+ 1 file changed, 1 insertion(+)
+you@laptop:~/rung5/chama-notes$ echo Chebet > members.txt
+you@laptop:~/rung5/chama-notes$ cat members.txt
+Chebet
+you@laptop:~/rung5/chama-notes$ git diff
+diff --git a/members.txt b/members.txt
+index 1ae70c8..62c493b 100644
+--- a/members.txt
++++ b/members.txt
+@@ -1,5 +1 @@
+-Wanjiku
+-Otieno
+-Akinyi
+-Kamau
+-Baraka
++Chebet
+you@laptop:~/rung5/chama-notes$ git restore members.txt
+you@laptop:~/rung5/chama-notes$ cat members.txt
+Wanjiku
+Otieno
+Akinyi
+Kamau
+Baraka
+```
+
+The second `git diff` printed nothing: after `git add`, the folder and the staging area matched. `--staged` showed the change waiting to be committed.
+
+`echo Chebet > members.txt` used `>` where `>>` was meant (R02), and replaced the whole list. `git diff` showed all five names taken away and one added. `git restore` brought back the committed list.
+
+**Try it.**
+
+1. Add a line `Loans` to `agenda.txt` with `>>`. Predict `git status -s` (the short form), then check.
+2. Stage it with `git add agenda.txt`, and predict `git status -s` again.
+3. You change your mind about committing it now: take it back out of the staging area without losing the line. Check with `git status -s` and `cat agenda.txt`.
+
+<details><summary>Hint 1 for 3</summary>
+
+`git restore` with one extra word.
+</details>
+
+<details><summary>Answer to 1, 2 and 3</summary>
+
+```
+you@laptop:~/rung5/chama-notes$ echo Loans >> agenda.txt
+you@laptop:~/rung5/chama-notes$ git status -s
+ M agenda.txt
+you@laptop:~/rung5/chama-notes$ git add agenda.txt
+you@laptop:~/rung5/chama-notes$ git status -s
+M  agenda.txt
+you@laptop:~/rung5/chama-notes$ git restore --staged agenda.txt
+you@laptop:~/rung5/chama-notes$ git status -s
+ M agenda.txt
+you@laptop:~/rung5/chama-notes$ cat agenda.txt
+Opening prayer
+Contributions
+Loans
+```
+
+In the short form, the first column is the staging area and the second is the working folder: ` M` means changed but not added, `M ` means added. `??` is untracked.
+</details>
+
+Before part 5, commit the agenda change: `git commit -am "Add loans to the agenda"`. The `-a` adds every **tracked** file that changed, in the same step. It never adds untracked files.
+
+```
+you@laptop:~/rung5/chama-notes$ git commit -am "Add loans to the agenda"
+[main 7911bb9] Add loans to the agenda
+ 1 file changed, 1 insertion(+)
+```
+
+### Part 5 · What Git should never keep: `.gitignore` (20 min)
+
+**The idea.** Some files must never go into a repository:
+
+- **secrets:** passwords, API keys, M-Pesa keys. Once pushed, assume someone has copied them.
+- **things that can be rebuilt:** `.venv/` (part 2), `__pycache__/` (Python's leftovers), downloaded packages.
+- **things your laptop makes:** logs, temporary files.
+
+A file called `.gitignore`, at the top of the repository, lists them, one pattern a line:
+
+| Pattern | Leaves out |
+|---|---|
+| `.env` | a file or folder called `.env`, anywhere |
+| `logs/` | a folder called `logs`, with everything in it |
+| `*.log` | any file ending in `.log` |
+| `!keep.log` | brings back `keep.log`, which `*.log` left out |
+
+`.gitignore` itself **is** committed, so it protects everyone who works on the project. `git check-ignore -v FILE` says which line of which file is leaving a file out.
+
+`.gitignore` only affects files Git isn't tracking yet. A file already committed stays tracked: Break it shows that, and the fix.
+
+**Worked example.**
+
+```
+you@laptop:~/rung5/chama-notes$ echo "MPESA_KEY=sk_test_51Hq8f2" > .env
+you@laptop:~/rung5/chama-notes$ mkdir logs
+you@laptop:~/rung5/chama-notes$ echo "started" > logs/app.log
+you@laptop:~/rung5/chama-notes$ git status
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.env
+	logs/
+
+nothing added to commit but untracked files present (use "git add" to track)
+you@laptop:~/rung5/chama-notes$ echo .env > .gitignore
+you@laptop:~/rung5/chama-notes$ echo logs/ >> .gitignore
+you@laptop:~/rung5/chama-notes$ git status
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+
+nothing added to commit but untracked files present (use "git add" to track)
+you@laptop:~/rung5/chama-notes$ git add .env
+The following paths are ignored by one of your .gitignore files:
+.env
+hint: Use -f if you really want to add them.
+hint: Turn this message off by running
+hint: "git config advice.addIgnoredFile false"
+you@laptop:~/rung5/chama-notes$ git check-ignore -v .env logs/app.log
+.gitignore:1:.env	.env
+.gitignore:2:logs/	logs/app.log
+you@laptop:~/rung5/chama-notes$ git add .gitignore
+you@laptop:~/rung5/chama-notes$ git commit -m "Ignore secrets and logs"
+[main bdd14e9] Ignore secrets and logs
+ 1 file changed, 2 insertions(+)
+ create mode 100644 .gitignore
+you@laptop:~/rung5/chama-notes$ git status
+On branch main
+nothing to commit, working tree clean
+```
+
+Before `.gitignore`, `git status` offered `.env` and `logs/` for adding. One `git add .` would have committed the key. After it, only `.gitignore` showed, and `git add .env` was refused with a hint.
+
+**Try it.** A Python project leaves `__pycache__/` folders behind when it runs.
+
+1. Make one: `mkdir __pycache__`, then `touch __pycache__/members.cpython-314.pyc`. Predict `git status -s`.
+2. Add a line to `.gitignore` so Git leaves it out, and check with `git check-ignore -v`.
+3. Commit the change to `.gitignore`.
+
+<details><summary>Answer</summary>
+
+```
+you@laptop:~/rung5/chama-notes$ mkdir __pycache__
+you@laptop:~/rung5/chama-notes$ touch __pycache__/members.cpython-314.pyc
+you@laptop:~/rung5/chama-notes$ git status -s
+?? __pycache__/
+you@laptop:~/rung5/chama-notes$ echo __pycache__/ >> .gitignore
+you@laptop:~/rung5/chama-notes$ git check-ignore -v __pycache__/members.cpython-314.pyc
+.gitignore:3:__pycache__/	__pycache__/members.cpython-314.pyc
+you@laptop:~/rung5/chama-notes$ git status -s
+ M .gitignore
+you@laptop:~/rung5/chama-notes$ git commit -am "Ignore Python's cache"
+[main 30d791f] Ignore Python's cache
+ 1 file changed, 1 insertion(+)
+```
+
+Compare hello-fse's `.gitignore` (`cat ~/code/hello-fse/.gitignore`): `uv init` wrote these same kinds of lines for you.
+</details>
+
+### Part 6 · GitHub: a copy online (35 min)
+
+**The idea.** A **remote** is another copy of the repository, somewhere else. On GitHub, it's a repository on your account. `origin` is the usual name for it.
+
+| Command | Does |
+|---|---|
+| `git remote add origin ADDRESS` | names the GitHub copy `origin` (once per repository) |
+| `git push -u origin main` | sends your commits on `main` to `origin`, and remembers that pairing (the first time) |
+| `git push` | sends new commits, after that first time |
+| `git clone ADDRESS` | makes a new folder with a full copy of a GitHub repository |
+
+The address `git@github.com:gashug/chama-notes.git` means: over **SSH**, as GitHub's `git` user, the repository `chama-notes` on the account `gashug`. SSH proves who you are with a **key pair**: a private key that never leaves your laptop, and a public key you give GitHub. That's safer than a password, and you set it up once.
+
+`git status` then compares your branch with GitHub's: **up to date**, or **ahead by N commits** (you have commits GitHub doesn't).
+
+**On your laptop, once: the SSH key.**
+
+1. Check for one: `ls ~/.ssh`. If you see `id_ed25519` and `id_ed25519.pub`, skip to step 4.
+2. Make one: `ssh-keygen -t ed25519 -C "your GitHub email"`. Press Enter to keep the file name it offers. Then type a passphrase twice (nothing shows as you type). Ubuntu remembers it after the first use.
+3. Show the public half: `cat ~/.ssh/id_ed25519.pub`. It's one line starting `ssh-ed25519`. Copy all of it. (Never copy or share `id_ed25519`, the file without `.pub`.)
+4. On github.com: your picture, **Settings**, **SSH and GPG keys**, **New SSH key**. Title: `laptop`. Paste the line, and press **Add SSH key**.
+5. Test it: `ssh -T git@github.com`. The first time, SSH asks whether to trust GitHub. Check that the fingerprint it shows is `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU` (GitHub publishes it on its "GitHub's SSH key fingerprints" page), then type `yes`. You should see:
+
+```
+$ ssh -T git@github.com
+Hi gashug! You've successfully authenticated, but GitHub does not provide shell access.
+```
+
+**On github.com, for each new project: an empty repository.** The **+** at the top, **New repository**. Name: `chama-notes`. **Private**. Leave **Add a README**, **.gitignore** and **license** off: an empty repository takes your first push without complaint. GitHub then shows the commands below, with your account's name in the address.
+
+**In the practice shell,** a pretend GitHub already has empty repositories called `chama-notes`, `alx-system_engineering-devops` and `hello-fse` on an account called `you`, and needs no key.
+
+**Worked example.**
+
+```
+you@laptop:~/rung5/chama-notes$ git remote add origin git@github.com:you/chama-notes.git
+you@laptop:~/rung5/chama-notes$ git remote -v
+origin	git@github.com:you/chama-notes.git (fetch)
+origin	git@github.com:you/chama-notes.git (push)
+you@laptop:~/rung5/chama-notes$ git push -u origin main
+Enumerating objects: 21, done.
+Counting objects: 100% (21/21), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (14/14), done.
+Writing objects: 100% (21/21), 1.96 KiB | 1.96 MiB/s, done.
+Total 21 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To github.com:you/chama-notes.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+you@laptop:~/rung5/chama-notes$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+you@laptop:~/rung5/chama-notes$ echo Njeri >> members.txt
+you@laptop:~/rung5/chama-notes$ git commit -am "Add Njeri"
+[main ef24786] Add Njeri
+ 1 file changed, 1 insertion(+)
+you@laptop:~/rung5/chama-notes$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+you@laptop:~/rung5/chama-notes$ git push
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 332 bytes | 332.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To github.com:you/chama-notes.git
+   30d791f..ef24786  main -> main
+you@laptop:~/rung5/chama-notes$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+```
+
+The first push sent every commit (`* [new branch]`), and `-u` paired your `main` with GitHub's, so `git status` can compare them and a plain `git push` knows where to go. After the new commit, `git status` said **ahead by 1**, and `git push` sent just that one: its last line shows GitHub's old id and the new one, `old..new`.
+
+**Prove it's there:** clone it into a new folder, as another laptop would.
+
+```
+you@laptop:~/rung5/chama-notes$ cd ~/rung5
+you@laptop:~/rung5$ git clone git@github.com:you/chama-notes.git copy
+Cloning into 'copy'...
+remote: Enumerating objects: 24, done.
+remote: Counting objects: 100% (24/24), done.
+remote: Compressing objects: 100% (16/16), done.
+remote: Total 24 (delta 0), reused 24 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (24/24), done.
+you@laptop:~/rung5$ ls -a copy
+.  ..  agenda.txt  .git  .gitignore  members.txt  README.md
+you@laptop:~/rung5$ cd copy
+you@laptop:~/rung5/copy$ git log --oneline
+ef24786 (HEAD -> main, origin/main, origin/HEAD) Add Njeri
+30d791f Ignore Python's cache
+bdd14e9 Ignore secrets and logs
+7911bb9 Add loans to the agenda
+42fe7db Add Baraka
+9304cf3 Add the agenda
+0a32c67 Add the member list
+e3fc233 Add the README
+you@laptop:~/rung5/copy$ cd ~/rung5/chama-notes
+```
+
+The copy has every commit and every file, but no `.env` and no `logs/`: they were never committed, so GitHub never had them.
+
+**Try it: your first ALX repository.** ALX's checker wants a public repository called `alx-system_engineering-devops`, with a folder for each project and a `README.md` in each. Set it up for the first project, `0x00-shell_basics`:
+
+1. Make `~/rung5/alx-system_engineering-devops`, go into it, and make it a repository.
+2. Make a `README.md` with the line `# alx-system_engineering-devops`, and a folder `0x00-shell_basics` with a `README.md` saying `# 0x00. Shell, basics`.
+3. Commit both, connect `origin` to `git@github.com:you/alx-system_engineering-devops.git`, and push.
+4. On your laptop, the same, after making the repository on github.com: **Public** this time, as ALX's checker needs to read it.
+
+<details><summary>Hint 1</summary>
+
+Part 2 for 1, part 3 for 2 (`git add .` takes the folder too), this part for 3.
+</details>
+
+<details><summary>Answer</summary>
+
+```
+you@laptop:~/rung5/chama-notes$ mkdir ~/rung5/alx-system_engineering-devops
+you@laptop:~/rung5/chama-notes$ cd ~/rung5/alx-system_engineering-devops
+you@laptop:~/rung5/alx-system_engineering-devops$ git init
+Initialized empty Git repository in /home/you/rung5/alx-system_engineering-devops/.git/
+you@laptop:~/rung5/alx-system_engineering-devops$ echo "# alx-system_engineering-devops" > README.md
+you@laptop:~/rung5/alx-system_engineering-devops$ mkdir 0x00-shell_basics
+you@laptop:~/rung5/alx-system_engineering-devops$ echo "# 0x00. Shell, basics" > 0x00-shell_basics/README.md
+you@laptop:~/rung5/alx-system_engineering-devops$ git add .
+you@laptop:~/rung5/alx-system_engineering-devops$ git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   0x00-shell_basics/README.md
+	new file:   README.md
+
+you@laptop:~/rung5/alx-system_engineering-devops$ git commit -m "Start the shell basics project"
+[main (root-commit) 00df68d] Start the shell basics project
+ 2 files changed, 2 insertions(+)
+ create mode 100644 0x00-shell_basics/README.md
+ create mode 100644 README.md
+you@laptop:~/rung5/alx-system_engineering-devops$ git remote add origin git@github.com:you/alx-system_engineering-devops.git
+you@laptop:~/rung5/alx-system_engineering-devops$ git push -u origin main
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (5/5), 329 bytes | 329.00 KiB/s, done.
+Total 5 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To github.com:you/alx-system_engineering-devops.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
+
+Each ALX task then goes in as a script file in `0x00-shell_basics`, committed and pushed. The checker reads what is on GitHub, not what is on your laptop: no push, no marks.
+</details>
+
+### Break it (30 min)
+
+Cause each fault **on purpose** in the practice shell, in the order given. For each one, write three lines in the box under it:
+
+- what Git said (or did)
+- why
+- the fix
+
+Then open the check.
+
+1. `cd ~/rung5`, then `git status`.
+
+<details><summary>Check 1</summary>
+
+`fatal: not a git repository (or any of the parent directories): .git`. `~/rung5` holds repositories, but isn't one: Git looked here and in every folder above, and found no `.git`. Fix: `cd` into the project first, `cd chama-notes`.
+</details>
+
+2. In `~/rung5/chama-notes`: `git commit -m "Save everything"`.
+
+<details><summary>Check 2</summary>
+
+`nothing to commit, working tree clean`, and no commit. Nothing changed since the last one. Not an error to fix: there's nothing to save.
+</details>
+
+3. `echo Mwangi >> members.txt`, then `git commit -m "Add Mwangi"`.
+
+<details><summary>Check 3</summary>
+
+`no changes added to commit`. The change is in the folder, not the staging area, and a commit takes only what's staged. Fix: `git add members.txt` first, or `git commit -am "Add Mwangi"`.
+</details>
+
+4. `git add members.txt`, then `git commit -m Add Mwangi`.
+
+<details><summary>Check 4</summary>
+
+`error: pathspec 'Mwangi' did not match any file(s) known to git`. Without quotes, the message is only `Add`, and `Mwangi` is taken as a file name to commit. Fix: quotes around the whole message, `git commit -m "Add Mwangi"`.
+</details>
+
+5. `git commit -m "Add Mwangi"`, then try `git commit` with no `-m` at all (there's nothing new, so on your laptop add a line first).
+
+<details><summary>Check 5</summary>
+
+The practice shell explains instead of opening an editor. On your laptop, Git opens an editor for the message: nano if you set `core.editor` in part 1 (type the message, Ctrl+O and Enter to save, Ctrl+X to leave). Without that setting it's often vim: press Esc, type `:q!` and Enter to leave without committing. That's why `-m` is the habit.
+</details>
+
+6. `git add .env`
+
+<details><summary>Check 6</summary>
+
+`The following paths are ignored by one of your .gitignore files: .env`, and nothing added. That's `.gitignore` doing its job. If a file really should be kept, take it out of `.gitignore`; `git add -f` forces it, and is almost never the answer for a secret.
+</details>
+
+7. A secret committed before `.gitignore` knew about it: `echo "DB_PASSWORD=umoja2026" > db.env`, `git add db.env`, `git commit -m "Add database settings"`. Now `echo "*.env" >> .gitignore`, `echo "DB_PASSWORD=changed" > db.env`, and `git status`.
+
+<details><summary>Check 7</summary>
+
+`git status` still shows `modified: db.env`. `.gitignore` only leaves out files Git isn't tracking yet; `db.env` was committed, so Git keeps watching it. Fix: `git rm --cached db.env` (stop tracking it, keep the file), then `git commit -am "Stop tracking db.env"`. The password is **still in the history**, and on GitHub if it was pushed: the real fix is to change the password itself.
+</details>
+
+8. A new project that was never connected: `mkdir ~/rung5/scratch`, `cd ~/rung5/scratch`, `git init`, `echo hi > a.txt`, `git add a.txt`, `git commit -m "Start"`, then `git push`.
+
+<details><summary>Check 8</summary>
+
+`fatal: No configured push destination.` This repository has no remote, so Git doesn't know where to send it. Fix: make it on GitHub, then `git remote add origin ADDRESS` and `git push -u origin main`.
+</details>
+
+9. `git remote add origin git@github.com:you/scratch.git`, then `git push -u origin main`.
+
+<details><summary>Check 9</summary>
+
+`ERROR: Repository not found.` There's no `scratch` repository on the (pretend) GitHub. On your laptop the same message comes from a typo in the address, a repository you haven't made on github.com yet, or one on someone else's account that you can't reach. Fix: make it on GitHub, or correct the address with `git remote set-url origin ADDRESS`. (A different refusal, `! [rejected] ... (fetch first)`, means GitHub has commits you don't, often because the repository was made with a README. R10 shows how to bring them in with `git pull`.)
+</details>
+
+10. Work you never committed: `cd ~/rung5/chama-notes`, `echo Wairimu >> members.txt`, then `git restore members.txt` and `cat members.txt`.
+
+<details><summary>Check 10</summary>
+
+No error, and `Wairimu` is gone for good. `git restore` brought back the last committed version; the line was never committed, so Git never had a copy. Nothing can bring it back. Commit small and often; `git diff` before `git restore`.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+| | |
+|---|---|
+| `git config --global user.name / user.email` | who you are, once per laptop |
+| `git init` | make this folder a repository (adds `.git`) |
+| `git status` | where everything stands: run it before and after |
+| `git add FILE` / `git add .` | put changes in the staging area |
+| `git commit -m "Verb what changed"` | save the staging area as one commit |
+| `git commit -am "..."` | add every changed tracked file, and commit |
+| `git log --oneline` | the history, newest first |
+| `git diff` / `git diff --staged` | not yet added / waiting to be committed |
+| `git restore FILE` | throw away uncommitted changes (for good) |
+| `git restore --staged FILE` | take out of the staging area, keep the change |
+| `.gitignore` | what Git leaves out; commit it |
+| `git rm --cached FILE` | stop tracking, keep the file |
+| `git remote add origin ADDRESS` | connect to GitHub, once |
+| `git push -u origin main` / `git push` | send commits: the first time / after |
+| `git clone ADDRESS` | a full copy in a new folder |
+
+**Three habits**
+
+1. `git status` before and after every Git command.
+2. `.gitignore` before the first `git add .`.
+3. Commit small, with a message that says what changed; push at the end of each sitting.
+
+### Do it cold (10 min)
+
+No notes, no AI, no scrolling back. Time yourself. In the practice shell: put hello-fse on (pretend) GitHub.
+
+1. In `~/code/hello-fse`, check what Git sees, and commit all five files in one commit.
+2. Connect `origin` to `git@github.com:you/hello-fse.git` and push `main`.
+3. Change `README.md` (add a line `A first Python project.`), check what changed, commit it and push it.
+4. Show the history in one line per commit.
+
+<details><summary>What it should look like</summary>
+
+`git status` lists five untracked files; `git add .` and `git commit -m "Start hello-fse"` (any good message) gives `5 files changed`. `git remote add origin git@github.com:you/hello-fse.git` and `git push -u origin main` ends with `branch 'main' set up to track 'origin/main'.` Then `echo "A first Python project." >> README.md`, `git diff` (one `+` line), `git commit -am "Describe the project"`, `git push`. `git log --oneline` shows two commits, the newest marked `(HEAD -> main, origin/main)`.
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**.
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"I changed `members.txt`. What has to happen before the change is on GitHub, and what does `git status` say at each step?"*
+
+### Comeback variants
+
+- **Part 1.** Read your name, email and default branch back, one command each. Which file holds them?
+- **Part 2.** In a new folder `~/rung5/minutes`, make one file, make the folder a repository, and say what `git status` shows and why.
+- **Part 3.** In `~/rung5/minutes`, make two commits, one file each, with good messages; show the history both ways.
+- **Part 4.** Change a committed file twice: stage the first change, then make the second. Show each change with the right `git diff`.
+- **Part 5.** Leave out every `.tmp` file and a `build/` folder, and prove both with `git check-ignore -v`.
+- **Part 6.** Connect `~/rung5/minutes` to `git@github.com:you/minutes.git` and push. Read the error, and say the two ways to fix it.
+
+### Self-check quiz C00.Q05
+
+1. What does `git config --global user.email` set, and where is it kept?
+2. What does `git init` add to a folder?
+3. Name Git's three places, and the command that moves a change into each of the last two.
+4. What does "untracked" mean?
+5. Why does saving a version take two steps, `add` then `commit`?
+6. What makes a good commit message? Give one.
+7. What's the difference between `git diff` and `git diff --staged`?
+8. Which Git command can lose work for good, and why?
+9. A file is in `.gitignore` but still shows as modified. Why, and what's the fix?
+10. What do `origin` and `-u` mean in `git push -u origin main`?
+11. What are the two halves of an SSH key, and which one does GitHub get?
+12. `git status` says "Your branch is ahead of 'origin/main' by 2 commits." What does that mean, and what do you run?
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; Q05 ≥ 80%.
+
+**Then, outside:** ALX's shell projects start on Sat 2 Jan: "Shell, basics" (R01) and "Shell, permissions" (R03), in the `alx-system_engineering-devops` repository you set up in part 6. Optional reading: *Pro Git*, chapter 2 (free at git-scm.com/book), as reference.
+
+---
+
+## [C00.R06] Installing software: `apt`, packages, sources, versions
+
+**Time:** about 2 h over two sittings. **AI:** explains only (lesson zero, part 4).
+**You need:** R01 to R05 (R03's `sudo` most of all).
+**Practice:** the practice shell in HAMWE, which keeps a small copy of Ubuntu's software catalogue and no internet. Then your laptop's terminal.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Say** what a package is, and find which package a program came from.
+2. **Refresh** the package lists, and search and read a package's details.
+3. **Install** and **remove** software with `apt`, read what it plans to do before saying yes, and clear out what's no longer needed.
+4. **Check** a package's installed and available versions, and upgrade the system.
+5. **Read** the files that say where software comes from, and explain why Docker comes from Docker's own source.
+6. **Diagnose** "are you root?", "Unable to locate package", a plan that removes more than you meant, apt in a pipe, a program that didn't come from apt, leftover settings, and a typo in a source.
+
+### Why this lesson (5 min)
+
+On Windows you download an installer from a website. On Ubuntu, almost everything comes from one place: a **package manager** called **apt**, which fetches software from sources Ubuntu trusts, checks it hasn't been tampered with, installs whatever else it needs, and keeps it all up to date.
+
+C01.M01 ran `sudo apt install` several times, and added a source for Docker. This rung explains each of those lines, so that when an install fails you can read why. R07 uses a program you install here, and R11 depends on Docker's source.
+
+### Part 1 · Packages: where programs come from (15 min)
+
+**The idea.** A **package** is one piece of software, ready to install: the program, its manual page and its other files, a **version**, and a list of the other packages it needs, its **dependencies**. Ubuntu's own tool for installed packages is `dpkg`; `apt` works on top of it, fetching packages and their dependencies.
+
+| Command | Answers |
+|---|---|
+| `which git` | where is the program file? (R04) |
+| `dpkg -S /usr/bin/git` | which package put that file there? |
+| `dpkg -l git tree` | are these installed, and which version? |
+| `dpkg -L tree` | which files did this package install? |
+
+In `dpkg -l`, `ii` at the start means installed.
+
+**Worked example.**
+
+```
+you@laptop:~$ which git
+/usr/bin/git
+you@laptop:~$ dpkg -S /usr/bin/git
+git: /usr/bin/git
+you@laptop:~$ dpkg -l git tree
+Desired=Unknown/Install/Remove/Purge/Hold
+| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||/ Name           Version           Architecture Description
++++-==============-=================-============-===================================================
+ii  git            1:2.53.0-1ubuntu1 amd64        fast, scalable, distributed revision control system
+ii  tree           2.3.1-1           amd64        displays an indented directory tree, in color
+you@laptop:~$ dpkg -L tree
+/.
+/usr
+/usr/bin
+/usr/bin/tree
+/usr/share
+/usr/share/doc
+/usr/share/doc/tree
+/usr/share/doc/tree/README.gz
+/usr/share/doc/tree/TODO
+/usr/share/doc/tree/changelog.Debian.gz
+/usr/share/doc/tree/copyright
+/usr/share/man
+/usr/share/man/man1
+/usr/share/man/man1/tree.1.gz
+```
+
+`tree`, the program you've used since R01, is one file in `/usr/bin` plus its manual page and a few notes. `/.` and the folders at the top are the folders it puts things into.
+
+**Try it.** Predict, then run:
+
+1. Which package put `/usr/bin/apt` on the laptop?
+2. Is `htop` installed? (`dpkg -l htop`)
+
+<details><summary>Answer</summary>
+
+```
+you@laptop:~$ dpkg -S /usr/bin/apt
+apt: /usr/bin/apt
+you@laptop:~$ dpkg -l htop
+dpkg-query: no packages found matching htop
+```
+
+`apt` comes in a package called `apt`. `htop` isn't installed: `dpkg` has no record of it at all.
+</details>
+
+### Part 2 · The package lists: `update`, `search`, `show` (15 min)
+
+**The idea.** apt doesn't search the internet each time. It keeps **package lists**, a catalogue of every package its sources offer and their versions, and `sudo apt update` refreshes them. Run it before installing anything, and before upgrading. It changes no software.
+
+Changing the system needs `sudo`; reading doesn't:
+
+| Command | Needs `sudo`? | Does |
+|---|---|---|
+| `sudo apt update` | yes | refreshes the package lists |
+| `apt search WORD` | no | finds packages whose name or description has the word |
+| `apt show NAME` | no | a package's details: version, size, what it needs, what it is |
+| `apt list --upgradable` | no | installed packages with a newer version waiting |
+
+**Worked example.**
+
+```
+you@laptop:~$ apt update
+Error: Could not open lock file /var/lib/apt/lists/lock - open (13: Permission denied)
+Error: Unable to lock directory /var/lib/apt/lists/
+you@laptop:~$ sudo apt update
+[sudo: authenticate] Password: ********
+Hit:1 https://download.docker.com/linux/ubuntu resolute InRelease
+Hit:2 http://ke.archive.ubuntu.com/ubuntu resolute InRelease
+Get:3 http://ke.archive.ubuntu.com/ubuntu resolute-updates InRelease [126 kB]
+Hit:4 http://ke.archive.ubuntu.com/ubuntu resolute-backports InRelease
+Get:5 http://security.ubuntu.com/ubuntu resolute-security InRelease [112 kB]
+Get:6 http://ke.archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [402 kB]
+Get:7 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [196 kB]
+Fetched 837 kB in 2s (418 kB/s)
+4 packages can be upgraded. Run 'apt list --upgradable' to see them.
+you@laptop:~$ apt list --upgradable
+git/resolute-updates,resolute-security 1:2.53.0-1ubuntu1.1 amd64 [upgradable from: 1:2.53.0-1ubuntu1]
+git-man/resolute-updates,resolute-security 1:2.53.0-1ubuntu1.1 all [upgradable from: 1:2.53.0-1ubuntu1]
+libssl3t64/resolute-updates,resolute-security 3.5.3-1ubuntu1.1 amd64 [upgradable from: 3.5.3-1ubuntu1]
+openssl/resolute-updates,resolute-security 3.5.3-1ubuntu1.1 amd64 [upgradable from: 3.5.3-1ubuntu1]
+you@laptop:~$ apt search htop
+htop/resolute 3.4.1-5build1 amd64
+  interactive processes viewer
+
+you@laptop:~$ apt show htop
+Package: htop
+Version: 3.4.1-5build1
+Priority: optional
+Section: utils
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Daniel Lange <DLange@debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 464 kB
+Depends: libc6 (>= 2.38), libncursesw6 (>= 6), libtinfo6 (>= 6)
+Suggests: lm-sensors, lsof, strace
+Homepage: https://htop.dev/
+Download-Size: 179 kB
+APT-Sources: http://ke.archive.ubuntu.com/ubuntu resolute/main amd64 Packages
+Description: interactive processes viewer
+ Htop is an ncursed-based process viewer similar to top, but it
+ allows one to scroll the list vertically and horizontally to see
+ all processes and their full command lines.
+  .
+ Tasks related to processes (killing, renicing) can be done without
+ entering their PIDs.
+
+```
+
+Without `sudo`, `apt update` failed: refreshing the lists means writing into `/var/lib/apt/lists`, which belongs to root (R03).
+
+In `update`'s output, **Hit** means a list hadn't changed and **Get** means a newer one was downloaded. Your mirror may be `ke.archive.ubuntu.com` (Kenya's copy of Ubuntu's archive) or `archive.ubuntu.com`; either is fine. `security.ubuntu.com` sends security fixes.
+
+In `apt show`, **Depends** lists what htop needs to run, all of it already on the laptop. **Suggests** lists extras that go well with it, which apt won't install unless asked.
+
+**Try it.** Without installing anything:
+
+1. What does the package `sl` do, and how big is the download?
+2. Which section of Ubuntu's archive is `tree` in? (Look at **Section** in `apt show tree`.)
+
+<details><summary>Answer</summary>
+
+```
+you@laptop:~$ apt show sl
+Package: sl
+Version: 5.02-1
+Priority: optional
+Section: universe/games
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 52.0 kB
+Depends: libc6 (>= 2.38), libncursesw6 (>= 6), libtinfo6 (>= 6)
+Download-Size: 12.4 kB
+APT-Sources: http://ke.archive.ubuntu.com/ubuntu resolute/universe amd64 Packages
+Description: Correct you if you type `sl' by mistake
+ Sl is a program that can display animations aimed to correct you
+ if you type 'sl' by mistake.
+ SL stands for Steam Locomotive.
+
+you@laptop:~$ apt show tree
+Package: tree
+Version: 2.3.1-1
+Priority: optional
+Section: universe/utils
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Florian Ernst <florian@debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 122 kB
+Depends: libc6 (>= 2.38)
+Homepage: http://oldmanprogrammer.net/source.php?dir=projects/tree
+Download-Size: 52.3 kB
+APT-Manual-Installed: yes
+APT-Sources: http://ke.archive.ubuntu.com/ubuntu resolute/universe amd64 Packages
+Description: displays an indented directory tree, in color
+ Tree is a recursive directory listing command that produces a depth indented
+ listing of files, which is colorized ala dircolors if the LS_COLORS environment
+ variable is set and output is to tty.
+
+```
+
+`sl` is a joke: a steam train for anyone who types `sl` when they meant `ls`. The download is 12.4 kB. `tree` is in `universe`: Ubuntu's archive has `main` (supported by Canonical) and `universe` (looked after by the community), and part 5 shows where your laptop chose both.
+</details>
+
+### Part 3 · Installing and removing (25 min)
+
+**The idea.** `sudo apt install NAME` fetches the package and every dependency that isn't installed yet, installs them, and sets them up.
+
+Before it changes anything, apt shows its **plan**:
+
+| Heading | Means |
+|---|---|
+| `Installing:` | what you asked for |
+| `Installing dependencies:` | what it also needs, coming too |
+| `Suggested packages:` | extras it won't install |
+| `REMOVING:` | packages that will go |
+| `Summary:` | the counts, the download size and the space it needs |
+
+When the plan holds only what you asked for, apt goes ahead. When it adds dependencies or removes anything, it asks **`Continue? [Y/n]`**: the capital `Y` means Enter alone says yes. **Read the plan before you answer**, above all the `REMOVING:` line.
+
+`sudo apt remove NAME` takes a package away. Its dependencies stay, and apt says so: they were **automatically installed and are no longer required**. `sudo apt autoremove` clears them out.
+
+Ubuntu also helps when you type a program that isn't installed yet: it names the package.
+
+**Worked example 1: one package, nothing else needed.**
+
+```
+you@laptop:~$ htop
+Command 'htop' not found, but can be installed with:
+sudo apt install htop
+you@laptop:~$ sudo apt install htop
+Installing:
+  htop
+
+Suggested packages:
+  lm-sensors  lsof        strace
+
+Summary:
+  Upgrading: 0, Installing: 1, Removing: 0, Not Upgrading: 4
+  Download size: 179 kB
+  Space needed: 464 kB / 182 GB available
+
+Get:1 http://ke.archive.ubuntu.com/ubuntu resolute/main amd64 htop amd64 3.4.1-5build1 [179 kB]
+Fetched 179 kB in 1s (179 kB/s)
+Selecting previously unselected package htop.
+(Reading database ... 214213 files and directories currently installed.)
+Preparing to unpack .../htop_3.4.1-5build1_amd64.deb ...
+Unpacking htop (3.4.1-5build1) ...
+Setting up htop (3.4.1-5build1) ...
+Processing triggers for hicolor-icon-theme (0.18-2) ...
+Processing triggers for gnome-menus (3.38.0-1ubuntu2) ...
+Processing triggers for desktop-file-utils (0.28-1) ...
+Processing triggers for man-db (2.13.1-1) ...
+you@laptop:~$ which htop
+/usr/bin/htop
+you@laptop:~$ htop --version
+htop 3.4.1
+```
+
+**Worked example 2: a package with dependencies.** `postgresql-client` gives you `psql`, the command-line client for PostgreSQL, the database Chama uses (R11 and Stage 2).
+
+```
+you@laptop:~$ sudo apt install postgresql-client
+Installing:
+  postgresql-client
+
+Installing dependencies:
+  libpq5                    postgresql-client-common
+  postgresql-client-18
+
+Suggested packages:
+  postgresql-18      postgresql-doc-18
+
+Summary:
+  Upgrading: 0, Installing: 4, Removing: 0, Not Upgrading: 4
+  Download size: 1,596 kB
+  Space needed: 5,125 kB / 182 GB available
+
+Continue? [Y/n] y
+Get:1 http://ke.archive.ubuntu.com/ubuntu resolute/main amd64 postgresql-client-common all 281 [37.2 kB]
+Get:2 http://ke.archive.ubuntu.com/ubuntu resolute/main amd64 libpq5 amd64 18.1-1 [158 kB]
+Get:3 http://ke.archive.ubuntu.com/ubuntu resolute/main amd64 postgresql-client-18 amd64 18.1-1 [1,388 kB]
+Get:4 http://ke.archive.ubuntu.com/ubuntu resolute/main amd64 postgresql-client all 18+281 [11.8 kB]
+Fetched 1,596 kB in 2s (798 kB/s)
+Selecting previously unselected package postgresql-client-common.
+(Reading database ... 214231 files and directories currently installed.)
+Preparing to unpack .../0-postgresql-client-common_281_all.deb ...
+Unpacking postgresql-client-common (281) ...
+Selecting previously unselected package libpq5:amd64.
+Preparing to unpack .../1-libpq5_18.1-1_amd64.deb ...
+Unpacking libpq5:amd64 (18.1-1) ...
+Selecting previously unselected package postgresql-client-18.
+Preparing to unpack .../2-postgresql-client-18_18.1-1_amd64.deb ...
+Unpacking postgresql-client-18 (18.1-1) ...
+Selecting previously unselected package postgresql-client.
+Preparing to unpack .../3-postgresql-client_18+281_all.deb ...
+Unpacking postgresql-client (18+281) ...
+Setting up postgresql-client-common (281) ...
+Setting up libpq5:amd64 (18.1-1) ...
+Setting up postgresql-client-18 (18.1-1) ...
+Setting up postgresql-client (18+281) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.42-0ubuntu3) ...
+you@laptop:~$ psql --version
+psql (PostgreSQL) 18.1 (Ubuntu 18.1-1)
+you@laptop:~$ sudo apt remove postgresql-client
+The following packages were automatically installed and are no longer required:
+  libpq5                    postgresql-client-common
+  postgresql-client-18
+Use 'sudo apt autoremove' to remove them.
+
+REMOVING:
+  postgresql-client
+
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 1, Not Upgrading: 4
+  Freed space: 17.0 kB
+
+Continue? [Y/n] y
+(Reading database ... 214274 files and directories currently installed.)
+Removing postgresql-client (18+281) ...
+Processing triggers for man-db (2.13.1-1) ...
+you@laptop:~$ sudo apt autoremove
+REMOVING:
+  libpq5                    postgresql-client-common
+  postgresql-client-18
+
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 3, Not Upgrading: 4
+  Freed space: 5,108 kB
+
+Continue? [Y/n] y
+(Reading database ... 214270 files and directories currently installed.)
+Removing postgresql-client-18 (18.1-1) ...
+Removing libpq5:amd64 (18.1-1) ...
+Removing postgresql-client-common (281) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.42-0ubuntu3) ...
+```
+
+Installing one package brought three more. Removing it left those three behind, and `autoremove` cleared them. On your laptop the `Get:` lines take a few seconds each, as the files download.
+
+**Try it.**
+
+1. Install `sl`, then run it. Predict whether apt will ask `Continue?`, and why.
+2. Remove it again. Will apt ask this time?
+
+<details><summary>Answer</summary>
+
+```
+you@laptop:~$ sudo apt install sl
+Installing:
+  sl
+
+Summary:
+  Upgrading: 0, Installing: 1, Removing: 0, Not Upgrading: 4
+  Download size: 12.4 kB
+  Space needed: 52.0 kB / 182 GB available
+
+Get:1 http://ke.archive.ubuntu.com/ubuntu resolute/universe amd64 sl amd64 5.02-1 [12.4 kB]
+Fetched 12.4 kB in 1s (12.4 kB/s)
+Selecting previously unselected package sl.
+(Reading database ... 214231 files and directories currently installed.)
+Preparing to unpack .../sl_5.02-1_amd64.deb ...
+Unpacking sl (5.02-1) ...
+Setting up sl (5.02-1) ...
+Processing triggers for man-db (2.13.1-1) ...
+you@laptop:~$ sl
+you@laptop:~$ sudo apt remove sl
+REMOVING:
+  sl
+
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 1, Not Upgrading: 4
+  Freed space: 52.0 kB
+
+Continue? [Y/n] y
+(Reading database ... 214240 files and directories currently installed.)
+Removing sl (5.02-1) ...
+Processing triggers for man-db (2.13.1-1) ...
+```
+
+The install didn't ask: `sl`'s dependencies were already installed, so the plan was only what you asked for. The removal asked, because every plan that removes something asks.
+</details>
+
+### Part 4 · Versions and upgrades (15 min)
+
+**The idea.** Every package has a version, like `1:2.53.0-1ubuntu1.1`: the program's own version (`2.53.0`), then Ubuntu's packaging of it (`-1ubuntu1.1`). A number ending in `.1`, `.2` usually means a fix Ubuntu added later.
+
+`apt policy NAME` shows the **installed** version, the **candidate** (the newest your sources offer), and where each comes from. `***` marks the installed one.
+
+`sudo apt upgrade` installs every waiting update. It always asks first. Do it once a week, or whenever Ubuntu's updater pops up:
+
+```
+sudo apt update
+sudo apt upgrade
+```
+
+**Why Ubuntu's versions lag behind.** An Ubuntu release freezes most versions on the day it ships, then adds only security and bug fixes. 26.04 is supported for years with Git 2.53 even after Git's own site moves on. That's on purpose: nothing changes under you. When you need newer software, it comes from the maker's own source (part 5) or another installer (uv, in R08).
+
+**Worked example.**
+
+```
+you@laptop:~$ apt policy git
+git:
+  Installed: 1:2.53.0-1ubuntu1
+  Candidate: 1:2.53.0-1ubuntu1.1
+  Version table:
+     1:2.53.0-1ubuntu1.1 500
+        500 http://ke.archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages
+ *** 1:2.53.0-1ubuntu1 500
+        500 http://ke.archive.ubuntu.com/ubuntu resolute/main amd64 Packages
+        100 /var/lib/dpkg/status
+you@laptop:~$ sudo apt upgrade
+Upgrading:
+  git         git-man     libssl3t64  openssl
+
+Summary:
+  Upgrading: 4, Installing: 0, Removing: 0, Not Upgrading: 0
+  Download size: 10.0 MB
+  Space needed: 12.3 kB / 182 GB available
+
+Continue? [Y/n] y
+Get:1 http://ke.archive.ubuntu.com/ubuntu resolute-updates/main amd64 git-man all 1:2.53.0-1ubuntu1.1 [2,284 kB]
+Get:2 http://ke.archive.ubuntu.com/ubuntu resolute-updates/main amd64 git amd64 1:2.53.0-1ubuntu1.1 [4,124 kB]
+Get:3 http://ke.archive.ubuntu.com/ubuntu resolute-updates/main amd64 libssl3t64 amd64 3.5.3-1ubuntu1.1 [2,153 kB]
+Get:4 http://ke.archive.ubuntu.com/ubuntu resolute-updates/main amd64 openssl amd64 3.5.3-1ubuntu1.1 [1,478 kB]
+Fetched 10.0 MB in 11s (913 kB/s)
+(Reading database ... 214231 files and directories currently installed.)
+Preparing to unpack .../0-git-man_1%3a2.53.0-1ubuntu1.1_all.deb ...
+Unpacking git-man (1:2.53.0-1ubuntu1.1) over (1:2.53.0-1ubuntu1) ...
+Preparing to unpack .../1-git_1%3a2.53.0-1ubuntu1.1_amd64.deb ...
+Unpacking git (1:2.53.0-1ubuntu1.1) over (1:2.53.0-1ubuntu1) ...
+Preparing to unpack .../2-libssl3t64_3.5.3-1ubuntu1.1_amd64.deb ...
+Unpacking libssl3t64:amd64 (3.5.3-1ubuntu1.1) over (3.5.3-1ubuntu1) ...
+Preparing to unpack .../3-openssl_3.5.3-1ubuntu1.1_amd64.deb ...
+Unpacking openssl (3.5.3-1ubuntu1.1) over (3.5.3-1ubuntu1) ...
+Setting up git-man (1:2.53.0-1ubuntu1.1) ...
+Setting up git (1:2.53.0-1ubuntu1.1) ...
+Setting up libssl3t64:amd64 (3.5.3-1ubuntu1.1) ...
+Setting up openssl (3.5.3-1ubuntu1.1) ...
+Processing triggers for man-db (2.13.1-1) ...
+you@laptop:~$ apt policy git
+git:
+  Installed: 1:2.53.0-1ubuntu1.1
+  Candidate: 1:2.53.0-1ubuntu1.1
+  Version table:
+ *** 1:2.53.0-1ubuntu1.1 500
+        500 http://ke.archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages
+        100 /var/lib/dpkg/status
+     1:2.53.0-1ubuntu1 500
+        500 http://ke.archive.ubuntu.com/ubuntu resolute/main amd64 Packages
+you@laptop:~$ apt list --upgradable
+```
+
+**Try it.** Predict, then check: what are the installed and candidate versions of `tree` now? Will `sudo apt upgrade` change it?
+
+<details><summary>Answer</summary>
+
+```
+you@laptop:~$ apt policy tree
+tree:
+  Installed: 2.3.1-1
+  Candidate: 2.3.1-1
+  Version table:
+ *** 2.3.1-1 500
+        500 http://ke.archive.ubuntu.com/ubuntu resolute/universe amd64 Packages
+        100 /var/lib/dpkg/status
+```
+
+Installed and candidate are the same, so there's nothing to upgrade.
+</details>
+
+### Part 5 · Sources: where apt looks (20 min)
+
+**The idea.** apt's **sources** live in files in `/etc/apt/sources.list.d/`. Each says: which kind of packages (`Types: deb`), at which address (`URIs`), for which release (`Suites`), from which parts (`Components`), checked with which key (`Signed-By`).
+
+The **key** is the important line. Every source signs its package lists. apt checks the signature with the key named in `Signed-By`, and refuses lists that don't match. That's what stops a fake mirror from feeding you a poisoned package.
+
+Ubuntu's own sources are in `ubuntu.sources`. Docker's are in `docker.sources`, which C01.M01 made by following Docker's instructions:
+
+1. Download Docker's key into `/etc/apt/keyrings/docker.asc` (with `curl`).
+2. Write `docker.sources`, pointing at `download.docker.com` and naming that key.
+3. `sudo apt update`, so apt learns what Docker's source offers.
+4. `sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`.
+
+**Why Docker from Docker's source?** Ubuntu offers its own build, `docker.io`, in `universe`. Docker's own packages are newer, come with the Compose plugin that R11 needs, and are what Docker's documentation describes. The two can't both be installed: they replace each other (Break it shows it).
+
+Not everything comes from apt. **Snap** is Ubuntu's other installer (Firefox and some editors come as snaps; `snap list` shows them). uv installed itself into `~/.local/bin` with its own script (R04 and R08).
+
+**Worked example.**
+
+```
+you@laptop:~$ ls /etc/apt/sources.list.d
+docker.sources  ubuntu.sources
+you@laptop:~$ grep -v "^#" /etc/apt/sources.list.d/ubuntu.sources
+
+Types: deb
+URIs: http://ke.archive.ubuntu.com/ubuntu/
+Suites: resolute resolute-updates resolute-backports
+Components: main universe restricted multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+Types: deb
+URIs: http://security.ubuntu.com/ubuntu/
+Suites: resolute-security
+Components: main universe restricted multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+you@laptop:~$ cat /etc/apt/sources.list.d/docker.sources
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: resolute
+Components: stable
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/docker.asc
+you@laptop:~$ head -n 1 /etc/apt/keyrings/docker.asc
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+you@laptop:~$ apt policy docker-ce docker.io
+docker-ce:
+  Installed: 5:29.4.0-1~ubuntu.26.04~resolute
+  Candidate: 5:29.4.0-1~ubuntu.26.04~resolute
+  Version table:
+ *** 5:29.4.0-1~ubuntu.26.04~resolute 500
+        500 https://download.docker.com/linux/ubuntu resolute/stable amd64 Packages
+        100 /var/lib/dpkg/status
+docker.io:
+  Installed: (none)
+  Candidate: 29.1.3-0ubuntu4.1
+  Version table:
+     29.1.3-0ubuntu4.1 500
+        500 http://ke.archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages
+        500 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages
+     29.1.3-0ubuntu4 500
+        500 http://ke.archive.ubuntu.com/ubuntu resolute/universe amd64 Packages
+```
+
+`grep -v "^#"` (R02) hid the long comments at the top of `ubuntu.sources`. Two sections: the archive (three suites: the release itself, its updates, its backports) and the security server. `apt policy` shows `docker-ce` comes from `download.docker.com` and `docker.io` from Ubuntu's archive.
+
+**Try it.**
+
+1. Which components does your laptop take from Ubuntu? Which suite brings security fixes?
+2. On your laptop: `ls /etc/apt/sources.list.d`. Is Docker's file called `docker.sources` or `docker.list`? (Older instructions wrote `docker.list`, one line, same meaning.) Then `apt policy docker-ce`: which version is installed?
+
+<details><summary>Answer to 1</summary>
+
+`main universe restricted multiverse`, from `Components:`. Security fixes come from `resolute-security`, from `security.ubuntu.com`.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+Either is fine. A one-line `docker.list` looks like `deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu resolute stable`: the same four facts. The version is whatever was newest the day C01.M01 ran, or since your last upgrade.
+</details>
+
+### Break it (25 min)
+
+Cause each fault **on purpose** in the practice shell, in the order given. For each one, write three lines in the box under it:
+
+- what apt (or the shell) said
+- why
+- the fix
+
+Then open the check.
+
+1. `apt install htop` (no `sudo`).
+
+<details><summary>Check 1</summary>
+
+`Error: Could not open lock file /var/lib/dpkg/lock-frontend - open (13: Permission denied)` and `Unable to acquire the dpkg frontend lock ... are you root?`. Installing changes the system, which needs root; the lock file is how apt stops two installs at once. Fix: `sudo apt install htop`.
+</details>
+
+2. `sudo apt install htpo`
+
+<details><summary>Check 2</summary>
+
+`Error: Unable to locate package htpo`. No source offers a package by that name: a typo. Fix: check the spelling, or `apt search` for it. (The same message comes when a source was just added and you haven't run `sudo apt update` yet.)
+</details>
+
+3. `sudo apt install postgresql-client`, and answer `n`.
+
+<details><summary>Check 3</summary>
+
+`Abort.`, and nothing changed. That's the point of the question: you read the plan, and said no. Answering `n` is always safe.
+</details>
+
+4. `sudo apt install docker.io`. Read the plan, then answer `n`.
+
+<details><summary>Check 4</summary>
+
+The plan installs Ubuntu's `docker.io` and **removes** `docker-ce`, `docker-ce-cli` and `containerd.io`: the Docker from Docker's source that C01.M01 set up. Two packages of the same software replace each other. Saying yes here would swap your Docker for a different build. Fix: `n`, and install Docker's packages by their names, `docker-ce` and the rest.
+</details>
+
+5. `apt list --installed | grep htop`
+
+<details><summary>Check 5</summary>
+
+The answer comes, but first `WARNING: apt does not have a stable CLI interface. Use with caution in scripts.`. apt's output is made for people and may change between versions, so it warns when its output goes into a pipe or a file. In scripts, use `dpkg -l` or `apt-get`, whose output stays the same.
+</details>
+
+6. `dpkg -S ~/.local/bin/uv`
+
+<details><summary>Check 6</summary>
+
+`dpkg-query: no path found matching pattern /home/you/.local/bin/uv`. uv didn't come from apt: it installed itself with its own script, so `dpkg` has no record of it, and `apt upgrade` won't update it. uv updates itself with `uv self update` (R08).
+</details>
+
+7. `sudo apt install postgresql-client` (answer `y`), then `sudo apt remove postgresql-client-common` (answer `y`), then `dpkg -l postgresql-client-common`.
+
+<details><summary>Check 7</summary>
+
+Removing one package took **three**: `postgresql-client-18` needs `postgresql-client-common`, and `postgresql-client` needs `postgresql-client-18`, so they went too. That's the `REMOVING:` line to read before answering. Then `dpkg -l` shows `rc`: removed, but its **c**onfiguration files are still on disk, kept in case you reinstall.
+</details>
+
+8. `sudo apt purge postgresql-client-common` (answer `y`), then `dpkg -l postgresql-client-common`.
+
+<details><summary>Check 8</summary>
+
+`Purging configuration files for postgresql-client-common`. `purge` is `remove` plus the settings; the `*` after the name in `REMOVING:` marks a purge. Now `dpkg` has no record at all. One more step: `sudo apt autoremove`, for the `libpq5` left behind.
+</details>
+
+9. A typo in a source: `echo "deb http://ke.archive.ubunto.com/ubuntu resolute main" | sudo tee /etc/apt/sources.list.d/typo.list`, then `sudo apt update`.
+
+<details><summary>Check 9</summary>
+
+`Err:` for that line, `Could not resolve 'ke.archive.ubunto.com'`, and two warnings at the end: the list from that source failed, and old lists are used instead. Everything else still updated. Fix: `sudo rm /etc/apt/sources.list.d/typo.list`, then `sudo apt update` again. (`echo` into `sudo tee` is how you write a root-owned file without an editor: R03, part 6.)
+</details>
+
+10. `sudo apt remove git`. Read the plan, then answer `n`.
+
+<details><summary>Check 10</summary>
+
+`REMOVING: git`, and a note that `git-man` (Git's manual pages) would no longer be needed. It would work, and every repository would still be there, but `git` would be gone until reinstalled. `n`. The habit: read the plan, especially when you didn't expect a question.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+| | |
+|---|---|
+| package | a program + its files + a version + what it needs |
+| `sudo apt update` | refresh the lists; before installing or upgrading |
+| `apt search WORD` / `apt show NAME` | find / read the details |
+| `sudo apt install NAME` | install it and what it needs |
+| `Continue? [Y/n]` | read the plan first; `n` is always safe |
+| `sudo apt remove NAME` / `purge NAME` | take it away / and its settings |
+| `sudo apt autoremove` | clear dependencies nothing needs |
+| `sudo apt upgrade` | install the waiting updates |
+| `apt policy NAME` | installed and candidate versions, and from where |
+| `dpkg -S FILE` / `dpkg -L NAME` / `dpkg -l NAME` | which package / which files / installed? |
+| `/etc/apt/sources.list.d/` | where apt looks, and which key checks each source |
+
+**Three habits**
+
+1. `sudo apt update` before `install` or `upgrade`.
+2. Read the plan, above all `REMOVING:`, before you answer.
+3. New software from a maker's own source: their key in `/etc/apt/keyrings`, their `.sources` file, then `update`.
+
+### Do it cold (10 min)
+
+No notes, no AI, no scrolling back. Time yourself. In the practice shell:
+
+1. Refresh the package lists, and list what can be upgraded.
+2. Find which package provides `/usr/bin/tree`, and list the files it installed.
+3. Install `htop` (if it's not already there), and show where its program is and its version.
+4. Show `htop`'s installed and candidate versions, and where they come from.
+5. Remove it, and check that `dpkg` agrees.
+
+<details><summary>What it should look like</summary>
+
+`sudo apt update` (and your password), `apt list --upgradable`; `dpkg -S /usr/bin/tree` (`tree: /usr/bin/tree`), `dpkg -L tree`; `sudo apt install htop`, `which htop`, `htop --version`; `apt policy htop`; `sudo apt remove htop` (answer `y`), then `dpkg -l htop` says no packages found.
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**.
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"I type `sudo apt install postgresql-client`. What does apt do, step by step, from reading its sources to `psql` working?"*
+
+### Comeback variants
+
+- **Part 1.** Which package put `/usr/bin/docker` on the laptop? List three of its files.
+- **Part 2.** Without installing it, find what `lsof` does, how big it is, and what it depends on.
+- **Part 3.** Install `strace`, run `which strace`, then remove it. Did apt ask either time? Why?
+- **Part 4.** Show the installed and candidate versions of `openssl`, then bring it up to date.
+- **Part 5.** From `docker.sources`, name the address, the release, the component and the key file. Why does the key line matter?
+
+### Self-check quiz C00.Q06
+
+1. What is a package, and what is a dependency?
+2. What does `sudo apt update` change, and what doesn't it change?
+3. Why does `apt install` without `sudo` fail?
+4. When does `apt install` ask `Continue? [Y/n]`, and what does the capital `Y` mean?
+5. What's the difference between `remove`, `purge` and `autoremove`?
+6. What does `rc` mean in `dpkg -l`?
+7. Which command tells you which package a file came from?
+8. What do "installed" and "candidate" mean in `apt policy`?
+9. Why do Ubuntu's versions lag behind the makers' newest?
+10. What four things does a `.sources` file say, and what is `Signed-By` for?
+11. Why does the laptop's Docker come from `download.docker.com` and not Ubuntu's `docker.io`?
+12. Name two ways software got onto your laptop without apt.
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; Q06 ≥ 80%.
+
+**Then, outside:** Shotts, chapter 14, "Package Management", on Sun 3 Jan, as reference, with chapter 10 (R07's). It uses `apt-get` and `apt-cache`, the older commands: same jobs, plainer output, and the ones to use in scripts.
+
+---
+
 ## Answer key
 
 <details><summary><b>C00.Q00</b></summary>
@@ -3050,4 +4593,36 @@ Out loud, two minutes, no notes: *"Why does HAMWE make me predict, wait three da
 10. Any three of: ledger posting and balances; reconciliation rules; sign-in and permissions (who may see what); secrets and payment credentials; data protection; migrations and restores of real data.
 11. For example: *"After `chama=Umoja`, why does a script print nothing for `$chama`?"* One idea, a reason, one answer. "Explain variables" has no single answer, so it can't be checked.
 12. What it's for; how it works; how it goes wrong; how you'd check it.
+</details>
+
+<details><summary><b>C00.Q05</b></summary>
+
+1. The email recorded in every commit you make on this laptop. It's kept in `~/.gitconfig`, under `[user]`.
+2. A hidden folder, `.git`, where Git keeps every version, its settings and its history.
+3. The working folder, the staging area and the history. `git add` moves a change into the staging area; `git commit` saves the staging area into the history.
+4. Git can see the file but has never been told to keep it: it's in no commit and not staged.
+5. So one commit holds one change: you choose exactly what goes in, even when several files have changed.
+6. A few words saying what the commit does, starting with a verb: `Add the member list`. Not `update`.
+7. `git diff` shows changes not yet added (folder against staging area); `git diff --staged` shows what's staged for the next commit (staging area against the last commit).
+8. `git restore FILE` (without `--staged`): it throws away changes that were never committed, so Git has no copy to bring back.
+9. It was committed before `.gitignore` named it, and `.gitignore` only affects untracked files. `git rm --cached FILE`, then commit. If it held a secret, change the secret: it's still in the history.
+10. `origin` is the name of the remote, the copy on GitHub. `-u` pairs your `main` with GitHub's `main`, so `git status` can compare them and a plain `git push` knows where to go.
+11. A private key, which never leaves your laptop, and a public key (`id_ed25519.pub`). GitHub gets the public one.
+12. You have two commits GitHub doesn't have yet. `git push`.
+</details>
+
+<details><summary><b>C00.Q06</b></summary>
+
+1. One piece of software ready to install: the program, its files, a version, and the list of other packages it needs. A dependency is a package another package needs to work.
+2. It refreshes the package lists (what each source offers, and the versions). It doesn't install, upgrade or remove any software.
+3. Installing changes the system, so apt must be root to take the dpkg lock: "are you root?".
+4. When the plan holds more than you asked for (dependencies) or removes anything. The capital `Y` means Enter alone answers yes.
+5. `remove` takes a package away but keeps its settings; `purge` takes the settings too; `autoremove` takes away dependencies that nothing needs any more.
+6. Removed, with its configuration files still on disk.
+7. `dpkg -S FILE`.
+8. Installed: the version on the laptop now. Candidate: the newest version the sources offer, the one `install` or `upgrade` would bring.
+9. A release freezes most versions when it ships and then takes only security and bug fixes, so nothing changes under you during its years of support.
+10. What kind of packages (`Types`), where (`URIs`), for which release (`Suites`), from which parts (`Components`). `Signed-By` names the key that checks the source's signature, so a fake mirror's lists are refused.
+11. Docker's own packages are newer, include the Compose plugin R11 needs, and match Docker's documentation; C01.M01 followed those instructions. Ubuntu's `docker.io` would replace them.
+12. Any two: uv's own install script (into `~/.local/bin`); snaps (`snap list`); a program's own `.deb` file or installer.
 </details>
