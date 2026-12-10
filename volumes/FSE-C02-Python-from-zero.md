@@ -4,10 +4,10 @@
 
 | Field | Value |
 |---|---|
-| Version / date | 0.1 · 10 Dec 2026 (batch 1, built into HAMWE 2 0.11) |
+| Version / date | 0.2 · 10 Dec 2026 (batch 2: P03 and P04, built into HAMWE 2 0.13) |
 | Replaces | C02.M01–M03 (the old Python refresh). They stay in the Library as reference |
 | Prerequisites | Lesson zero. No Python before |
-| Hour budget | P01 2.5 h · P02 2.5 h (P03–P09 and Project 1 arrive in later batches) |
+| Hour budget | P01 2.5 h · P02 2.5 h · P03 3 h · P04 3 h (P05–P09 and Project 1 arrive in later batches) |
 | AI | Explains only. See lesson zero, part 4 |
 
 ## 0. About this volume
@@ -1366,6 +1366,1532 @@ Use these only for a part that **needed help**, three days later, cold.
 
 ---
 
+## [C02.P03] Lists and loops: `list`, `for`, `range`, `while`
+
+**Time:** about 3 h over two or three sittings. **AI:** explains only (lesson zero, part 4).
+**You need:** P01 and P02.
+**Practice:** HAMWE's Python, inside each Try it.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Make** a list, read any item by its position (its index), from the front or the back, and say why the first is `0`.
+2. **Change** a list: replace an item, add one with `.append()`, and ask whether something is in it with `in`.
+3. **Repeat** lines for every item in a list with `for`, and say what the loop's name holds each time round.
+4. **Count** with `range`, and say exactly which numbers `range(1, 13)` gives.
+5. **Build** a total, a count or a new list as a loop runs.
+6. **Repeat** until something happens with `while`, and leave a loop early with `break`.
+7. **Diagnose** `IndexError`, `'int' object is not iterable`, adding text to a number, a stored `.append()`, a total reset inside the loop, `range` stopping one short, and a loop that never ends.
+
+### Why this lesson (5 min)
+
+P02's programs decided about one member, one payment, one day. A chama has twelve members and twelve months, and Chama the app has hundreds of contributions. A **list** keeps many values under one name; a **loop** does the same lines for each of them. Together they turn a program about one payment into a month-end report. `strlib` uses the same two ideas to add up loads along a beam.
+
+### Part 1 · A list: many values under one name (15 min)
+
+**The idea.** A **list** is values in square brackets, separated by commas: `["Wanjiku", "Otieno", "Akinyi"]`. It keeps them in order.
+
+Each item has a position, its **index**, and you read an item by putting the index in square brackets after the list's name. The first is `[0]`, not `[1]`: the index counts how many steps from the start, and the first item is no steps away. So in a list of 4, the last is `[3]`.
+
+Negative indexes count from the back: `[-1]` is the last, `[-2]` the one before.
+
+`len(list)` gives how many items there are.
+
+**Worked example.**
+
+```python
+members = ["Wanjiku", "Otieno", "Akinyi", "Kamau"]
+print(members)
+print(members[0])
+print(members[3])
+print(members[-1])
+print(len(members))
+```
+
+```
+['Wanjiku', 'Otieno', 'Akinyi', 'Kamau']
+Wanjiku
+Kamau
+Kamau
+4
+```
+
+Printing the whole list shows its brackets, and quotes around the text. `members[3]` and `members[-1]` are the same item here: the last.
+
+**Try it.**
+
+1. Predict all four lines, then run it.
+```python
+amounts = [500, 1000, 250]
+print(amounts[1])
+print(amounts[-2])
+print(len(amounts))
+print(amounts[0] + amounts[2])
+```
+2. Make a list `days` of the seven days of the week, starting with `"Monday"`. Print the first and the last, using `[0]` for one and a negative index for the other.
+
+<details><summary>Answer to 1</summary>
+
+```
+1000
+1000
+3
+750
+```
+
+`[1]` is the second item, and `[-2]` is second from the back: in a list of 3, that's the same one.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+print(days[0])
+print(days[-1])
+```
+
+`days[6]` also gives `Sunday`. `[-1]` keeps working if the list grows.
+</details>
+
+### Part 2 · Changing a list: replace, `.append()`, `in` (15 min)
+
+**The idea.** A list can change after you make it:
+
+| Write | Does |
+|---|---|
+| `members[1] = "Ouma"` | replaces the item at index 1 |
+| `members.append("Chebet")` | adds `"Chebet"` to the end |
+| `"Akinyi" in members` | `True` if it's in the list, else `False` |
+| `"Akinyi" not in members` | the opposite |
+| `present = []` | an empty list, to fill later |
+
+`.append()` is a **method**, like `.strip()` in P02: an action written after a dot. It changes the list itself and gives nothing back.
+
+**Worked example.**
+
+```python
+members = ["Wanjiku", "Otieno", "Akinyi"]
+members[1] = "Ouma"
+members.append("Chebet")
+print(members)
+print(len(members))
+print("Akinyi" in members)
+print("Otieno" in members)
+present = []
+present.append("Kamau")
+print(present)
+```
+
+```
+['Wanjiku', 'Ouma', 'Akinyi', 'Chebet']
+4
+True
+False
+['Kamau']
+```
+
+`"Otieno" in members` is `False` because `members[1] = "Ouma"` replaced him.
+
+**Try it.**
+
+1. Predict, then run it.
+```python
+present = ["Kamau", "Njeri"]
+present.append("Otieno")
+present[0] = "Mwangi"
+print(present)
+print("Kamau" in present, len(present))
+```
+2. Write a program that starts with `members = ["Wanjiku", "Otieno", "Akinyi"]` and asks for a name. If the name is already in the list, print `Already a member: Akinyi`. If not, add it and print `Added Baraka. Members: 4` (with the real name and count). Check it with `Akinyi`, then with `Baraka`.
+
+<details><summary>Answer to 1</summary>
+
+```
+['Mwangi', 'Njeri', 'Otieno']
+False 3
+```
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+`if name in members:` and an `else:`. The `.append()` goes in the `else` block, before the `print`.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+members = ["Wanjiku", "Otieno", "Akinyi"]
+name = input("Name? ").strip()
+if name in members:
+    print(f"Already a member: {name}")
+else:
+    members.append(name)
+    print(f"Added {name}. Members: {len(members)}")
+```
+
+`in` is exact: `akinyi` isn't `Akinyi`. P02's `.lower()` fixes that once the names are stored in a fixed form.
+</details>
+
+### Part 3 · `for`: the same lines for each item (20 min)
+
+**The idea.** A `for` loop runs a block of lines once for each item in a list:
+
+```
+for name in members:
+    these lines run once per item
+    and name holds that item
+this line runs once, after the loop
+```
+
+As with `if`: a colon at the end, the block indented by 4 spaces, and the block ends where the indentation stops.
+
+The loop's name (`name` here) is yours to choose. Each time round, it holds the next item: the first time `members[0]`, then `members[1]`, and so on to the end. A string works too: `for letter in "Umoja":` goes through it one letter at a time.
+
+**Worked example.**
+
+```python
+members = ["Wanjiku", "Otieno", "Akinyi"]
+for name in members:
+    print(f"Habari, {name}")
+print("Done")
+```
+
+```
+Habari, Wanjiku
+Habari, Otieno
+Habari, Akinyi
+Done
+```
+
+The indented line ran three times, once with each name. `Done` isn't indented, so it ran once, after the loop finished.
+
+**Try it.**
+
+1. Predict, then run it.
+```python
+amounts = [500, 1000, 2500]
+for a in amounts:
+    print(f"KSh {a:,}")
+    if a >= 1000:
+        print("  big one")
+print("Checked", len(amounts))
+```
+2. With `members = ["Wanjiku", "Otieno", "Akinyi", "Kamau", "Chebet"]`, print only the names longer than five letters. (`len()` works on a string too: it counts the letters.)
+
+<details><summary>Answer to 1</summary>
+
+```
+KSh 500
+KSh 1,000
+  big one
+KSh 2,500
+  big one
+Checked 3
+```
+
+The `if` is inside the loop, so it's asked about every amount.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+An `if` inside the loop, indented under `for`, with its `print` indented once more.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+members = ["Wanjiku", "Otieno", "Akinyi", "Kamau", "Chebet"]
+for name in members:
+    if len(name) > 5:
+        print(name)
+```
+
+`Wanjiku`, `Otieno`, `Akinyi` and `Chebet`: each has more than five letters. `Kamau` has exactly five, so it's left out.
+</details>
+
+### Part 4 · `range`: counting (15 min)
+
+**The idea.** `range` gives a run of whole numbers for a loop to count through:
+
+| Write | Gives | |
+|---|---|---|
+| `range(5)` | 0, 1, 2, 3, 4 | five numbers, from 0 |
+| `range(1, 13)` | 1, 2, … 12 | from 1, stopping **before** 13 |
+| `range(0, 100, 25)` | 0, 25, 50, 75 | in steps of 25 |
+| `range(3, 0, -1)` | 3, 2, 1 | counting down |
+
+The end number is never included. That matches indexes: `range(4)` gives 0 to 3, exactly the indexes of a list of 4.
+
+To see a range's numbers, turn it into a list: `list(range(5))`.
+
+**Worked example.**
+
+```python
+print(list(range(5)))
+print(list(range(1, 13)))
+print(list(range(0, 100, 25)))
+for month in range(1, 4):
+    print(f"Month {month}: KSh 1,000")
+```
+
+```
+[0, 1, 2, 3, 4]
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+[0, 25, 50, 75]
+Month 1: KSh 1,000
+Month 2: KSh 1,000
+Month 3: KSh 1,000
+```
+
+Twelve months are `range(1, 13)`: the second number is one past the last you want.
+
+**Try it.**
+
+1. Predict each list, then run it.
+```python
+print(list(range(2, 10, 2)))
+print(list(range(3)))
+print(list(range(5, 0, -1)))
+```
+2. Print the 7 times table, from `7 x 1 = 7` to `7 x 12 = 84`, one line each.
+
+<details><summary>Answer to 1</summary>
+
+```
+[2, 4, 6, 8]
+[0, 1, 2]
+[5, 4, 3, 2, 1]
+```
+
+10 isn't in the first: the end is never included.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+for n in range(1, 13):
+    print(f"7 x {n} = {7 * n}")
+```
+</details>
+
+### Part 5 · Building as you go: totals, counts and new lists (20 min)
+
+**The idea.** Most loops collect something. The pattern has three steps:
+
+1. **Before the loop:** start it empty: `total = 0`, `count = 0`, `big = []`.
+2. **Inside the loop:** add to it: `total = total + a`, `count = count + 1`, `big.append(a)`.
+3. **After the loop:** use it.
+
+`total = total + a` means "work out total plus a, and store it back under `total`". Python also lets you write it `total += a`.
+
+For a list of numbers, Python has three of these ready-made: `sum(list)`, `max(list)` and `min(list)`. Now you know what `sum` does inside.
+
+**Worked example.** This month's contributions:
+
+```python
+amounts = [500, 1000, 250, 1000, 0, 750]
+total = 0
+paid = 0
+big = []
+for a in amounts:
+    total = total + a
+    if a > 0:
+        paid = paid + 1
+    if a >= 1000:
+        big.append(a)
+print(f"Total: KSh {total:,}")
+print(f"Paid: {paid} of {len(amounts)}")
+print("1,000 or more:", big)
+print(sum(amounts), max(amounts), min(amounts))
+```
+
+```
+Total: KSh 3,500
+Paid: 5 of 6
+1,000 or more: [1000, 1000]
+3500 1000 0
+```
+
+The three `print`s that report are after the loop, not indented under it, so they run once, with the finished results.
+
+**Try it.**
+
+1. Predict what prints, then run it.
+```python
+fines = [0, 50, 0, 100, 50]
+count = 0
+for f in fines:
+    if f > 0:
+        count += 1
+print(count, sum(fines))
+```
+2. A member saves KSh 1,500 a month. Print, for months 1 to 6, `Month 1: KSh 1,500 saved`, `Month 2: KSh 3,000 saved`, and so on: the running total.
+
+<details><summary>Answer to 1</summary>
+
+`3 200`. Three fines are more than 0, and they add up to 200.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+`saved = 0` before a `for month in range(1, 7):`. Inside: add 1,500, then print.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+saved = 0
+for month in range(1, 7):
+    saved = saved + 1500
+    print(f"Month {month}: KSh {saved:,} saved")
+```
+
+The last line is `Month 6: KSh 9,000 saved`.
+</details>
+
+### Part 6 · `while`: repeat until something changes (20 min)
+
+**The idea.** `for` goes through something you already have: a list, a range. `while` repeats **as long as a condition is true**, for when you don't know in advance how many times:
+
+```
+while condition:
+    these lines repeat while it's true
+```
+
+Python checks the condition before each round. Something inside the loop must change it, or it never stops.
+
+**`break`** leaves a loop at once, wherever it is. `while True:` with a `break` inside is the usual way to say "keep going until…":
+
+**Worked example 1.** A loan of KSh 6,000, paid back at 1,500 a month:
+
+```python
+balance = 6000
+month = 0
+while balance > 0:
+    month = month + 1
+    balance = balance - 1500
+    print(f"Month {month}: KSh {balance:,} left")
+print(f"Paid off in {month} months")
+```
+
+```
+Month 1: KSh 4,500 left
+Month 2: KSh 3,000 left
+Month 3: KSh 1,500 left
+Month 4: KSh 0 left
+Paid off in 4 months
+```
+
+After month 4, `balance > 0` is `False`, so the loop stops.
+
+**Worked example 2.** Adding up amounts until the treasurer types `done`. Put `500`, `1000`, `250` and `done` in the input box, one a line:
+
+```python
+total = 0
+while True:
+    entry = input("Amount (or done): ")
+    if entry == "done":
+        break
+    total = total + int(entry)
+print(f"Total: KSh {total:,}")
+```
+
+```
+Amount (or done): 500
+Amount (or done): 1000
+Amount (or done): 250
+Amount (or done): done
+Total: KSh 1,750
+```
+
+The `if … break` comes before the `int()`: `int("done")` would be a `ValueError`.
+
+A loop whose condition never becomes false runs for ever. HAMWE stops it after 8 seconds and tells you why; on your laptop, Ctrl + C stops it (R01).
+
+**Try it.**
+
+1. Predict every line, then run it.
+```python
+n = 3
+while n > 0:
+    print(n)
+    n = n - 1
+print("Karibu!")
+```
+2. Take the register. Ask for names until an empty line is typed (just Enter), then print how many came and the list. With `Wanjiku`, `Kamau`, `Njeri` and an empty line in the box, it ends with `3 present: ['Wanjiku', 'Kamau', 'Njeri']`.
+
+<details><summary>Answer to 1</summary>
+
+```
+3
+2
+1
+Karibu!
+```
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+`present = []`, then `while True:`. An empty line is the empty string, `""` (P02).
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+present = []
+while True:
+    name = input("Name: ").strip()
+    if name == "":
+        break
+    present.append(name)
+print(f"{len(present)} present: {present}")
+```
+
+In the input box, the empty line goes after `Njeri`: press Enter twice at the end.
+</details>
+
+### Break it (25 min)
+
+As before: run each one, write what Python said, why, and the fix, then fix it and open the check. Faults 3, 4, 5 and 8 make no error; for those, write what's wrong with the result.
+
+1. One past the end.
+```python
+members = ["Wanjiku", "Otieno", "Akinyi"]
+print(members[3])
+```
+
+<details><summary>Check 1</summary>
+
+`IndexError: list index out of range`. There are three items, so the indexes are 0, 1 and 2. Fix: `members[2]`, or `members[-1]` for the last.
+</details>
+
+2. Looping over a number.
+```python
+for month in 12:
+    print(month)
+```
+
+<details><summary>Check 2</summary>
+
+`TypeError: 'int' object is not iterable`. `for` needs something with items to go through; a number has none. Fix: `for month in range(1, 13):`.
+</details>
+
+3. Storing what `.append()` gives back.
+```python
+members = ["Wanjiku", "Otieno"]
+members = members.append("Akinyi")
+print(members)
+```
+
+<details><summary>Check 3</summary>
+
+It prints `None`. `.append()` changes the list and gives back nothing, which Python writes as `None`; storing that under `members` threw the list away. Fix: `members.append("Akinyi")` on its own line, with no `members =`.
+</details>
+
+4. The total starts again every time. Predict the total first.
+```python
+amounts = [500, 1000, 250]
+for a in amounts:
+    total = 0
+    total = total + a
+print(total)
+```
+
+<details><summary>Check 4</summary>
+
+It prints `250`: only the last amount. `total = 0` is inside the loop, so it's reset before each amount is added. Fix: move `total = 0` above the `for`.
+</details>
+
+5. Twelve months?
+```python
+for month in range(1, 12):
+    print(f"Month {month}")
+```
+
+<details><summary>Check 5</summary>
+
+It stops at `Month 11`. The end number is never included. Fix: `range(1, 13)`.
+</details>
+
+6. A loop that never ends.
+```python
+balance = 6000
+while balance > 0:
+    print(f"KSh {balance:,} left")
+```
+
+<details><summary>Check 6</summary>
+
+HAMWE stops it: `Stopped after 8 seconds: the program was still running. A loop that never ends is the usual cause.` Nothing inside the loop changes `balance`, so `balance > 0` stays true for ever. Fix: add `balance = balance - 1500` inside the loop. On your laptop, Ctrl + C stops a program like this.
+</details>
+
+7. No colon.
+```python
+for name in ["Wanjiku", "Otieno"]
+    print(name)
+```
+
+<details><summary>Check 7</summary>
+
+`SyntaxError: expected ':'`. `for`, like `if`, ends its line with a colon. Fix: `for name in ["Wanjiku", "Otieno"]:`.
+</details>
+
+8. The report inside the loop. Predict how many lines print.
+```python
+amounts = [500, 1000, 250]
+total = 0
+for a in amounts:
+    total = total + a
+    print(f"Total: KSh {total:,}")
+```
+
+<details><summary>Check 8</summary>
+
+Three lines: `Total: KSh 500`, `Total: KSh 1,500`, `Total: KSh 1,750`. The `print` is indented, so it's part of the loop and runs each time round. Fix: take the indentation off the `print`, so it runs once, after the loop.
+</details>
+
+9. Amounts typed as text.
+```python
+amounts = ["500", "1000"]
+total = 0
+for a in amounts:
+    total = total + a
+print(total)
+```
+
+<details><summary>Check 9</summary>
+
+`TypeError: unsupported operand type(s) for +: 'int' and 'str'`. The amounts are strings (they're in quotes), and Python won't add text to a number. It happens whenever a list is filled from `input()`. Fix: `total = total + int(a)`, or store numbers in the first place.
+</details>
+
+10. Using a name before it exists.
+```python
+total = 0
+while entry != "done":
+    entry = input("Amount (or done): ")
+    total = total + int(entry)
+print(total)
+```
+
+<details><summary>Check 10</summary>
+
+`NameError: name 'entry' is not defined`. The condition is checked before the first round, and `entry` hasn't been made yet. (Even after that's fixed, `int("done")` would fail on the last round.) Fix: part 6's shape, `while True:` with the `input`, then `if entry == "done": break`, then the `int`.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+**Lists**
+
+| | |
+|---|---|
+| `xs = [5, 10, 15]` · `[]` | a list · an empty one |
+| `xs[0]` · `xs[-1]` | the first · the last (indexes count from 0) |
+| `len(xs)` | how many items |
+| `xs[1] = 7` · `xs.append(20)` | replace · add to the end (gives back nothing) |
+| `x in xs` | `True` if it's there |
+| `sum(xs)` · `max(xs)` · `min(xs)` | for lists of numbers |
+
+**Loops**
+
+| | |
+|---|---|
+| `for x in xs:` | once per item; `x` holds each in turn |
+| `range(1, 13)` | 1 to 12: the end is never included |
+| `range(0, 100, 25)` · `range(3, 0, -1)` | in steps · counting down |
+| `while condition:` | repeat while it's true; something inside must change it |
+| `while True:` + `break` | repeat until you decide to stop |
+
+**Building as you go**
+
+| | |
+|---|---|
+| before | `total = 0`, `count = 0`, `found = []` |
+| inside | `total += x`, `count += 1`, `found.append(x)` |
+| after | use it, not indented under the loop |
+
+**Three habits**
+
+1. The first index is 0, and the last is `len - 1`.
+2. Start totals before the loop; report after it.
+3. Every `while` needs a line that will make it stop.
+
+### Do it cold (10 min)
+
+Start the clock first. No notes, no AI, no scrolling back.
+
+This month's contributions, in member order, are `amounts = [1000, 1000, 500, 0, 1000, 750, 1000, 0]`. Everyone owes 1,000. Write a program that:
+
+1. Prints a line for each member, numbered from 1: `Member 3: KSh 500 (short by KSh 500)`, or `Member 1: KSh 1,000` when they paid in full.
+2. Then prints the total collected, how many paid in full, and the total still owed.
+3. Check it: KSh 5,250 collected, 4 paid in full, KSh 2,750 still owed.
+
+<details><summary>One way to write it</summary>
+
+```python
+amounts = [1000, 1000, 500, 0, 1000, 750, 1000, 0]
+total = 0
+full = 0
+number = 0
+for a in amounts:
+    number = number + 1
+    total = total + a
+    if a >= 1000:
+        full = full + 1
+        print(f"Member {number}: KSh {a:,}")
+    else:
+        print(f"Member {number}: KSh {a:,} (short by KSh {1000 - a:,})")
+owed = 1000 * len(amounts) - total
+print(f"Collected KSh {total:,}. Paid in full: {full}. Still owed: KSh {owed:,}")
+```
+
+`for number in range(len(amounts)):` with `amounts[number]` works too, with `number + 1` in the line printed.
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**. Try again in three days with a list of your own (attendance, fines).
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"What does a `for` loop do, step by step, and when would you use `while` instead?"* Then note in your pilot log where you stalled.
+
+### Comeback variants
+
+Use these only for a part that **needed help**, three days later, cold.
+
+- **Part 1.** With `towns = ["Nairobi", "Mombasa", "Kisumu", "Nakuru", "Eldoret"]`, print the third town, the last, and how many there are.
+- **Part 2.** Start with an empty list. Add three names, replace the second, and check whether the first is still in it.
+- **Part 3.** Print each item of `[120, 45, 300]` with `KSh` in front, and `over 100` after any above 100.
+- **Part 4.** Print the even numbers from 2 to 20 with one `range`, then count down from 10 to 1 with another.
+- **Part 5.** From `[3, 8, 12, 9, 1]`, the days members paid, make a new list of the late ones (after the 5th) and count them.
+- **Part 6.** Ask for numbers until `0` is typed, then print the largest one typed.
+
+### Self-check quiz C02.Q03
+
+1. In `members = ["Wanjiku", "Otieno", "Akinyi"]`, what are `members[1]` and `members[-1]`?
+2. Why is the first index `0`?
+3. What does `members.append("Kamau")` give back, and what does it change?
+4. What does `"Kamau" in members` give, with the list in question 1?
+5. How many times does the indented line run in `for x in [4, 5, 6]:`, and what does `x` hold the second time?
+6. Which numbers does `range(1, 13)` give? And `range(10, 0, -2)`?
+7. Why must `total = 0` go before the loop, not inside it?
+8. Where does the `print` that reports a total go, and why?
+9. When would you use `while` instead of `for`?
+10. What does `break` do?
+11. What does `TypeError: 'int' object is not iterable` usually mean?
+12. A loop never ends. What's the usual cause, and how do you stop it on your laptop?
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; Q03 ≥ 80%.
+
+**Then, outside, on Sat 19 Dec:** *100 Days of Code*, Days 4 and 5, after Day 3 (P02). In HAMWE they're the plan item *100 Days of Code, Days 3–5*, under Outside practice. Do them without AI. Day 4 also uses `import random`, with `random.randint(1, 6)` and `random.choice(a_list)`: copy those lines as the course shows them, and P07 explains them. Day 4's lists inside lists are fine to try; P05 comes back to them.
+
+---
+
+## [C02.P04] Functions: `def`, parameters, `return`
+
+**Time:** about 3 h over two or three sittings. **AI:** explains only (lesson zero, part 4).
+**You need:** P01 to P03.
+**Practice:** HAMWE's Python, inside each Try it.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Define** a function with `def` and call it, and say why defining it prints nothing.
+2. **Pass** values in through parameters, by position and by name, and give a parameter a default.
+3. **Give** a value back with `return`, and say how that differs from `print`.
+4. **Build** a program from small functions that call each other, starting from a `main()`.
+5. **Say** which names a function can see, and pass values in and out rather than changing names outside it.
+6. **Check** a function with `assert` and a few known answers.
+7. **Diagnose** a call without brackets, a call before the `def`, a missing or extra argument, a misspelt keyword, a function that prints instead of returning, `UnboundLocalError`, and a built-in name used for a variable.
+
+### Why this lesson (5 min)
+
+P02 worked out a fine, and P03 added up a month. Each was written once, for one list. A **function** gives a piece of work a name, so you can use it again with different values: `fine_for(8)`, `fine_for(12)`. Programs become a few short, named steps you can read, check one at a time, and trust.
+
+Chama the app is mostly small functions, and `strlib`'s beam checks are functions too, like `bending_stress(M, Z)`. P08 tests functions automatically; this lesson writes the first ones.
+
+### Part 1 · Defining and calling (15 min)
+
+**The idea.** `def` gives a block of lines a name:
+
+```
+def greet():
+    these lines are the function's body
+```
+
+- `def`, the name, brackets, a colon; the body indented under it, as with `if`.
+- **Defining runs nothing.** Python only stores the lines under the name.
+- **Calling** runs them: the name with brackets, `greet()`. Each call runs the body again.
+- Python reads from the top, so the `def` must come before the first call.
+
+**Worked example.**
+
+```python
+def greet():
+    print("Habari!")
+    print("Welcome to the meeting.")
+
+print("Before")
+greet()
+greet()
+print("After")
+```
+
+```
+Before
+Habari!
+Welcome to the meeting.
+Habari!
+Welcome to the meeting.
+After
+```
+
+`Before` printed first, though it comes after the `def`: the `def` only stored the two lines. Each `greet()` ran them.
+
+**Try it.**
+
+1. Predict every line, then run it.
+```python
+def line():
+    print("----------")
+
+print("Minutes")
+line()
+print("Attendance: 9")
+line()
+```
+2. Write a function `rules()` that prints the chama's three rules on three lines (make them up). Call it twice, with `print()` in between.
+
+<details><summary>Answer to 1</summary>
+
+```
+Minutes
+----------
+Attendance: 9
+----------
+```
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+def rules():
+    print("1. Pay by the 5th.")
+    print("2. Late payment: KSh 50.")
+    print("3. Loans up to three times your savings.")
+
+rules()
+print()
+rules()
+```
+</details>
+
+### Part 2 · Parameters: values going in (20 min)
+
+**The idea.** Names in the brackets of the `def` are **parameters**: names that get their values when the function is called. The values in the brackets of a call are **arguments**.
+
+```
+def welcome(name, months):     ← parameters
+welcome("Akinyi", 8)           ← arguments
+```
+
+- **By position:** the first argument goes to the first parameter, and so on. Order matters.
+- **By name** (keyword arguments): `welcome(months=3, name="Chebet")`. Then order doesn't matter.
+- **A default**, written `amount=50` in the `def`, is used when the call leaves that argument out. Parameters with defaults come after those without.
+
+**Worked example.**
+
+```python
+def welcome(name, months):
+    print(f"Habari, {name}. Member for {months} months.")
+
+def fine_notice(name, amount=50):
+    print(f"{name}: fine KSh {amount}")
+
+welcome("Akinyi", 8)
+welcome(months=3, name="Chebet")
+fine_notice("Otieno")
+fine_notice("Ouma", 100)
+```
+
+```
+Habari, Akinyi. Member for 8 months.
+Habari, Chebet. Member for 3 months.
+Otieno: fine KSh 50
+Ouma: fine KSh 100
+```
+
+`fine_notice("Otieno")` left out `amount`, so the default, 50, was used.
+
+**Try it.**
+
+1. Predict, then run it.
+```python
+def share(total, members):
+    print(f"Each gets KSh {total // members:,}")
+
+share(12000, 8)
+share(members=4, total=10000)
+```
+2. Write `pay(name, amount, month="December")` that prints `Wanjiku paid KSh 1,000 for December`. Call it once without a month and once with `"January"`.
+
+<details><summary>Answer to 1</summary>
+
+```
+Each gets KSh 1,500
+Each gets KSh 2,500
+```
+
+The second call names its arguments, so their order doesn't matter.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+def pay(name, amount, month="December"):
+    print(f"{name} paid KSh {amount:,} for {month}")
+
+pay("Wanjiku", 1000)
+pay("Kamau", 1500, "January")
+```
+</details>
+
+### Part 3 · `return`: a value coming back (20 min)
+
+**The idea.** `return value` ends the function at once and hands the value back to the line that called it. The call then **is** that value: you can store it, print it, add it, compare it.
+
+`print` and `return` are different jobs:
+
+- `print` shows something on the screen, for a person to read. The program can't use it afterwards.
+- `return` gives a value back to the program, which can use it in the next line.
+
+A function with no `return` gives back `None`, Python's word for "nothing".
+
+Most useful functions **return**. Printing is for the end, when a person reads the result.
+
+**Worked example.** P02's fine, as a function:
+
+```python
+def fine_for(day):
+    if day <= 5:
+        return 0
+    elif day <= 10:
+        return 50
+    else:
+        return 100
+
+f = fine_for(8)
+print(f)
+print(fine_for(3) + fine_for(12))
+total = 0
+for d in [3, 8, 12, 9]:
+    total = total + fine_for(d)
+print(f"Fines: KSh {total}")
+```
+
+```
+50
+100
+Fines: KSh 200
+```
+
+Each `return` ended the function: for day 3, `return 0` ran, and the `elif` and `else` were never reached. Because `fine_for` returns, its answer could be added up in a loop.
+
+And the difference, side by side:
+
+```python
+def show_double(x):
+    print(x * 2)
+
+def double(x):
+    return x * 2
+
+a = show_double(5)
+b = double(5)
+print(a, b)
+```
+
+```
+10
+None 10
+```
+
+`show_double(5)` printed `10` straight away, and gave back `None`. `double(5)` printed nothing, and gave back `10`.
+
+**Try it.**
+
+1. Predict both lines, then run it.
+```python
+def owed(paid):
+    if paid >= 1000:
+        return 0
+    return 1000 - paid
+
+print(owed(700), owed(1200))
+print(owed(400) + owed(1000))
+```
+2. Write `average(amounts)` that returns the average of a list of numbers, and use it to print `Average: KSh 625` for `[500, 1000, 250, 750]`.
+
+<details><summary>Answer to 1</summary>
+
+```
+300 0
+600
+```
+
+For 1200, `return 0` ended the function, so the last line never ran.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+P03's `sum()` and `len()`. Use `//` for a whole number, or `/` and then `:,.0f` in the f-string.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+def average(amounts):
+    return sum(amounts) // len(amounts)
+
+print(f"Average: KSh {average([500, 1000, 250, 750]):,}")
+```
+
+The four add up to 2,500, and 2,500 shared by 4 is 625.
+</details>
+
+### Part 4 · Small functions working together (15 min)
+
+**The idea.** A function can call other functions. A program becomes a few short functions, each doing one job, and one at the top that calls them in order, called `main()` by habit. The last line of the file calls `main()`.
+
+Short functions are easier to read, to check one at a time (part 6), and to reuse. When a function grows past about 15 lines, look for a piece to give its own name.
+
+**Worked example.**
+
+```python
+def fine_for(day):
+    if day <= 5:
+        return 0
+    elif day <= 10:
+        return 50
+    return 100
+
+def total_fines(days):
+    total = 0
+    for d in days:
+        total = total + fine_for(d)
+    return total
+
+def report(days):
+    print(f"{len(days)} payments, fines KSh {total_fines(days)}")
+
+def main():
+    report([3, 8, 12])
+    report([1, 2])
+
+main()
+```
+
+```
+3 payments, fines KSh 150
+2 payments, fines KSh 0
+```
+
+`main` calls `report`, which calls `total_fines`, which calls `fine_for` once per day. Read it from the bottom: `main()` is where it starts.
+
+`fine_for` lost its `else`: after the two `return`s, only days after the 10th reach the last line.
+
+Your laptop's `~/code/hello-fse/main.py` (R01) has the same shape: `def main():`, then a last line that calls `main()`. That last line, `if __name__ == "__main__":`, comes in P07.
+
+**Try it.**
+
+1. Predict, then run it.
+```python
+def is_late(day):
+    return day > 5
+
+def late_count(days):
+    count = 0
+    for d in days:
+        if is_late(d):
+            count = count + 1
+    return count
+
+print(is_late(5), is_late(6))
+print(late_count([3, 8, 12, 1, 6]))
+```
+2. Add `summary(amounts)` to part 3's `average`: it prints `4 payments, average KSh 625, largest KSh 1,000`. Call it from a `main()`.
+
+<details><summary>Answer to 1</summary>
+
+```
+False True
+3
+```
+
+`is_late` returns the comparison itself, `True` or `False`, so it can go straight into an `if`.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+def average(amounts):
+    return sum(amounts) // len(amounts)
+
+def summary(amounts):
+    print(f"{len(amounts)} payments, average KSh {average(amounts):,}, largest KSh {max(amounts):,}")
+
+def main():
+    summary([500, 1000, 250, 750])
+
+main()
+```
+</details>
+
+### Part 5 · What a function can see (20 min)
+
+**The idea.** Names made inside a function, its parameters and any variable it creates, are **local**: they exist only while that call runs. Outside the function, they don't exist.
+
+A function **can read** a name made outside it, at the top of the program. But **assigning** to a name inside a function makes a new local name, even if the same name exists outside. The outside one is untouched.
+
+The habit that avoids trouble: values go **in** as parameters, results come **out** with `return`. A function that only uses its parameters can be read, and checked, on its own.
+
+**Worked example.**
+
+```python
+rate = 0.1
+
+def interest(amount):
+    extra = amount * rate
+    return extra
+
+name = "Wanjiku"
+
+def greet(name):
+    print(f"Habari, {name}")
+
+print(interest(5000))
+greet("Otieno")
+print(name)
+print(extra)
+```
+
+```
+500.0
+Habari, Otieno
+Wanjiku
+Traceback (most recent call last):
+  File "main.py", line 15, in <module>
+    print(extra)
+          ^^^^^
+NameError: name 'extra' is not defined
+```
+
+- `interest` read `rate` from outside: reading is allowed.
+- `greet`'s parameter `name` is a separate, local `name`. Giving it `"Otieno"` didn't change the `name` outside, which is still `Wanjiku`.
+- `extra` was local to `interest`, and gone once the call ended. The error's last line says so.
+
+**Try it.**
+
+1. Predict all three lines, then run it.
+```python
+count = 5
+
+def bump(count):
+    count = count + 1
+    return count
+
+new = bump(count)
+print(count)
+print(new)
+print(bump(10))
+```
+2. This program should count three new members, but fails. Run it, read the last line of the error, then fix it **without** changing any name outside the function into a parameter's name: pass `members` in, and return the new count.
+```python
+members = 0
+
+def add_member():
+    members = members + 1
+
+add_member()
+add_member()
+add_member()
+print(members)
+```
+
+<details><summary>Answer to 1</summary>
+
+```
+5
+6
+11
+```
+
+`bump` changed its own local `count`; the outside `count` stayed 5. Only the returned value, stored as `new`, carried the change out.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+The error is `UnboundLocalError: cannot access local variable 'members' where it is not associated with a value`. Assigning to `members` inside makes it local, so reading it on the same line fails: the local one has no value yet.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+members = 0
+
+def add_member(count):
+    return count + 1
+
+members = add_member(members)
+members = add_member(members)
+members = add_member(members)
+print(members)
+```
+
+It prints `3`. Each call takes the count in and gives the new one back, and the line outside stores it. (Python has a `global` keyword that lets a function change an outside name. Avoid it: it hides where a value changes.)
+</details>
+
+### Part 6 · Checking a function: `assert` (15 min)
+
+**The idea.** A function you can call with known answers is a function you can check. `assert condition` does nothing when the condition is `True`, and stops the program with `AssertionError` when it's `False`.
+
+Check the **edges**, where the answer changes: for `fine_for`, days 5 and 6, 10 and 11. Most mistakes sit there, like a `<` that should be `<=`.
+
+A **docstring**, a line in quotes straight under the `def`, says what the function does. Write it for the person who reads the code next, usually you.
+
+P08 runs checks like these automatically with pytest; this part is the habit.
+
+**Worked example.**
+
+```python
+def fine_for(day):
+    """The fine, in shillings, for paying on this day of the month."""
+    if day <= 5:
+        return 0
+    elif day < 10:
+        return 50
+    return 100
+
+assert fine_for(1) == 0
+assert fine_for(5) == 0
+assert fine_for(6) == 50
+assert fine_for(10) == 50
+print("All checks passed")
+```
+
+```
+Traceback (most recent call last):
+  File "main.py", line 12, in <module>
+    assert fine_for(10) == 50
+           ^^^^^^^^^^^^^^^^^^
+AssertionError
+```
+
+The fourth check failed (line 12), and `All checks passed` never printed: day 10 should be fined 50, but `day < 10` sends it to 100. Change `<` to `<=` and run it again: `All checks passed`.
+
+**Try it.**
+
+1. Write four `assert`s for part 3's `owed(paid)`: paying 0, 999, 1000 and 1500. Run them.
+2. Write `is_quorum(present, members)`, which returns `True` when at least half the members are present. Check it with `assert`s at the edge: 6 of 12, 5 of 12, and 5 of 9.
+
+<details><summary>Answer to 1</summary>
+
+```python
+def owed(paid):
+    if paid >= 1000:
+        return 0
+    return 1000 - paid
+
+assert owed(0) == 1000
+assert owed(999) == 1
+assert owed(1000) == 0
+assert owed(1500) == 0
+print("All checks passed")
+```
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+"At least half" is `present * 2 >= members`, which avoids decimals. 5 of 9 is more than half; 5 of 12 is less.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+def is_quorum(present, members):
+    """True when at least half the members are present."""
+    return present * 2 >= members
+
+assert is_quorum(6, 12)
+assert not is_quorum(5, 12)
+assert is_quorum(5, 9)
+print("All checks passed")
+```
+
+`present / members >= 0.5` works too. `assert not …` checks that something is `False`.
+</details>
+
+### Break it (25 min)
+
+As before: run each one, write what Python said, why, and the fix, then fix it and open the check. Faults 1, 6 and 7 make no error; for those, write what's wrong with the result.
+
+1. No brackets on the call.
+```python
+def greet():
+    print("Habari!")
+
+greet
+```
+
+<details><summary>Check 1</summary>
+
+Nothing prints, and no error. `greet` on its own only names the function; the brackets are what call it. Fix: `greet()`.
+</details>
+
+2. Calling before the `def`.
+```python
+greet()
+
+def greet():
+    print("Habari!")
+```
+
+<details><summary>Check 2</summary>
+
+`NameError: name 'greet' is not defined`. Python runs from the top, and at the first line the `def` hasn't been read yet. Fix: put the `def` first (or put the calls in a `main()` that's called on the last line).
+</details>
+
+3. An argument missing.
+```python
+def welcome(name, months):
+    print(f"Habari, {name}. Member for {months} months.")
+
+welcome("Akinyi")
+```
+
+<details><summary>Check 3</summary>
+
+`TypeError: welcome() missing 1 required positional argument: 'months'`. Two parameters, one argument, and no default for `months`. Fix: `welcome("Akinyi", 8)`, or give `months` a default.
+</details>
+
+4. One argument too many.
+```python
+def fine_for(day):
+    if day <= 5:
+        return 0
+    return 50
+
+print(fine_for(8, 9))
+```
+
+<details><summary>Check 4</summary>
+
+`TypeError: fine_for() takes 1 positional argument but 2 were given`. Fix: one day per call, `fine_for(8)`, then `fine_for(9)`.
+</details>
+
+5. A misspelt name.
+```python
+def welcome(name, months):
+    print(f"Habari, {name}.")
+
+welcome(nam="Akinyi", months=3)
+```
+
+<details><summary>Check 5</summary>
+
+`TypeError: welcome() got an unexpected keyword argument 'nam'. Did you mean 'name'?` Python spotted the parameter you probably meant. Fix: `name="Akinyi"`.
+</details>
+
+6. Forgot the `return`. Predict first.
+```python
+def owed(paid):
+    1000 - paid
+
+print(owed(700))
+```
+
+<details><summary>Check 6</summary>
+
+It prints `None`. The subtraction is worked out and then thrown away: without `return`, the function gives back nothing. Fix: `return 1000 - paid`.
+</details>
+
+7. `return` inside the loop. Predict the total first.
+```python
+def total_fines(fines):
+    total = 0
+    for f in fines:
+        total = total + f
+        return total
+
+print(total_fines([50, 100, 50]))
+```
+
+<details><summary>Check 7</summary>
+
+It prints `50`, not 200. `return` ends the function at once, and it's indented inside the loop, so the function ends during the first round. Fix: take one level of indentation off `return total`, so it runs after the loop.
+</details>
+
+8. Printing instead of returning, then using the result.
+```python
+def double(x):
+    print(x * 2)
+
+total = double(5) + 1
+```
+
+<details><summary>Check 8</summary>
+
+It prints `10`, then `TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'`. `double` showed its answer but gave back `None`, and `None + 1` means nothing to Python. Fix: `return x * 2`.
+</details>
+
+9. Changing an outside name inside a function.
+```python
+paid_up = 0
+
+def record():
+    paid_up = paid_up + 1
+
+record()
+```
+
+<details><summary>Check 9</summary>
+
+`UnboundLocalError: cannot access local variable 'paid_up' where it is not associated with a value`. Assigning to `paid_up` inside makes it local, and the same line reads it before it has a value. Fix: pass it in and return it: `def record(count): return count + 1`, then `paid_up = record(paid_up)`.
+</details>
+
+10. A built-in's name used for a variable.
+```python
+amounts = [500, 1000]
+sum = 0
+for a in amounts:
+    sum = sum + a
+print(sum(amounts))
+```
+
+<details><summary>Check 10</summary>
+
+`TypeError: 'int' object is not callable`. `sum = 0` made `sum` a number, hiding Python's own `sum` function for the rest of the program; the last line then tries to call a number. Fix: call your variable `total`. Other names to keep free: `list`, `max`, `min`, `len`, `input`, `print`, `type`.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+**Making and using functions**
+
+| | |
+|---|---|
+| `def name(a, b):` + indented body | stores the body; runs nothing yet |
+| `name(1, 2)` | calls it: runs the body, with `a` = 1, `b` = 2 |
+| `name(b=2, a=1)` | arguments by name: order doesn't matter |
+| `def f(x, rate=0.1):` | a default, used when the call leaves it out |
+| `"""What it does."""` | a docstring, under the `def` |
+
+**Values in and out**
+
+| | |
+|---|---|
+| `return value` | ends the function and gives the value back |
+| no `return` | gives back `None` |
+| `print` · `return` | for a person to read · for the program to use |
+| local names | parameters and anything made inside: gone after the call |
+| outside names | readable inside; assigning makes a new local one |
+
+**Checking**
+
+| | |
+|---|---|
+| `assert f(6) == 50` | silent if true, `AssertionError` if not |
+| the edges | check where the answer changes: 5 and 6, 10 and 11 |
+
+**Three habits**
+
+1. Values in as parameters, results out with `return`.
+2. One job per function, named with a verb: `fine_for`, `total_fines`, `report`.
+3. Check each function at its edges before you build on it.
+
+### Do it cold (10 min)
+
+Start the clock first. No notes, no AI, no scrolling back.
+
+1. Write `fine_for(day)`: nothing up to the 5th, 50 from the 6th to the 10th, 100 after.
+2. Write `owed(paid, target=1000)`: what's still owed, never less than 0.
+3. Write `line(name, paid, day)`, which **returns** a string like `Akinyi: owes KSh 300, fine KSh 50`.
+4. Write `main()` that prints the line for Akinyi (700 on the 8th), Kamau (1,000 on the 3rd) and Njeri (0 on the 15th).
+5. Check `fine_for` and `owed` with at least two `assert`s each, at the edges.
+
+<details><summary>One way to write it</summary>
+
+```python
+def fine_for(day):
+    if day <= 5:
+        return 0
+    elif day <= 10:
+        return 50
+    return 100
+
+def owed(paid, target=1000):
+    if paid >= target:
+        return 0
+    return target - paid
+
+def line(name, paid, day):
+    return f"{name}: owes KSh {owed(paid):,}, fine KSh {fine_for(day)}"
+
+def main():
+    print(line("Akinyi", 700, 8))
+    print(line("Kamau", 1000, 3))
+    print(line("Njeri", 0, 15))
+
+assert fine_for(5) == 0 and fine_for(6) == 50
+assert fine_for(10) == 50 and fine_for(11) == 100
+assert owed(1000) == 0 and owed(999) == 1
+main()
+```
+
+```
+Akinyi: owes KSh 300, fine KSh 50
+Kamau: owes KSh 0, fine KSh 0
+Njeri: owes KSh 1,000, fine KSh 100
+```
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**. Try again in three days with a rule of your own.
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"What happens, step by step, when Python reaches `total = total + fine_for(8)`, and why does `fine_for` return instead of print?"* Then note in your pilot log where you stalled.
+
+### Comeback variants
+
+Use these only for a part that **needed help**, three days later, cold.
+
+- **Part 1.** Write `banner()`, which prints a line of 20 `=` signs, and use it above and below a title.
+- **Part 2.** Write `receipt(name, amount, paid_by="M-Pesa")` and call it three ways: by position, by name in a different order, and without `paid_by`.
+- **Part 3.** Write `vat(amount)`, which returns 16% of an amount, and print the VAT on 2,500 and on 10,000 added together.
+- **Part 4.** Split a program that prints a month's total and average into `total(amounts)`, `average(amounts)` and `main()`.
+- **Part 5.** Predict what this prints, then run it: `x = 1`, a `def change(x):` whose body is `x = 99`, then `change(x)` and `print(x)`. Explain why.
+- **Part 6.** Write `grade(mark)`: 70 and above `A`, 60 and above `B`, 50 and above `C`, else `Fail`. Check it at 70, 69, 50 and 49.
+
+### Self-check quiz C02.Q04
+
+1. What does a `def` do when Python reaches it, and when does its body run?
+2. In `def pay(name, amount):` and `pay("Kamau", 500)`, which are the parameters and which the arguments?
+3. What does `welcome(months=3, name="Chebet")` show about the order of arguments?
+4. With `def fine_notice(name, amount=50):`, what does `fine_notice("Otieno")` use for `amount`?
+5. What is the difference between `print` and `return`?
+6. What does a function with no `return` give back?
+7. In `fine_for`, why do the lines after `return 0` not run for day 3?
+8. Why does `print(owed(700))` print `None` when `owed`'s body is `1000 - paid` without `return`?
+9. A function sets `extra = 5`. Why does `print(extra)` outside it give a `NameError`?
+10. What does `UnboundLocalError: cannot access local variable 'count'` tell you, and what's the better design?
+11. What does `assert fine_for(6) == 50` do if `fine_for(6)` returns 100?
+12. Why is `sum = 0` a bad name for a total?
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; Q04 ≥ 80%.
+
+**Then, outside:** *100 Days of Code*, Days 6 to 8 on Sat 26 Dec (functions, Reeborg's world, Hangman, the Caesar cipher), and Days 10 and 12 on Sat 9 Jan (functions that return, and scope). Both are HAMWE plan items under Outside practice. Do them without AI. Day 7 uses `random` and lists in lists again: copy those lines as given.
+
+---
+
 ## Answer key
 
 <details><summary><b>C02.Q01</b></summary>
@@ -1398,4 +2924,36 @@ Use these only for a part that **needed help**, three days later, cold.
 10. `input` gives text, and Python won't compare text with a number using `>`. Use `int(input("Age? ")) > 18`.
 11. A line ending in a colon (`if`, `elif`, `else`) must be followed by at least one indented line, and there wasn't one.
 12. `<class 'bool'>`
+</details>
+
+<details><summary><b>C02.Q03</b></summary>
+
+1. `Otieno` and `Akinyi`.
+2. The index counts steps from the start, and the first item is no steps away.
+3. Nothing (`None`). It adds `"Kamau"` to the end of the list itself.
+4. `False`.
+5. Three times; `5`.
+6. 1 to 12. `range(10, 0, -2)` gives 10, 8, 6, 4, 2.
+7. Inside the loop it's reset to 0 every time round, so only the last item is left in the total.
+8. After the loop, not indented under it, so it runs once, with the finished total.
+9. When you don't know in advance how many times: repeat until something happens, like an answer typed or a balance reaching zero.
+10. It leaves the loop at once.
+11. A `for` was given a number, not a list or a `range`. Use `range(…)`.
+12. Nothing inside the loop changes its condition. Ctrl + C.
+</details>
+
+<details><summary><b>C02.Q04</b></summary>
+
+1. It stores the body under the name and runs nothing. The body runs each time the function is called, with brackets.
+2. `name` and `amount` are the parameters; `"Kamau"` and `500` are the arguments.
+3. Arguments given by name can come in any order.
+4. 50, the default.
+5. `print` shows a value on the screen, for a person; `return` hands it back to the code that called, which can use it.
+6. `None`.
+7. `return 0` ends the function at once.
+8. The subtraction is worked out and thrown away. Without `return`, the function gives back `None`.
+9. `extra` is local to the function: it exists only during the call.
+10. Assigning to `count` inside the function made it local, and it was read before it had a value. Better: pass it in as a parameter and return the new value.
+11. It stops the program with `AssertionError`.
+12. It hides Python's own `sum` function for the rest of the program, so a later `sum(…)` fails with `'int' object is not callable`.
 </details>

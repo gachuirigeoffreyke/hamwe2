@@ -4,10 +4,10 @@
 
 | Field | Value |
 |---|---|
-| Version / date | 0.3 · 10 Dec 2026 (batch 1: R02 and R03, built into HAMWE 2 0.11) |
+| Version / date | 0.4 · 10 Dec 2026 (batch 2: R04 and the full lesson zero, built into HAMWE 2 0.13) |
 | Replaces | The start of C01.M01, and C01.M02–M03. The old M01 becomes the last rung of this ramp, R12 |
 | Prerequisites | None. Assumes you have never used a terminal |
-| Hour budget | Lesson zero 0.5 h · R01 3.5 h · R02 3 h · R03 3 h (R04–R12 arrive in later batches) |
+| Hour budget | Lesson zero 0.5 h · R01 3.5 h · R02 3 h · R03 3 h · R04 3 h · full lesson zero 1.5 h (R05–R12 arrive in later batches) |
 | AI | Explains only. See lesson zero, part 4 |
 
 ## 0. About this volume
@@ -42,9 +42,9 @@ Stage 1 ends with the capstone and the Stage 1 check, around Tue 19 Jan 2027. No
 
 **About ALX's shell projects.** ALX's checker reads your answers as small script files in a GitHub repository, so the projects need scripts, permissions and Git. Git comes in R05, so ALX's shell projects start the Saturday after it (2 Jan) and then follow the rungs, as extra practice with a checker. If your ALX intranet access has ended, skip them; nothing later depends on them.
 
-### 0.3 Batch 1 (Thu 10 – Wed 16 Dec)
+### 0.3 The batches so far
 
-About 2.5 hours a day, workbench and Python rungs alternating:
+**Batch 1 (Thu 10 – Wed 16 Dec).** About 2.5 hours a day, workbench and Python rungs alternating:
 
 | Day | Do |
 |---|---|
@@ -56,7 +56,18 @@ About 2.5 hours a day, workbench and Python rungs alternating:
 | Tue 15 Dec | P02 Decisions |
 | Wed 16 Dec | R03 Who can do what |
 
-Batch 2 (P03, R04, L01, P04) arrives before Thu 17 Dec. The comebacks from R01 come back in Today's practice from Thu 10 Dec.
+**Batch 2 (Thu 17 – Tue 22 Dec).** Built into HAMWE 2 0.13.
+
+| Day | Do |
+|---|---|
+| Thu 17 Dec | P03 Lists and loops (in *Python from zero*) |
+| Fri 18 Dec | R04 Where commands come from |
+| Sat 19 Dec | Outside: *100 Days of Code*, Days 3–5 |
+| Sun 20 Dec | Optional: Shotts, chapters 6 and 9. Structural's first Sunday is the same day |
+| Mon 21 Dec | L01 Lesson zero, full (every track) |
+| Tue 22 Dec | P04 Functions (in *Python from zero*) |
+
+Batch 3 (R05, P05, R06, P06) arrives before Wed 23 Dec. Comebacks keep coming back in Today's practice three days after a part that needed help.
 
 ### 0.4 The pilot log (the most useful thing you'll send back)
 
@@ -78,13 +89,15 @@ From HAMWE 2 0.11:
 - **Break it goes one fault at a time.** Marking a fault (Got it, Partly, Missed) opens the next.
 - Each lesson's practice shell holds that lesson's files: R02's shell already has `~/rung2`.
 
+From HAMWE 2 0.13, the practice shell knows R04's ideas: variables and `export`, `PATH`, `which` and `type`, aliases, `source` and `~/.bashrc`. `bash` starts a new shell inside it, which reads `~/.bashrc` as a new terminal does. R04's shell already has `~/rung4`.
+
 ---
 
 ## [C00.L00] How these lessons work (lesson zero, short version)
 
 **Time:** 25 min. **AI:** not needed.
 
-This is the short version, enough to run this week's pilot. The full lesson zero comes later and serves every track. It will include the Angela Yu course if you buy it.
+This is the short version, enough to run the pilot. The full version, for every track, is L01 (Mon 21 Dec).
 
 ### Part 1 · The shape of every lesson (5 min)
 
@@ -123,7 +136,7 @@ Every **Try it** has up to three closed boxes: **Hint 1**, **Hint 2** and **Answ
 
 ### Part 4 · Where AI fits (5 min)
 
-For now there are three rules. The full lesson zero will set out the AI modes properly.
+For now there are three rules. L01, part 4, sets out the AI modes in full.
 
 | Where you are | AI |
 |---|---|
@@ -1995,6 +2008,959 @@ Use these only for a part that **needed help**, three days later, cold.
 
 ---
 
+## [C00.R04] Where commands come from: variables, `PATH`, `~/.bashrc`
+
+**Time:** about 3 h over three or four sittings. **AI:** explains only (lesson zero, part 4).
+**You need:** R01 to R03.
+**Practice:** the practice shell in HAMWE, which already has this lesson's files in `~/rung4`. Then your laptop's terminal.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Make** a variable in the shell, use its value with `$`, and say what double and single quotes do to it.
+2. **Say** what an environment variable is, list them, and use `export` so that a script can see one.
+3. **Explain** how the shell finds the program for a command, using `PATH`, and check it with `which` and `type`.
+4. **Make** your own command: a script you can run by name from any folder.
+5. **Keep** a setting in `~/.bashrc`, and say which terminals get it and when.
+6. **Diagnose** "command not found" after an edit, a broken `PATH`, the wrong copy of a program running, and a variable a script can't see. Two of these are the old drill's fault 3 and its "open a new terminal".
+
+### Why this lesson (5 min)
+
+R03's Break it ended with `try.sh: command not found`, and R01 promised to explain how typing `uv` finds a program hidden in `~/.local/bin`. Both come down to one list of folders, called `PATH`.
+
+C01.M01 told you three times to "open a new terminal", and its fault 3 was the wrong Node running. Both are this lesson too. A terminal reads its settings once, when it starts, so a change you save doesn't reach a terminal that's already open.
+
+After this rung you can read the last ten lines of your `~/.bashrc` and say what each one does, and you can make commands of your own.
+
+### Part 1 · Variables: a name for a value (15 min)
+
+**The idea.** The shell can keep a value under a name, like Python does. Three rules:
+
+- Make one with `name=value`, with **no spaces** around `=`.
+- Use it with `$name`. The `$` means "the value of". Write `${name}` when letters follow straight after the name.
+- A name that was never set gives nothing at all, not an error.
+
+Quotes decide whether `$` works:
+
+| Written | `$name` inside | Example, with `chama=Umoja` |
+|---|---|---|
+| `"double quotes"` | replaced by the value | `"Welcome to $chama"` gives `Welcome to Umoja` |
+| `'single quotes'` | kept exactly as typed | `'Welcome to $chama'` gives `Welcome to $chama` |
+
+A value with spaces needs quotes when you set it: `meeting="Saturday 10am"`.
+
+**Worked example.**
+
+```
+you@laptop:~$ chama=Umoja
+you@laptop:~$ echo $chama
+Umoja
+you@laptop:~$ echo "Welcome to $chama"
+Welcome to Umoja
+you@laptop:~$ echo 'Welcome to $chama'
+Welcome to $chama
+you@laptop:~$ echo "$chamas" "${chama}s"
+ Umojas
+you@laptop:~$ meeting="Saturday 10am"
+you@laptop:~$ echo "Next meeting: $meeting"
+Next meeting: Saturday 10am
+```
+
+`$chamas` asked for a variable called `chamas`, which doesn't exist, so it gave nothing. That's why the last line but two starts with a space. `${chama}s` asked for `chama`, then added an `s`.
+
+**Try it.** Predict each line, then run it.
+
+1. Run these three, one at a time:
+```
+place=Nakuru
+echo "Meeting in $place"
+echo 'Meeting in $place'
+```
+2. Make a variable `members` holding `12`, and print the line `Umoja has 12 members` using both `$chama` and `$members`.
+
+<details><summary>Answer to 1</summary>
+
+```
+Meeting in Nakuru
+Meeting in $place
+```
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+`members=12`, then one `echo` with double quotes around the whole line.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```
+members=12
+echo "$chama has $members members"
+```
+
+If you closed the shell since the example, set `chama=Umoja` again first: a variable lasts only as long as the shell that made it.
+</details>
+
+### Part 2 · The environment: variables every program gets (20 min)
+
+**The idea.** Some variables are set before you type anything. Five you'll meet often:
+
+| Variable | Holds |
+|---|---|
+| `HOME` | your home folder, `/home/you` (`~` is short for it) |
+| `USER` | your user name |
+| `PWD` | the folder you're in (it's what `pwd` prints) |
+| `SHELL` | your shell, `/bin/bash` |
+| `PATH` | where to look for commands (part 3) |
+
+These are **environment variables**. Every program the shell starts gets a copy of them, which is how a program knows your home folder or your language. `env` lists them, one `NAME=value` a line; `printenv NAME` prints one.
+
+A variable you make yourself, like `chama`, stays inside **this shell**. Programs you start, including your own scripts, don't get it. `export` adds it to the environment, and from then on every program started from this shell gets a copy.
+
+A script runs in a **new** bash, which starts with only the environment. That's why it can't see a plain variable. By habit, environment variables have names in capitals.
+
+**Worked example.** `~/rung4/show.sh` prints one variable:
+
+```
+you@laptop:~$ cd ~/rung4
+you@laptop:~/rung4$ cat show.sh
+#!/bin/bash
+echo "chama is: $chama"
+you@laptop:~/rung4$ ./show.sh
+chama is: 
+you@laptop:~/rung4$ export chama
+you@laptop:~/rung4$ ./show.sh
+chama is: Umoja
+you@laptop:~/rung4$ printenv chama
+Umoja
+```
+
+The first run printed nothing after the colon. `chama` existed in your shell (part 1 made it), but the script's new bash never got it. After `export`, it did.
+
+`export chama=Umoja` makes and exports in one step.
+
+**Try it.**
+
+1. Predict, then run `echo "$USER lives in $HOME"`.
+2. Run `env`. Find `HOME`, `USER` and `PATH` in the list. How many lines is it? (R02's `wc -l` can count them for you.)
+3. Run `chama=Harambee ./show.sh`, then `echo $chama`. Predict both first.
+
+<details><summary>Answer to 1</summary>
+
+`you lives in /home/you`
+</details>
+
+<details><summary>Answer to 2</summary>
+
+`env | wc -l` counts them. In the practice shell it's about ten. On your laptop it's a few dozen: the desktop adds many of its own.
+</details>
+
+<details><summary>Answer to 3</summary>
+
+`./show.sh` prints `chama is: Harambee`, and then `echo $chama` still prints `Umoja`. A `NAME=value` written in front of a command applies to that one command only.
+</details>
+
+### Part 3 · `PATH`: where the shell looks for commands (20 min)
+
+**The idea.** A command is a program, and a program is a file (R01, part 3). When you type a name like `ls`, the shell has to find the file. It does it like this:
+
+1. If the name has a `/` in it (`./try.sh`, `/usr/bin/ls`), that's the file. No search.
+2. If it's built into bash (`cd`, `echo`, `export`), bash does it itself. There is no file.
+3. Otherwise it looks in each folder listed in `PATH`, **in order**, and runs the **first** file of that name it finds.
+4. If no folder has it: "command not found".
+
+`PATH` is one line of folders joined by `:`.
+
+Two commands tell you what a name will run:
+
+- `which NAME` prints the file the search finds. It knows only files, so for `cd` it prints nothing.
+- `type NAME` says what bash will really do: a builtin, an alias (a short name for a longer command, part 6), or a file.
+
+Bash also **remembers** where it found each command, so it doesn't search again every time. `type` then says the command is "hashed".
+
+**Worked example.**
+
+```
+you@laptop:~/rung4$ cd
+you@laptop:~$ echo $PATH
+/home/you/.local/share/fnm:/home/you/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+you@laptop:~$ which ls
+/usr/bin/ls
+you@laptop:~$ which uv
+/home/you/.local/bin/uv
+you@laptop:~$ type cd
+cd is a shell builtin
+you@laptop:~$ type ls
+ls is aliased to `ls --color=auto'
+you@laptop:~$ which cd
+you@laptop:~$
+```
+
+Read `PATH` left to right: fnm's folder, then `~/.local/bin`, then the system's folders. On your laptop it starts with one more folder that fnm makes for each terminal (`/run/user/1000/fnm_multishells/…`); the rest should match.
+
+That answers R01's question. uv's installer put `uv` in `~/.local/bin`, and that folder is in `PATH`, so `uv` works from anywhere. It also answers R03's: `~/rung3` isn't in `PATH`, so `try.sh` is "not found", and `./try.sh` works because the `/` turns off the search.
+
+On Ubuntu `/bin` is a link to `/usr/bin`, so `which -a ls` (`-a`: all, not just the first) finds the same file twice:
+
+```
+you@laptop:~$ which -a ls
+/usr/bin/ls
+/bin/ls
+```
+
+**Try it.** Predict before each one.
+
+1. `which python3 grep`. Where do both live?
+2. `type echo`, then `which echo`. Why do they give different answers?
+3. How many folders are in your `PATH`? Count the `:`s.
+
+<details><summary>Answer to 1</summary>
+
+`/usr/bin/python3` and `/usr/bin/grep`: the system's folder for programs.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+`type echo` says `echo is a shell builtin`; `which echo` prints `/usr/bin/echo`. Both exist. Bash uses its builtin first, so the file is only used when something other than bash runs `echo`. `which` doesn't know about builtins, so it shows the file. That's why `type` is the one to trust.
+</details>
+
+<details><summary>Answer to 3</summary>
+
+Eleven in the practice shell: ten colons, so eleven folders. On your laptop, one more (fnm's per-terminal folder).
+</details>
+
+### Part 4 · Your own commands (20 min)
+
+**The idea.** Put a runnable script in a folder that's on `PATH`, and its name becomes a command you can type anywhere. `~/.local/bin` is already on your `PATH`, so it's the place for small tools of your own.
+
+Three habits for commands:
+
+- No `.sh` on the end. Command names are short words: `habari`, not `habari.sh`.
+- Use a name nothing else uses. `which name` should print nothing before you start.
+- Make the file with **single quotes** around any line that has a `$`, so the `$` is written into the file and the value is looked up when the script runs. With double quotes, the shell would put today's value in instead.
+
+A script can take words after its name, like any command: `$1` is the first word, `$2` the second.
+
+**Worked example.**
+
+```
+you@laptop:~$ which habari
+you@laptop:~$ echo '#!/bin/bash' > ~/.local/bin/habari
+you@laptop:~$ echo 'echo "Habari, $1. You are in $PWD"' >> ~/.local/bin/habari
+you@laptop:~$ chmod u+x ~/.local/bin/habari
+you@laptop:~$ cd /tmp
+you@laptop:/tmp$ habari Akinyi
+Habari, Akinyi. You are in /tmp
+you@laptop:/tmp$ which habari
+/home/you/.local/bin/habari
+you@laptop:/tmp$ cd
+```
+
+`which habari` printed nothing first: the name was free. The script needed `x` (R03) and a folder on `PATH`; then `habari` worked from `/tmp`. `$PWD` came from the environment, which is why the script knew where you were.
+
+**Try it.**
+
+1. Run `habari` with no name after it. Predict the line first.
+2. Make a command `members` that prints the lines in `~/rung2/members.txt` if your practice shell still has R02's files; if not, make it print `Umoja: 12 members`. Run it from `/tmp`, then check it with `which members`.
+
+<details><summary>Answer to 1</summary>
+
+`Habari, . You are in /home/you`. `$1` is empty when no word follows the command.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+Three lines, as in the example: `echo '#!/bin/bash' > ~/.local/bin/members`, then a line with the command, then `chmod u+x`.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```
+echo '#!/bin/bash' > ~/.local/bin/members
+echo 'echo "Umoja: 12 members"' >> ~/.local/bin/members
+chmod u+x ~/.local/bin/members
+cd /tmp
+members
+which members
+```
+
+`which members` prints `/home/you/.local/bin/members`. With R02's file, the second line is `echo 'cat ~/rung2/members.txt' >> ~/.local/bin/members`.
+</details>
+
+### Part 5 · Two programs, one name: the first on `PATH` wins (20 min)
+
+**The idea.** Two folders on `PATH` can hold a program with the same name: two versions of Node, or of Python. The shell runs the one in the folder that comes **first**. To make a folder win, put it at the **front** of `PATH`, keeping the rest:
+
+```
+export PATH="$HOME/some/folder:$PATH"
+```
+
+Read it right to left: take the current `PATH`, put the new folder and a `:` in front, and store that as the new `PATH`. Leaving out `:$PATH` throws the old list away (Break it shows what happens). Use `$HOME`, not `~`: inside double quotes `~` stays a plain `~`, which isn't a folder.
+
+`~/rung4` has two versions of a pretend tool, `chama-report`, in `v1` and `v2`.
+
+**Worked example.**
+
+```
+you@laptop:~$ cd ~/rung4
+you@laptop:~/rung4$ chama-report
+chama-report: command not found
+you@laptop:~/rung4$ export PATH="$HOME/rung4/v1:$PATH"
+you@laptop:~/rung4$ chama-report
+chama-report 1.0
+you@laptop:~/rung4$ export PATH="$HOME/rung4/v2:$PATH"
+you@laptop:~/rung4$ chama-report
+chama-report 2.0, with loans
+you@laptop:~/rung4$ which -a chama-report
+/home/you/rung4/v2/chama-report
+/home/you/rung4/v1/chama-report
+```
+
+Both are still on `PATH`; `v2` won because it's now first. `which -a` lists them in the order the shell finds them. When the wrong version of something runs, `which -a` (or `type -a`) is the first thing to type.
+
+This change lasts only while this shell is open. Part 6 keeps a setting for good.
+
+**Try it.**
+
+1. Predict what `type chama-report` says now, then run it.
+2. Without closing the shell, make `v1` win again. Check with `chama-report`.
+
+<details><summary>Answer to 1</summary>
+
+`chama-report is hashed (/home/you/rung4/v2/chama-report)`. Bash found it in `v2` on the last run and remembered the place.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+Put `v1` in front again. Bash forgets the places it remembered whenever `PATH` changes.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+`export PATH="$HOME/rung4/v1:$PATH"`, then `chama-report` prints `chama-report 1.0`. `v1` is now on `PATH` twice, which does no harm: the first copy is the one that counts.
+</details>
+
+### Part 6 · Making it last: `~/.bashrc` (25 min)
+
+**The idea.** Everything you've set so far disappears when the terminal closes. When a terminal starts, its bash first runs the lines in **`~/.bashrc`**, a script of settings in your home folder. A setting written there reaches every terminal you open **afterwards**.
+
+It doesn't reach a terminal that's already open: that one read `~/.bashrc` when it started. To use a new line in an open terminal, do one of these:
+
+| Do | What happens |
+|---|---|
+| open a new terminal (Ctrl + Alt + T) | a new bash reads `~/.bashrc` from the start |
+| `source ~/.bashrc` | this shell runs the file's lines again, now |
+| `exec bash` | this shell is swapped for a new one, which reads it |
+
+`source` runs a file's lines in **this** shell, not in a new one as `./script` does, so its variables stay. `.` (a dot) is short for `source`.
+
+The end of your `~/.bashrc` already has lines that tools added:
+
+```
+you@laptop:~/rung4$ cd
+you@laptop:~$ tail -n 10 ~/.bashrc
+alias l='ls -CF'
+
+. "$HOME/.local/bin/env"
+
+# fnm
+FNM_PATH="/home/you/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="$FNM_PATH:$PATH"
+  eval "$(fnm env --shell bash)"
+fi
+```
+
+- `alias l='ls -CF'` makes `l` short for `ls -CF`. Ubuntu's `~/.bashrc` sets a few: `ll` is the useful one (`ls -alF`).
+- `. "$HOME/.local/bin/env"` was added by uv's installer. It sources a small file that puts `~/.local/bin` in front of `PATH`, unless it's already there. That's how `uv` got on your `PATH`, and why C01.M01 said "open a new terminal" after installing it.
+- The `fnm` lines were added by fnm's installer. They put fnm's folder in front of `PATH`, and then run what `fnm env` prints: more settings, including fnm's own folder for this terminal. (The practice shell skips that last line.)
+
+Yours may differ a little.
+
+**Adding a line.** Add with `>>`, never `>`: one `>` would replace the whole file with your one line. Use single quotes, so `$` is written into the file as typed. On your laptop you can also edit it in **nano**: `nano ~/.bashrc`, arrow down to the end, type, then Ctrl + O and Enter to save, Ctrl + X to leave. The practice shell has no editor, so use `echo`.
+
+**Worked example.**
+
+```
+you@laptop:~$ echo 'export CHAMA_NAME="Umoja"' >> ~/.bashrc
+you@laptop:~$ echo "alias rung4='cd ~/rung4'" >> ~/.bashrc
+you@laptop:~$ tail -n 2 ~/.bashrc
+export CHAMA_NAME="Umoja"
+alias rung4='cd ~/rung4'
+you@laptop:~$ echo "[$CHAMA_NAME]"
+[]
+you@laptop:~$ source ~/.bashrc
+you@laptop:~$ echo "[$CHAMA_NAME]"
+[Umoja]
+you@laptop:~$ rung4
+you@laptop:~/rung4$
+```
+
+The lines were in the file, but this shell hadn't read them until `source`. The alias line used double quotes outside because the line itself has single quotes inside; there's no `$` in it, so that's safe.
+
+**In the practice shell,** `bash` on its own starts a new shell inside the current one, which reads `~/.bashrc` the way a new terminal does; `exit` goes back. On your laptop, open a new terminal instead.
+
+**The old drill's fault 3.** "Inside a project whose `.node-version` says `24`, `node -v` prints `v22.x`." fnm chooses which Node is first on `PATH`. With `--use-on-cd` on its `~/.bashrc` line (`eval "$(fnm env --use-on-cd --shell bash)"`), it switches whenever you `cd` into a folder with a `.node-version`. The line in the practice shell's `~/.bashrc` has no `--use-on-cd`, so there fnm would never switch; check yours with `tail ~/.bashrc`. And a fixed line still does nothing in a terminal that was open before the change. The fix: correct the line, then `exec bash` (or a new terminal), then `cd` into the folder again. Node itself comes back in Stage 4; the lesson for now is how settings reach a shell.
+
+**Try it.**
+
+1. Type `bash`. In the new shell, predict `echo $CHAMA_NAME` and `type rung4`. Then `exit`.
+2. Run `colour=green`, then `bash`, then `echo "[$colour]"`. Predict first. Then `exit`.
+3. Add a line to `~/.bashrc` that puts `~/rung4/v2` in front of `PATH`. Check it in a new shell with `chama-report`.
+
+<details><summary>Answer to 1</summary>
+
+`Umoja`, then:
+
+```
+rung4 is aliased to `cd ~/rung4'
+```
+
+The new shell read `~/.bashrc` when it started.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+`[]`. The new shell starts from the environment and `~/.bashrc`, and `colour` was a plain variable of the first shell. Try `echo $chama` in a new shell too: you exported it in part 2, so it comes through. That's the difference `export` makes.
+</details>
+
+<details><summary>Hint 1 for 3</summary>
+
+The line is part 5's `export` line. Wrap it in single quotes and add it with `echo … >> ~/.bashrc`.
+</details>
+
+<details><summary>Answer to 3</summary>
+
+```
+echo 'export PATH="$HOME/rung4/v2:$PATH"' >> ~/.bashrc
+bash
+chama-report
+exit
+```
+
+The new shell prints `chama-report 2.0, with loans`.
+</details>
+
+### Break it (30 min)
+
+Cause each fault **on purpose** in the practice shell. Press **Reset** before you start, to begin from a fresh shell. For each fault, write three lines in the box under it:
+
+- what the shell said (or did)
+- why
+- the fix
+
+Then open the check.
+
+1. `name = Wanjiku`
+
+<details><summary>Check 1</summary>
+
+`name: command not found`. With spaces, the shell reads `name` as a command and `=` and `Wanjiku` as its arguments. Fix: `name=Wanjiku`, no spaces.
+</details>
+
+2. `echo 'Habari, $USER'`
+
+<details><summary>Check 2</summary>
+
+No error: it prints `Habari, $USER`. Single quotes keep `$` as typed. Fix: `echo "Habari, $USER"`.
+</details>
+
+3. `amount=500`, then `echo "Total: $amountKSh"`
+
+<details><summary>Check 3</summary>
+
+No error: it prints `Total: `. The shell read the name as `amountKSh`, which doesn't exist, so it gave nothing. Fix: `echo "Total: ${amount}KSh"`, or a space: `"Total: $amount KSh"`.
+</details>
+
+4. `cd ~/rung4`, `chama=Umoja`, then `./show.sh`
+
+<details><summary>Check 4</summary>
+
+No error: `chama is: ` with nothing after it. The script runs in a new bash, which gets only the environment, and `chama` wasn't exported. Fix: `export chama`, then run it again.
+</details>
+
+5. `export PATH=~/rung4/v1`, then `ls`
+
+<details><summary>Check 5</summary>
+
+```
+Command 'ls' is available in the following places
+ * /bin/ls
+ * /usr/bin/ls
+The command could not be located because '/bin:/usr/bin' is not included in the PATH environment variable.
+ls: command not found
+```
+
+Without `:$PATH` the old list was thrown away, so only `~/rung4/v1` is searched. Every program is "not found", while builtins like `cd` and `echo` still work. Ubuntu notices the program exists and says which folders are missing.
+
+Fix, for this terminal: `export PATH=/usr/bin:/bin:$PATH`. (`/usr/bin/ls` also works meanwhile: with a `/`, there's no search.) On your laptop, closing this terminal and opening a new one also fixes it, because the change was never saved. `bash` or `exec bash` don't: a shell started from this one copies this one's broken `PATH`.
+</details>
+
+6. Press **Reset**. Then `export PATH="~/rung4/v1:$PATH"` and `chama-report`
+
+<details><summary>Check 6</summary>
+
+`chama-report: command not found`. Inside double quotes `~` isn't replaced: `echo $PATH` shows a folder literally called `~/rung4/v1` at the front, which doesn't exist. Fix: `export PATH="$HOME/rung4/v1:$PATH"`.
+</details>
+
+7. Press **Reset**. Run `echo 'export CHAMA_NAME="Umoja"' >> ~/.bashrc`, then `echo $CHAMA_NAME` straight away.
+
+<details><summary>Check 7</summary>
+
+An empty line. The line is in the file, but this shell read `~/.bashrc` when it started, before you added it. This is C01.M01's "open a new terminal". Fix: `source ~/.bashrc` (or `exec bash`, or a new terminal).
+</details>
+
+8. `cp ~/.bashrc ~/rung4/test-rc`, then `echo "export PATH=$HOME/tools:$PATH" >> ~/rung4/test-rc`, then `tail -n 1 ~/rung4/test-rc`
+
+<details><summary>Check 8</summary>
+
+No error, but the line in the file is the whole of today's `PATH`, written out in full: `export PATH=/home/you/tools:/home/you/.local/share/fnm:…`. With double quotes, `$HOME` and `$PATH` were replaced before `echo` ran. A `PATH` frozen like that stops following changes made earlier in the file, and grows a copy each time it's sourced. Fix: single quotes, `echo 'export PATH="$HOME/tools:$PATH"' >> …`. That's why this one used a copy: on your laptop you'd open `~/.bashrc` in nano and delete the bad line.
+</details>
+
+9. Make part 4's `habari` command again if Reset removed it, then run `sudo habari`
+
+<details><summary>Check 9</summary>
+
+`sudo: habari: command not found`, even though `habari` works without `sudo`. `sudo` doesn't use your `PATH`: it searches its own fixed list of system folders, so commands in `~/.local/bin` aren't found. Fix: don't use `sudo` for your own scripts. If one really needs root, give its path: `sudo ~/.local/bin/habari`.
+</details>
+
+10. Press **Reset**. `cd ~/rung4`, `export PATH="$HOME/rung4/v1:$PATH"`, `export PATH="$HOME/rung4/v2:$PATH"`, `chama-report`, then `rm v2/chama-report`, then `chama-report` again.
+
+<details><summary>Check 10</summary>
+
+`bash: /home/you/rung4/v2/chama-report: No such file or directory`, though `v1`'s copy is still on `PATH`. Bash remembered where it found `chama-report` last time, and went straight back there. Fix: `hash -r` makes bash forget the places it remembered; then `chama-report` finds `v1`'s copy. A new terminal also starts with nothing remembered. This one bites after you uninstall or move a program.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+**Variables**
+
+| | |
+|---|---|
+| `name=value` | make one; no spaces around `=` |
+| `$name` · `${name}s` | its value · its value, then letters |
+| `"…$name…"` · `'…$name…'` | replaced · kept as typed |
+| `export NAME` | into the environment: programs and scripts get a copy |
+| `env` · `printenv NAME` | list the environment · one variable |
+
+**Finding commands**
+
+| | |
+|---|---|
+| `PATH` | the folders searched for commands, in order; the first match wins |
+| a `/` in the name | no search: that file is run |
+| `which -a name` | every file of that name on `PATH`, in order |
+| `type name` | what bash will really run: builtin, alias or file |
+| `export PATH="$HOME/x:$PATH"` | put a folder in front, keeping the rest |
+| `hash -r` | forget where commands were found |
+
+**Settings that last**
+
+| | |
+|---|---|
+| `~/.bashrc` | run by every new terminal, when it starts |
+| `source ~/.bashrc` | run it again in this shell, now |
+| `exec bash` · a new terminal | a fresh shell that reads it |
+| `~/.local/bin` | your own commands; it's on `PATH` already |
+| `alias ll='ls -alF'` | a short name for a longer command |
+
+**Three habits**
+
+1. After editing `~/.bashrc`: `source` it, or open a new terminal. Old terminals don't change.
+2. Add to `~/.bashrc` with `>>` and single quotes, never `>`.
+3. When the wrong version runs, ask `which -a` before anything else.
+
+### Do it cold (10 min)
+
+No notes, no AI, no scrolling back. Time yourself. Press **Reset** first.
+
+1. Make a command `chama-hi` in `~/.local/bin` that prints `Habari from Umoja, Akinyi` when run as `chama-hi Akinyi`, taking the chama's name from a variable `CHAMA_NAME` and the person's from the word after the command.
+2. Make `CHAMA_NAME=Umoja` visible to it, and run it from `/tmp`.
+3. Make the variable permanent, and prove it in a new shell (`bash`), from `/tmp`.
+4. Say, without running anything, what `type chama-hi` will print in that new shell.
+
+<details><summary>One way to do it</summary>
+
+```
+echo '#!/bin/bash' > ~/.local/bin/chama-hi
+echo 'echo "Habari from $CHAMA_NAME, $1"' >> ~/.local/bin/chama-hi
+chmod u+x ~/.local/bin/chama-hi
+export CHAMA_NAME=Umoja
+cd /tmp
+chama-hi Akinyi
+echo 'export CHAMA_NAME=Umoja' >> ~/.bashrc
+bash
+cd /tmp
+chama-hi Akinyi
+```
+
+In the new shell, `type chama-hi` prints `chama-hi is /home/you/.local/bin/chama-hi`. It says "hashed" only after the command has run once in that shell.
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**. Try again in three days with a command of your own.
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"When I type a command's name, how does the shell find the program, and why does a fix sometimes need a new terminal?"* Then note in your pilot log where you stalled.
+
+### Comeback variants
+
+Use these only for a part that **needed help**, three days later, cold.
+
+- **Part 1.** Set `town=Kisumu`, then print `Kisumu's market` and `Kisumu market` from it. Then print the line `$town is a variable` exactly.
+- **Part 2.** Show that a script can't see a plain variable and can see an exported one, with a two-line script of your own.
+- **Part 3.** For `cd`, `ls`, `uv` and `ll`, say what `type` will print, then check.
+- **Part 4.** Make a command `today` that prints `Today is` and then the date. Run it from `/tmp`.
+- **Part 5.** Make a folder `~/mine` with your own `chama-report` that prints `mine`, and make it win over `v1` and `v2`. Prove it with `which -a`.
+- **Part 6.** Add an alias `cdc` for `cd ~/code` to `~/.bashrc`, and use it in this terminal without opening a new one.
+
+### Self-check quiz C00.Q04
+
+1. Why does `name = Wanjiku` fail, and what's the fix?
+2. With `chama=Umoja`, what do `echo "$chama"` and `echo '$chama'` print?
+3. What does `echo "$chamas"` print with only `chama` set, and how do you print `Umojas`?
+4. What's the difference between a plain variable and an environment variable?
+5. Your script prints an empty value for a variable you set a moment ago. What's the likely cause, and the fix?
+6. What is `PATH`, and in what order is it searched?
+7. Why does `try.sh` say "command not found" when `./try.sh` works?
+8. `which cd` prints nothing. Why? Which command would tell you what `cd` is?
+9. Write the line that puts `~/tools` in front of `PATH` without losing anything.
+10. You added a line to `~/.bashrc`, but your open terminal doesn't have it. Why, and name two ways to fix it.
+11. After `export PATH=~/tools`, `ls` says "command not found". What happened, and how do you get `ls` back in this terminal?
+12. The wrong version of a program runs. What do you type first, and what are you looking for?
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; Q04 ≥ 80%.
+
+**Then, outside:** Shotts, chapter 11, "The Environment", on Sun 27 Dec, as reference. ALX's project "Shell, init files, variables and expansions" comes on Sat 30 Jan. It also asks for arithmetic with `$(( ))` and a few other expansions this rung doesn't cover; Shotts' chapter 7 has them. Both are HAMWE plan items with those dates.
+
+---
+
+## [C00.L01] Lesson zero, full: how to learn here, for every track
+
+**Time:** about 1.5 h over one or two sittings. **AI:** explains only, except where part 4 says otherwise.
+**You need:** a week or two of rungs behind you, so the rules below describe things you've already met.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Explain** why pulling an answer from memory, spread out over days, beats reading it again, and why being wrong first helps.
+2. **Say** what each step of a lesson is for, and what HAMWE needs for each level, Familiar to Mastered.
+3. **Use** the hint ladder, and say what counts as needed help and what happens next.
+4. **Choose** the right AI mode for a task, in a lesson or in a product, and name the work you never hand over.
+5. **Write** cards that are worth reviewing, and review them well.
+6. **Run** an explain-back and score it.
+7. **Plan** a week that keeps the habits going when a day goes wrong.
+
+This lesson is the full version of lesson zero (C00.L00). It replaces C01.M03, and it serves every track: Software, Structural, AI, Entrepreneurship, Hazina.
+
+### Why this lesson (5 min)
+
+The short lesson zero gave you the rules for the pilot. You've now used them for two weeks: predicting, hints, needed help, comebacks, the pilot log. This lesson says why each rule is there, so you can keep them when nobody's checking, and so you can judge new material (a course, a book, a video) by the same standard.
+
+C01.M01 failed for two reasons: the lesson was too steep, and the learning system was taught after the lesson that needed it. The ramps fix the first. This fixes the second.
+
+### Part 1 · How memory works, in one page (15 min)
+
+**The idea.** Five findings from learning science, each with strong evidence, run through everything in HAMWE.
+
+| Finding | What it means | Where HAMWE uses it |
+|---|---|---|
+| **Retrieval** | Pulling an answer out of your own head strengthens it far more than reading it again. | Predict before you run, the end check, cards, Do it cold |
+| **Spacing** | The same practice spread over days lasts much longer than in one block. Recalling something just as it starts to fade works best. | Comebacks after three days, cards on a schedule, outside practice weeks after the rung |
+| **Trying first** | Having a go before you're shown, even wrongly, makes the answer stick better when it comes, as long as it does come. | Predict, Estimate first, hints before the answer |
+| **Mixing** | Practice that mixes kinds of problem teaches you to tell them apart. | Reviews from several lessons in one sitting, Break it |
+| **Explaining** | Putting an idea in your own words shows you where it's thin. | The explain-back, your lines in the one-page summary |
+
+The trap is that the methods that work **feel** worse. Re-reading feels smooth because the page is familiar; recall feels hard because it is. That ease is the **illusion of knowing**: it's how you can read a lesson twice and still fail its quiz. A hard recall that half-works teaches more than an easy re-read.
+
+Two more facts matter for planning. Sleep is when a day's learning is consolidated, so a late night before an end check costs more than it gains. And memory fades fastest in the first days after learning, which is why the first comeback comes after three days, not three weeks.
+
+**Worked example.** Three ways to spend four hours on one rung:
+
+- **A:** read it four times on Saturday.
+- **B:** do the parts on Monday and Tuesday, Do it cold on Thursday, cards over the next weeks.
+- **C:** read it once on Saturday, then do the end check straight after.
+
+A month later, B keeps the most by far: its recall is spread out, and each recall came after some forgetting. A feels the most thorough, and keeps the least. C's end check is retrieval, but all in one sitting, so it fades quickly after.
+
+**Try it.**
+
+1. Think of the rung you know best so far and the one you know least well. For each, write how you spent your time on it, using the five findings. What does the difference suggest?
+
+<details><summary>Answer to 1</summary>
+
+There's no single right answer. Most people find the one they know best had more recall in it (predicting, Do it cold, a comeback) and more days between sittings, and the weaker one was read once or twice in a block. If yours says the opposite, note it in the pilot log: it's useful.
+</details>
+
+### Part 2 · A lesson, end to end (15 min)
+
+**The idea.** Every lesson has the same steps, and each one is there for one of the three things mastery needs: **do it**, **explain it**, **diagnose it**.
+
+| Step | For | What it does |
+|---|---|---|
+| Why | — | what this lets you do, and where you'll need it |
+| Parts | do | one idea each: the idea, a worked example, a Try it |
+| Break it | diagnose | each common fault, caused on purpose and fixed |
+| One-page summary | explain | the lesson on a page, with your own line under each item |
+| Do it cold | do | the whole skill, from memory, timed |
+| Explain-back | explain | two minutes out loud, no notes |
+| End check | explain | questions in words the lesson taught; they become cards |
+| Comebacks | do | parts that needed help, three days later, cold |
+
+A **worked example** comes before the Try it on purpose: when an idea is new, seeing it done in full teaches more than struggling with it unaided. Once you can follow the example, you try it yourself.
+
+**Levels.** HAMWE shows each lesson's level on its page, with what's needed for the next:
+
+| Level | Needs |
+|---|---|
+| Started | you've opened it |
+| Familiar | every part done; the end check passed |
+| Proficient | Break it: every fault caused and fixed; reviews mostly Good |
+| Mastered | Do it cold without help; the explain-back done; reviews holding at three weeks or more; the stage check passed |
+
+Mastered takes weeks on purpose: it needs reviews that hold after a gap, and the stage check at the end of a stage.
+
+**Try it.**
+
+1. Open R03's page: the link **The lesson's page: record and pilot log**, under its parts list. Write down its level, and what it says you need for the next one.
+2. Which steps of a lesson test **diagnose**? Why does that one need its own steps?
+
+<details><summary>Answer to 2</summary>
+
+Break it, and the stage check. Knowing how something works and recognising why it's broken are different skills: you can do a task many times and still freeze at an error message you've never seen. Break it gives you the error messages before they turn up for real, in the old drill or on Chama's server.
+</details>
+
+### Part 3 · Trying, hints and needed help (10 min)
+
+**The idea.** In every Try it:
+
+1. **Predict** first, in a line. It locks when you run. On Structural's numbers, the same idea is **Estimate first**.
+2. **Two honest tries** before Hint 1.
+3. **One box at a time**: Hint 1, try again; Hint 2, try again; then the answer.
+4. Once you've written an answer, the last box is **Check my answer**. Mark honestly whether you had it.
+
+**Needed help** is recorded when you open the answer before writing one, mark the check as "I didn't", or use AI in a Try it, Break it, Do it cold or the end check. Hints alone don't count.
+
+Needed help isn't a mark against you. It's a note to your future self: that part's **comeback variant** turns up in **Today's practice** three days later, to do cold. It retires after two clean runs.
+
+Two ways to spoil the record, and so the system:
+
+- Opening the answer "just to check" before trying. You lose the try-first benefit, and the comeback that would have caught the gap.
+- Marking "I had it" when you nearly had it. The comeback never comes, and the gap stays.
+
+**Try it.**
+
+1. You wrote an answer, opened Hint 1, rewrote it, then opened Check my answer: your answer matched. Is that needed help? What happens in three days?
+
+<details><summary>Answer to 1</summary>
+
+No. Hints don't count, and the check showed you had it, so nothing comes back from this one. If the check had shown you didn't have it, it would count, and the part's comeback would be in Today's practice in three days.
+</details>
+
+### Part 4 · Where AI fits (20 min)
+
+**The idea.** AI can teach, and it can do the work for you. In learning, the second costs you the learning. So the question is always: **which part of this task must I own?** Four modes give the answer.
+
+| Mode | AI does | You own | Use it for |
+|---|---|---|---|
+| **0** | nothing | everything | end checks, Do it cold, explain-backs, the stage checks, your own first builds |
+| **1** | explains, quizzes, reviews | every line you write | reading lessons, after a Try it's answer, checking your work |
+| **2** | writes code you asked for | reading every line, the tests, an explain-back before it ships | product work once a skill is yours |
+| **3** | builds whole pieces from your spec | the spec, the review, the tests, security, the deploy | products on a deadline, like Chama now |
+
+**In lessons**, you're in Mode 0 or 1. Ask AI has three buttons:
+
+- **Explain this part**: plain words, an everyday example. Fine while reading.
+- **Quiz me on it**: after a part. It's retrieval, so it's good practice.
+- **Check my work**: after you've written an answer, never before.
+
+In a Try it or Break it, hints come first, and AI only after the answer, to understand why. In the end check, Do it cold and the explain-back, using AI is recorded and counts as needed help. Never paste an exercise in to have it done: you'd be practising pasting.
+
+**In products**, the mode can go up, but some work is never handed over: **money and access**. That means ledger posting and balances, reconciliation rules, sign-in and who may see what (permissions, tenant isolation), secrets and payment credentials, data protection, migrations and restores of real data. For Chama, money and access code gets your own hand checks where you can, plus a review by a separate AI agent that didn't write the code.
+
+**Software only:** for the first six to eight months, you build your own things alone (Mode 0 or 1), so the skills stick. Partnering with AI on your own builds comes after that.
+
+**Try it.**
+
+1. Give the mode, and what you must own, for each:
+   - a. P04's Do it cold
+   - b. asking why `chmod 755` gives `rwxr-xr-x`, while reading R03
+   - c. an agent building Chama's member-list screen from your spec
+   - d. Chama's contribution-posting function
+   - e. Structural's R01 end check
+   - f. Quiz me after R04's part 3
+
+<details><summary>Answer to 1</summary>
+
+- a. **Mode 0.** You own all of it; AI use is recorded as needed help.
+- b. **Mode 1.** AI explains; you then do the Try it yourself.
+- c. **Mode 3.** You own the spec, the review, the tests, and an explain-back of what ships.
+- d. **Money**, so never fully handed over. At most Mode 2, with your own hand check of every line and a separate agent's review.
+- e. **Mode 0.**
+- f. **Mode 1.** It's retrieval, so it's practice, not help.
+</details>
+
+### Part 5 · Cards and reviews (15 min)
+
+**The idea.** A card is a question you answer from memory, again and again, further apart each time. The end check's questions become cards by themselves; you add your own from the notebook (**Make cards from page**).
+
+**Reviewing.** Answer in your head first, then reveal it, then rate it honestly:
+
+| Rate | When | Then |
+|---|---|---|
+| **Again** | you didn't have it | it comes back in this sitting |
+| **Hard** | you had it, slowly or partly | a little further out |
+| **Good** | you had it | further out |
+| **Easy** | instant | much further out |
+
+Up to ten new cards a day, and every card that's due. Due reviews come first in Today's practice, as a nudge. Ten minutes a day beats an hour on Sunday: a backlog of more than two days is the first sign the week is slipping.
+
+**Writing a good card.** Five rules:
+
+1. **One idea.** Not "everything about permissions".
+2. **Ask for a reason or a prediction**, not a list to recite: "Why does…", "What does … print?".
+3. **One clear answer**, the same every time.
+4. **Short lists only**: three items at most.
+5. **Your words, the same day.** A card someone else wrote, including AI, skips the work that makes it stick.
+
+**Worked example.** Weak cards, rewritten:
+
+| Weak | Better |
+|---|---|
+| List the steps to make a script runnable. | Why does `./hello.sh` say "Permission denied" when you own the file? |
+| What is PATH? | You type `uv`. In what order does the shell look for it? |
+| Explain `for` loops. | What does `for x in [4, 5, 6]:` give `x` the second time round? |
+| Everything about `return`. | What does a function with no `return` give back? |
+
+**Try it.**
+
+1. Rewrite this weak card: *"List the five findings from part 1."*
+2. Open your notebook page for R04 and make three cards of your own with **Make cards from page**: one "why", one "what does this print", one about an error message.
+
+<details><summary>Answer to 1</summary>
+
+Several good cards, not one: for example, *"Why does recall beat re-reading, when re-reading feels better?"*, and *"Why does the first comeback come after three days, not three weeks?"* Each asks for a reason, and each has one answer.
+</details>
+
+### Part 6 · Notes, the summary and the explain-back (10 min)
+
+**The idea.** Notes are for **thinking**, not copying. In the notebook:
+
+- Drag an excerpt across when you want the exact words; it keeps its link to where it came from.
+- Under it, write in your own words what it means, or draw it.
+- Mark what confused you with a question, and come back to it.
+
+The **one-page summary** at the end of each lesson is the lesson's own notes. It only works when you add your line under each item: that's the explaining.
+
+The **explain-back** is two minutes out loud, no notes, no screen, as if to a friend who's never seen the topic. Record it on your phone if you can, and listen once. Score it on four questions, a tick or a cross each:
+
+1. **What it is for**: the problem it solves.
+2. **How it works**: the steps, in order.
+3. **How it goes wrong**: at least one fault and what you'd see.
+4. **How you'd check it**: a test, a command, a number to compare.
+
+Every cross is the part to re-read, and a good card to write.
+
+**Try it.**
+
+1. Do an explain-back of R04's idea: *"How does the shell find a command?"* Score it on the four questions, and write the score in your pilot log.
+
+<details><summary>Answer to 1</summary>
+
+A full-marks version covers: **for**: so you can type a name instead of a file's full path; **how**: a `/` means that file, builtins first, then each folder in `PATH` in order, first match wins; **wrong**: "command not found" when the folder isn't on `PATH`, or the wrong copy when another folder comes first, or an old terminal that never read the change; **check**: `which -a`, `type`, `echo $PATH`.
+</details>
+
+### Part 7 · Your week (10 min)
+
+**The idea.** The plan assumes a steady rhythm, and each part of it has a job:
+
+| When | What | Why there |
+|---|---|---|
+| Weekdays | rungs: about 2.5 h Software, 2 h Structural | short and often |
+| Each day, first | Today's practice: comebacks and due cards, 10 to 20 min | recall before new material |
+| Saturday | Software's outside practice (*100 Days of Code*, ALX) | a gap after the rung, without AI |
+| Sunday | Structural's outside practice and field log; optional reading | the same, for Structural |
+| After each rung | the pilot log, copied and sent | it shapes the next batch |
+
+**Outside courses** follow three rules: after the rung that teaches the idea, never before; without AI; and a few weeks behind on purpose, so they're recall, not new material. If a course uses something no rung has taught, skip that part and note it.
+
+**When a day goes wrong,** drop things in this order: first the optional reading, then move outside practice to the next weekend, then slow the rungs by a day. Keep Today's practice going, even ten minutes of it: it's the part that loses most when skipped, because the schedule depends on it.
+
+**Angela Yu's *Succeed in the Age of AI*,** if you buy it: Episode 2, on learning faster, goes well with this lesson. Where it differs from HAMWE's rules, HAMWE's rules win, and note the difference in your pilot log.
+
+**Try it.**
+
+1. Look at next week in HAMWE (Path, or the calendar). Write which days your rungs fall on, which Saturday and Sunday items are due, and the first thing you'd drop if Wednesday is lost.
+
+<details><summary>Answer to 1</summary>
+
+Your own week, so no single answer. Check two things: Today's practice is on every day you study, even the short ones; and what you'd drop first is reading, not reviews.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+**What makes learning stick**
+
+| | |
+|---|---|
+| retrieval | pull it from memory: predict, end check, cards, Do it cold |
+| spacing | spread it over days; the first gap is three days |
+| trying first | guess before you're shown, then get the answer |
+| the illusion of knowing | re-reading feels like learning and isn't |
+
+**In HAMWE**
+
+| | |
+|---|---|
+| Familiar | parts done, end check passed |
+| Proficient | Break it done, reviews mostly Good |
+| Mastered | Do it cold, explain-back, reviews at three weeks, stage check |
+| needed help | answer opened first, "I didn't", or AI in a Try it or check |
+| comeback | that part, cold, three days later; retires after two clean runs |
+
+**AI**
+
+| | |
+|---|---|
+| Mode 0 · 1 | none · explains: lessons |
+| Mode 2 · 3 | writes code · builds pieces: products, with you owning review and tests |
+| never handed over | money and access |
+
+**Cards and explain-backs**
+
+| | |
+|---|---|
+| a good card | one idea, a reason or a prediction, your words, the same day |
+| Again · Hard · Good · Easy | rate honestly; ten new a day, every due one |
+| explain-back | for, how, wrong, check: two minutes, no notes |
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"Why does HAMWE make me predict, wait three days, and review cards, when reading the lesson again feels faster?"* Then note in your pilot log where you stalled.
+
+### Self-check quiz C00.Q90
+
+1. Why does recall beat re-reading, and why does re-reading feel better?
+2. Why does the first comeback come after three days?
+3. What does predicting do for you, even when the prediction is wrong?
+4. Which steps of a lesson are for diagnosing, and why do they need their own steps?
+5. What does Proficient need, beyond Familiar?
+6. Name the three ways a Try it is marked needed help.
+7. What happens to a comeback after two clean cold runs?
+8. In which mode is an end check done, and what happens if you use AI in it?
+9. What must you own when an agent builds a feature from your spec (Mode 3)?
+10. Name three kinds of work that are never fully handed to AI.
+11. Rewrite this card: "Explain variables."
+12. What are the four questions an explain-back is scored on?
+
+**Done when:** every part is read; the cards from part 5 are made; the explain-back is done; Q90 ≥ 80%.
+
+**Then, outside:** *Succeed in the Age of AI*, Episode 2, if you buy the course. It's optional.
+
+---
+
 ## Answer key
 
 <details><summary><b>C00.Q00</b></summary>
@@ -2052,4 +3018,36 @@ Use these only for a part that **needed help**, three days later, cold.
 10. Your own shell does the `>` before `sudo` runs, and you can't write in `/etc`. Use `echo hi | sudo tee /etc/x`.
 11. The folder belongs to root, because root made it, and its `rwxr-xr-x` gives others no `w`. Fix: `sudo chown you:you` on the folder (and keep `sudo` out of your home folder).
 12. Your session's groups were read when you logged in; the change is only in `/etc/group` so far (`groups you` shows it). Log out and back in, or `newgrp docker` in that terminal.
+</details>
+
+<details><summary><b>C00.Q04</b></summary>
+
+1. With spaces, the shell reads `name` as a command, with `=` and `Wanjiku` as its arguments, and there's no command called `name`. Write `name=Wanjiku`, with no spaces.
+2. `Umoja`, then `$chama`: single quotes keep `$` as typed.
+3. An empty line: it asks for a variable called `chamas`, which doesn't exist. `echo "${chama}s"`.
+4. A plain variable exists only in this shell. An environment variable (one that's exported) is copied to every program the shell starts, including scripts.
+5. It wasn't exported, and the script runs in a new bash that gets only the environment. `export` it, then run the script again.
+6. A list of folders, joined by `:`, where the shell looks for a command's file. Left to right; the first file found wins.
+7. `try.sh` has no `/`, so the shell searches the folders in `PATH`, and its folder isn't one of them. `./try.sh` names the file itself, so there's no search.
+8. `cd` is built into bash, so there's no file, and `which` only finds files. `type cd` says `cd is a shell builtin`.
+9. `export PATH="$HOME/tools:$PATH"`
+10. A terminal reads `~/.bashrc` once, when it starts, so this one read it before the change. `source ~/.bashrc`, `exec bash`, or a new terminal (any two).
+11. `PATH` now holds only `~/tools`, so no program in `/usr/bin` can be found; builtins like `cd` still work. `export PATH=/usr/bin:/bin:$PATH`, or close the terminal and open a new one, since the change was never saved.
+12. `which -a name` (or `type -a name`): every copy on `PATH`, in the order they're found. The first one runs; check it's the one you expect.
+</details>
+
+<details><summary><b>C00.Q90</b></summary>
+
+1. Recall makes you rebuild the memory, which strengthens it; re-reading only makes the page familiar, and familiar feels like knowing. That feeling is the illusion of knowing.
+2. Memory fades fastest in the first days after learning, and a recall just as it starts to fade does the most good. Later comebacks and cards go further apart.
+3. It shows exactly what you hadn't understood yet, and the answer sticks better after you've had a go, even a wrong one.
+4. Break it and the stage check. Recognising a fault from what the computer says is a different skill from doing the task, and you only learn it by meeting the faults.
+5. Break it, with every fault caused and fixed, and reviews mostly Good.
+6. Opening the answer before writing one; marking the check "I didn't"; using AI in a Try it, Break it, Do it cold or the end check.
+7. It retires: it stops coming back.
+8. Mode 0. Using AI is recorded and counts as needed help.
+9. The spec, the review, the tests, security and the deploy, plus an explain-back of what ships.
+10. Any three of: ledger posting and balances; reconciliation rules; sign-in and permissions (who may see what); secrets and payment credentials; data protection; migrations and restores of real data.
+11. For example: *"After `chama=Umoja`, why does a script print nothing for `$chama`?"* One idea, a reason, one answer. "Explain variables" has no single answer, so it can't be checked.
+12. What it's for; how it works; how it goes wrong; how you'd check it.
 </details>
