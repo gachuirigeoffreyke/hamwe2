@@ -1,0 +1,1401 @@
+# FSE-C02 · Python from zero
+
+**Full-Stack Development & Engineering Playbook · Software track · Stage 1**
+
+| Field | Value |
+|---|---|
+| Version / date | 0.1 · 10 Dec 2026 (batch 1, built into HAMWE 2 0.11) |
+| Replaces | C02.M01–M03 (the old Python refresh). They stay in the Library as reference |
+| Prerequisites | Lesson zero. No Python before |
+| Hour budget | P01 2.5 h · P02 2.5 h (P03–P09 and Project 1 arrive in later batches) |
+| AI | Explains only. See lesson zero, part 4 |
+
+## 0. About this volume
+
+### 0.1 Why this volume exists
+
+The old Python module was a refresh for someone who already programmed. This volume starts from nothing and climbs in rungs, one idea each, like *Workbench from zero*. The two volumes alternate: a Python rung, then a workbench rung.
+
+Python runs inside HAMWE for now. Each Try it has a code box with a **Run** button, so there is nothing to install and nothing to break. In R08 the same programs move onto your laptop.
+
+### 0.2 The rungs
+
+| Rung | The one idea | Planned for | Then, outside (on the Saturday shown) |
+|---|---|---|---|
+| P01 | Values and names: `print`, numbers, text, variables, f-strings, `input` | Thu 10 Dec | *100 Days of Code*, Days 1–2 · Sat 12 Dec |
+| P02 | Decisions: comparisons, `if` / `elif` / `else`, `and` / `or` | Tue 15 Dec | *100 Days of Code*, Days 3–5 · Sat 19 Dec (with P03) |
+| P03 | Lists and loops | Thu 17 Dec | (with P02's Saturday) |
+| P04 | Functions | Tue 22 Dec | Days 6–8 · Sat 26 Dec; Days 10 and 12 · Sat 9 Jan |
+| P05 | Dictionaries, sets, tuples | Thu 24 Dec | Day 9 · Sat 9 Jan; Day 11 · Sat 23 Jan |
+| P06 | Files and errors | Tue 29 Dec | Day 13 · Sat 23 Jan; Day 24 · Sat 13 Feb |
+| P07 | Modules and the standard library | Thu 31 Dec | Day 14 · Sat 6 Feb |
+| P08 | Testing with pytest | Wed 6 Jan | — |
+| P09 | Text and data: CSV, dates, `Decimal`, a first regex | Fri 8 Jan | Days 25–26 · Sat 20 Feb |
+| PR1 | Project 1: a contributions ledger, built alone | Wed 13 – Fri 15 Jan | — |
+
+The dates assume about 2.5 hours a day on weekdays for rungs, and one Saturday sitting of about 3 hours for outside practice. They move if you go faster or slower; the order doesn't. Outside practice runs a few weeks behind the rungs on purpose: doing a course's exercises after a gap is retrieval, which is what makes it stick. HAMWE shows each Saturday's outside practice as its own plan item with that date.
+
+**About *100 Days of Code*.** Do every exercise without AI, after the rung that teaches its idea, never before. If a day uses something no rung has taught yet, skip that part and note it.
+
+---
+
+## [C02.P01] Values and names: your first Python
+
+**Time:** about 2.5 h over two or three sittings. **AI:** explains only (lesson zero, part 4).
+**You need:** nothing to install. The first Run downloads Python into HAMWE (about 13 MB), then it works offline.
+**Practice:** HAMWE's Python, inside each Try it. Your laptop's Python comes in R08.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Run** a short program and say what each line printed, and why.
+2. **Calculate** with whole numbers and decimals using `+ - * / // % **`, and say why Python gives `500.0` instead of `500`.
+3. **Store** values under names (variables), change them, and follow a program that does.
+4. **Build** a line of text with an f-string, including money with two decimals and a thousands comma.
+5. **Ask** the user for a value with `input()`, and turn their answer into a number.
+6. **Diagnose** the five errors you'll meet most from the last line of the message: `NameError`, `SyntaxError`, `TypeError`, `ValueError`, `EOFError`.
+
+### Why this lesson (5 min)
+
+Every program is values with names, and rules that change them. A chama's records, the contributions page in Chama the app, a beam's load in `strlib`: underneath, each one is numbers and text, stored under names, combined and printed. This lesson is those pieces, one at a time. P02 adds decisions, P03 adds lists and loops, and by P09 you can write Project 1, a contributions ledger.
+
+How the Python Try its work: each one has a code box with a **Run** button. Read the code, write your prediction, then run it. The code is yours to change. Nothing you type can harm anything.
+
+### Part 1 · A program, and `print` (15 min)
+
+**The idea.** A **program** is a list of instructions. Python reads it from the top, one line at a time, and does each one in turn.
+
+`print(...)` shows whatever is inside its brackets. Text goes in quotes: `"Habari"`. Numbers don't: `12`. The quotes tell Python "this is text; take it exactly as written".
+
+Put several things inside `print`, separated by commas, and it prints them on one line with a space between each.
+
+A line that starts with `#` is a **comment**: a note for people reading the code. Python skips it.
+
+**Worked example.**
+
+```python
+# my first program
+print("Habari")
+print(12)
+print("Members:", 12)
+print()
+print("Done")
+```
+
+It prints:
+
+```
+Habari
+12
+Members: 12
+
+Done
+```
+
+- The comment printed nothing.
+- `"Members:", 12` came out with one space between, which `print` added.
+- `print()` with nothing inside printed an empty line.
+
+**Try it.** Predict each output, then run it.
+
+1. What does this print? Count the lines before you run it.
+```python
+print("Chama")
+print("Meeting", "on", "Saturday")
+print(3)
+```
+2. Write a program that prints your own name on the first line and the number of days in a week on the second.
+
+<details><summary>Answer to 1</summary>
+
+```
+Chama
+Meeting on Saturday
+3
+```
+
+Three lines: each `print` makes one line, and each comma became a single space.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+print("Gashu")
+print(7)
+```
+
+`7` has no quotes because it's a number. `print("7")` prints the same thing, but as text: part 3 shows where that difference starts to matter.
+</details>
+
+### Part 2 · Numbers and arithmetic (20 min)
+
+**The idea.** Python has two kinds of number:
+
+- **int**, a whole number: `12`, `500`, `-3`
+- **float**, a number with a decimal point: `2.5`, `0.1`, `500.0`
+
+| Operator | Does | Example | Gives |
+|---|---|---|---|
+| `+` | add | `500 + 300` | `800` |
+| `-` | subtract | `500 - 300` | `200` |
+| `*` | multiply | `12 * 500` | `6000` |
+| `/` | divide (always gives a float) | `6000 / 12` | `500.0` |
+| `//` | divide, and drop what's left over | `7 // 2` | `3` |
+| `%` | what's left over (the remainder) | `7 % 2` | `1` |
+| `**` | to the power of | `2 ** 10` | `1024` |
+
+The order is the one from school maths: brackets first, then `**`, then `* / // %`, then `+ -`.
+
+One warning: floats are very close, not exact. `0.1 + 0.2` prints `0.30000000000000004`. For a beam's load that's fine. For money it isn't, so money gets its own exact type in P09 (`Decimal`).
+
+**Worked example.** A chama of 12 members; each pays 500 a month.
+
+```python
+print(12 * 500)
+print(12 * 500 * 12)
+print(6000 / 12)
+print(6000 // 7)
+print(6000 % 7)
+print((500 + 300) * 2)
+print(500 + 300 * 2)
+```
+
+```
+6000
+72000
+500.0
+857
+1
+1600
+1100
+```
+
+1. The month's total, then the year's.
+2. `6000 / 12` gave `500.0`, not `500`: `/` always gives a float, even when it divides exactly.
+3. Sharing 6000 among 7: each gets 857 (`//`) and 1 shilling is left over (`%`).
+4. The last two lines differ only by the brackets: with them, the adding happens first.
+
+**Try it.**
+
+1. Predict all four lines, then run it.
+```python
+print(10 / 4)
+print(10 // 4)
+print(10 % 4)
+print(2 ** 3 + 1)
+```
+2. A loan of 15000 is repaid in 4 equal monthly amounts. Write a program that prints each amount on the first line; on the second, how many whole weeks there are in 100 days; on the third, how many days are left over.
+
+<details><summary>Answer to 1</summary>
+
+```
+2.5
+2
+2
+9
+```
+
+`10 // 4` is 2 because 4 fits into 10 twice; `10 % 4` is the 2 left over. `2 ** 3 + 1` is 8 + 1: the power is done before the adding.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+Each amount is the loan divided by 4.
+</details>
+
+<details><summary>Hint 2 for 2</summary>
+
+Whole weeks: `100 // 7`. Days left over: `100 % 7`.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+print(15000 / 4)
+print(100 // 7)
+print(100 % 7)
+```
+
+```
+3750.0
+14
+2
+```
+</details>
+
+### Part 3 · Text: strings (15 min)
+
+**The idea.** Python calls text a **string** (`str`): characters between quotes. Single quotes and double quotes both work: `'Chama'` and `"Chama"` are the same string.
+
+| | Does | Example | Gives |
+|---|---|---|---|
+| `+` | joins two strings | `"Chama" + "App"` | `ChamaApp` |
+| `*` | repeats a string | `"-" * 5` | `-----` |
+| `len(...)` | counts the characters, spaces too | `len("KSh 500")` | `7` |
+
+A number in quotes is text, not a number. `"500" + "500"` joins two strings and gives `500500`. `500 + 500` adds two numbers and gives `1000`. This one difference is behind a whole family of bugs.
+
+**Worked example.**
+
+```python
+print("Chama" + " " + "App")
+print("-" * 20)
+print(len("Wanjiku"))
+print(len("KSh 500"))
+print("500" + "500")
+print(500 + 500)
+```
+
+```
+Chama App
+--------------------
+7
+7
+500500
+1000
+```
+
+`+` doesn't add a space by itself (unlike the commas in `print`), so the first line joins a `" "` in the middle.
+
+**Try it.**
+
+1. Predict all four lines, then run it.
+```python
+print("ha" * 3)
+print("5" + "5")
+print(5 + 5)
+print(len("Habari yako"))
+```
+2. Print a line of 30 `=` signs, then your name, then another line of 30 `=` signs. Use `*`; don't type 30 signs.
+
+<details><summary>Answer to 1</summary>
+
+```
+hahaha
+55
+10
+11
+```
+
+`len("Habari yako")` is 11: six letters, a space, four letters.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+print("=" * 30)
+print("Gashu")
+print("=" * 30)
+```
+</details>
+
+### Part 4 · Names: variables (20 min)
+
+**The idea.** A **variable** is a name for a value. `members = 12` stores 12 under the name `members`. From then on, you can write `members` anywhere you would write 12.
+
+Read `=` as "now stands for", not "equals". `total = total + 500` means: work out `total + 500` first, then make `total` stand for the answer. The right-hand side always goes first.
+
+Naming rules:
+
+- letters, digits and `_`, but not starting with a digit
+- capitals matter: `Total` and `total` are two different names
+- Python's style is lowercase words joined by `_`: `monthly_amount`
+
+`type(x)` tells you what kind of value a name holds: `int`, `float` or `str`.
+
+**Worked example.**
+
+```python
+members = 12
+monthly = 500
+total = members * monthly
+print(total)
+monthly = 600
+print(total)
+total = members * monthly
+print(total)
+print(type(members), type(6000 / 12), type("500"))
+```
+
+```
+6000
+6000
+7200
+<class 'int'> <class 'float'> <class 'str'>
+```
+
+The second `print` still shows 6000. `total` was worked out when line 3 ran; changing `monthly` afterwards doesn't redo it. You have to work it out again (line 7). A program isn't a spreadsheet: nothing updates by itself.
+
+**Try it.**
+
+1. Predict the three numbers, then run it.
+```python
+balance = 1000
+balance = balance + 500
+print(balance)
+balance = balance - 200
+print(balance)
+balance = balance * 2
+print(balance)
+```
+2. Write a program with `loan = 15000` and `months = 4`. Store the monthly repayment under the name `repayment` and print it. Then change `months` to 6 and print the repayment again, correctly.
+
+<details><summary>Answer to 1</summary>
+
+```
+1500
+1300
+2600
+```
+
+Each line changes `balance`, and the next line starts from the new value.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+`repayment = loan / months`
+</details>
+
+<details><summary>Hint 2 for 2</summary>
+
+After you change `months`, the old `repayment` doesn't change by itself. You need the same line again before you print.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+loan = 15000
+months = 4
+repayment = loan / months
+print(repayment)
+months = 6
+repayment = loan / months
+print(repayment)
+```
+
+```
+3750.0
+2500.0
+```
+</details>
+
+### Part 5 · Building lines with f-strings (15 min)
+
+**The idea.** An **f-string** is a string with `f` before the opening quote. Anything inside `{curly brackets}` is worked out, and the answer is put into the text: `f"Members: {members}"`.
+
+After a colon inside the brackets, you can say how a number should look:
+
+| Write | Means | `3750.0` shows as | `72000` shows as |
+|---|---|---|---|
+| `{x:.2f}` | two decimals | `3750.00` | `72000.00` |
+| `{x:,}` | a comma between thousands | `3,750.0` | `72,000` |
+| `{x:,.2f}` | both | `3,750.00` | `72,000.00` |
+| `{x:.0f}` | no decimals (rounded) | `3750` | `72000` |
+
+Forget the `f`, and the brackets print exactly as typed.
+
+**Worked example.**
+
+```python
+name = "Wanjiku"
+paid = 1500
+due = 2000
+print(f"{name} has paid KSh {paid:,}.")
+print(f"Still owed: KSh {due - paid:,.2f}")
+print(f"{name} has paid {paid / due * 100:.0f}% of her dues.")
+print("Paid: {paid}")
+```
+
+```
+Wanjiku has paid KSh 1,500.
+Still owed: KSh 500.00
+Wanjiku has paid 75% of her dues.
+Paid: {paid}
+```
+
+The brackets can hold a whole calculation (`{due - paid}`). The last line had no `f`, so `{paid}` came out as plain text.
+
+**Try it.**
+
+1. Predict both lines, then run it.
+```python
+total = 72000
+members = 12
+print(f"Total: KSh {total:,}")
+print(f"Each: KSh {total / members:,.2f}")
+```
+2. With `item = "bags of cement"`, `count = 40` and `price = 850`, print exactly `40 bags of cement cost KSh 34,000.00`, using one f-string.
+
+<details><summary>Answer to 1</summary>
+
+```
+Total: KSh 72,000
+Each: KSh 6,000.00
+```
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+Three things go in brackets: the count, the item, and the cost, which is a calculation.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+item = "bags of cement"
+count = 40
+price = 850
+print(f"{count} {item} cost KSh {count * price:,.2f}")
+```
+</details>
+
+### Part 6 · Asking the user: `input` (20 min)
+
+**The idea.** `input("question ")` shows the question, waits for the person to type an answer and press Enter, and hands back what they typed. Keep it under a name: `name = input("Your name? ")`.
+
+What `input` hands back is **always text**, even when the person typed digits. To use it as a number, convert it:
+
+- `int(...)` for whole numbers: `amount = int(input("Amount? "))`
+- `float(...)` for decimals: `length = float(input("Length (m)? "))`
+
+**In HAMWE:** when the code uses `input`, a box appears under it, labelled *Input lines*. Type the answers there, one per line, **before** you press Run. HAMWE hands them over in order and shows each one after its question, as a terminal would. On your laptop (R08), the program stops and waits for you to type.
+
+**Worked example.** With `Akinyi` and `500` in the input box:
+
+```python
+name = input("Member name? ")
+amount = int(input("Amount paid? "))
+print(f"{name} paid KSh {amount:,}. A year at that rate is KSh {amount * 12:,}.")
+```
+
+```
+Member name? Akinyi
+Amount paid? 500
+Akinyi paid KSh 500. A year at that rate is KSh 6,000.
+```
+
+Without `int(...)`, `amount * 12` would repeat the text `500` twelve times. Break it shows that.
+
+**Try it.**
+
+1. Put `3` in the input box. Predict all three lines, then run it.
+```python
+n = input("How many? ")
+print(n * 3)
+print(int(n) * 3)
+```
+2. Write a program that asks for a beam's length in metres and the load on it in kN per metre, both possibly with decimals, and prints the total load. With `2.5` and `15` in the input box, the last line should be `Total load: 37.5 kN`.
+
+<details><summary>Answer to 1</summary>
+
+```
+How many? 3
+333
+9
+```
+
+`n` is the text `"3"`, so `n * 3` repeats it. `int(n)` is the number 3, so `int(n) * 3` multiplies.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+Both answers can have decimals, so wrap each `input(...)` in `float(...)`.
+</details>
+
+<details><summary>Hint 2 for 2</summary>
+
+The total load is the length times the load per metre. Put that calculation inside the brackets of an f-string.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+length = float(input("Length (m)? "))
+w = float(input("Load (kN/m)? "))
+print(f"Total load: {length * w} kN")
+```
+
+```
+Length (m)? 2.5
+Load (kN/m)? 15
+Total load: 37.5 kN
+```
+</details>
+
+### Break it (25 min)
+
+Each fault below comes with its own code box, already filled in with the broken program. Run it, then write three lines in the box under it:
+
+- what Python said
+- why
+- the fix
+
+Fix the code and run it again, then open the check.
+
+**How to read a Python error.** Read the **last line first**: it names the kind of error and says what's wrong. Then look up: `line 1` says which line, and the `^^^^` marks point at the spot.
+
+```
+Traceback (most recent call last):
+  File "main.py", line 1, in <module>
+    pritn("Habari")
+    ^^^^^
+NameError: name 'pritn' is not defined. Did you mean: 'print'?
+```
+
+1. A typo in a name.
+```python
+pritn("Habari")
+```
+
+<details><summary>Check 1</summary>
+
+`NameError: name 'pritn' is not defined. Did you mean: 'print'?` A `NameError` means Python doesn't know the name you used: usually a typo, or a variable you haven't created yet. Fix: `print("Habari")`.
+</details>
+
+2. A string with no closing quote.
+```python
+print("Habari)
+```
+
+<details><summary>Check 2</summary>
+
+`SyntaxError: unterminated string literal (detected at line 1)`. A `SyntaxError` means Python couldn't even read the line, so nothing ran at all. "Unterminated string literal" is its way of saying a string was opened and never closed. Fix: `print("Habari")`.
+</details>
+
+3. Joining text and a number.
+```python
+print("Total: " + 500)
+```
+
+<details><summary>Check 3</summary>
+
+`TypeError: can only concatenate str (not "int") to str`. A `TypeError` means the right operation on the wrong kind of value: `+` can join two strings or add two numbers, but not one of each. Fix: `print(f"Total: {500}")`, or `print("Total:", 500)`.
+</details>
+
+4. A capital letter.
+```python
+total = 6000
+print(Total)
+```
+
+<details><summary>Check 4</summary>
+
+`NameError: name 'Total' is not defined. Did you mean: 'total'?` Capitals matter in names, as they did in the shell. Fix: `print(total)`.
+</details>
+
+5. Text that isn't a number.
+```python
+amount = int("five hundred")
+```
+
+<details><summary>Check 5</summary>
+
+`ValueError: invalid literal for int() with base 10: 'five hundred'`. A `ValueError` means the right kind of value with the wrong contents: `int` takes text, but only text made of digits. The same error comes when someone types `500.50` for an `int(input(...))`. Fix: use digits, or `float(...)` when decimals are allowed.
+</details>
+
+6. The silent one. Put `500` in the input box.
+```python
+amount = input("Amount? ")
+print(amount * 2)
+```
+
+<details><summary>Check 6</summary>
+
+No error, which makes it the dangerous kind: it prints `500500`. `input` always gives text, and text times 2 repeats it. Fix: `amount = int(input("Amount? "))`, which prints `1000`.
+</details>
+
+7. A name that starts with a digit.
+```python
+2members = 5
+```
+
+<details><summary>Check 7</summary>
+
+`SyntaxError: invalid decimal literal`. Python saw the `2`, expected a number, and found letters after it. Names can't start with a digit. Fix: `members2 = 5` or `two_members = 5`.
+</details>
+
+8. A bracket that never closes.
+```python
+print("Habari"
+```
+
+<details><summary>Check 8</summary>
+
+`SyntaxError: '(' was never closed`. Every `(` needs its `)`. In a long line, count them. Fix: `print("Habari")`.
+</details>
+
+9. The second silent one.
+```python
+total = 72000
+print("Total: {total}")
+```
+
+<details><summary>Check 9</summary>
+
+It prints `Total: {total}`. The `f` is missing, so the brackets are just text. Fix: `print(f"Total: {total}")`.
+</details>
+
+10. Put only `Akinyi` in the input box (one line).
+```python
+name = input("Name? ")
+amount = int(input("Amount? "))
+```
+
+<details><summary>Check 10</summary>
+
+`EOFError: EOF when reading a line`. EOF means "end of file": the program asked for a second answer, and there was none to read. HAMWE adds a line saying so. Fix: one line in the input box for every `input` the program will reach.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+**Values**
+
+| | |
+|---|---|
+| `12` · `2.5` · `"12"` | an int · a float · a string (text) |
+| `+ - * /` | add, subtract, multiply, divide (`/` always gives a float) |
+| `//` · `%` · `**` | whole times it fits · what's left over · to the power of |
+| `"a" + "b"` · `"-" * 5` · `len(s)` | join · repeat · count characters |
+
+**Names**
+
+| | |
+|---|---|
+| `total = 6000` | `total` now stands for 6000 |
+| `total = total + 500` | work out the right side first, then store it |
+| `type(x)` | `int`, `float` or `str` |
+
+**Putting it together**
+
+| | |
+|---|---|
+| `print(a, b)` | prints both, with a space between |
+| `f"KSh {x:,.2f}"` | a value inside text, with a comma and two decimals |
+| `int(input("Q? "))` | ask, then turn the text answer into a whole number |
+
+**Three habits**
+
+1. Predict, then run.
+2. `input` gives text. Convert before you calculate.
+3. Read an error from the last line up: what kind, what's wrong, which line.
+
+### Do it cold (10 min)
+
+Start the clock first. No notes, no AI, no scrolling back. An empty code box opens when the clock starts.
+
+1. Ask for a member's name.
+2. Ask how much they paid this month, as a whole number of shillings.
+3. Print `Akinyi paid KSh 500. A year at that rate is KSh 6,000.` (with their name and numbers), using one f-string with thousands commas.
+4. The monthly target is 1000. Work out what's still owed, store it under a name, and print `Still to pay this month: KSh 500`.
+5. Run it with `Akinyi` and `500` in the input box, then with `Otieno` and `1200`.
+
+<details><summary>One way to write it</summary>
+
+```python
+name = input("Member name? ")
+paid = int(input("Paid this month? "))
+print(f"{name} paid KSh {paid:,}. A year at that rate is KSh {paid * 12:,}.")
+owed = 1000 - paid
+print(f"Still to pay this month: KSh {owed:,}")
+```
+
+With `Otieno` and `1200`, the last line says `Still to pay this month: KSh -200`. A negative amount owed is nonsense: the program should say he paid 200 extra. Telling those two cases apart needs a decision, which is P02.
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**. Try again in three days with a different calculation of your own.
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"How does a program keep a number, and why can `input` give you `500500` instead of `1000`?"* Then note in your pilot log where you stalled.
+
+### Comeback variants
+
+Use these only for a part that **needed help**, three days later, cold.
+
+- **Part 1.** Write a program that prints `Chama`, an empty line, then `12 members` using `print` with a comma between `12` and `"members"`. Predict it first.
+- **Part 2.** 25000 shillings shared among 8 members: print each share with `/`, then the whole shillings each gets with `//`, then what's left over with `%`.
+- **Part 3.** Predict `print("12" + "3")`, `print(12 + 3)` and `print(len("Chama App"))`, then check.
+- **Part 4.** Start with `savings = 2000`. Add 750, take away 300, then double it, printing after each step. Predict the three numbers first.
+- **Part 5.** With `price = 1234.5`, print `Price: KSh 1,234.50` using one f-string.
+- **Part 6.** Ask for two whole numbers and print their sum. Run it with `7` and `8` in the input box; it should print `15`, not `78`.
+
+### Self-check quiz C02.Q01
+
+1. What does `print("Members:", 12)` print?
+2. What is the difference between `7`, `7.0` and `"7"`?
+3. What do `17 // 5` and `17 % 5` give?
+4. Why does `print(6000 / 12)` show `500.0` and not `500`?
+5. What does `print("50" + "50")` print, and what does `print(50 + 50)` print?
+6. After `x = 10`, then `x = x * 3`, then `x = x - 5`, what is `x`?
+7. `rate = 5`, then `total = rate * 10`, then `rate = 8`. What is `total` now, and why?
+8. Which of these are valid variable names: `amount2`, `2amount`, `my_amount`, `my-amount`?
+9. Write an f-string that shows `amount = 1500` as `KSh 1,500.00`.
+10. `n = input("How many? ")`, and the user types `4`. What does `print(n * 2)` print, and how do you make it print `8`?
+11. Which kind of error does each of these give: `print(Totl)`, `print("hi)`, `int("abc")`?
+12. In an error message, which line do you read first, and what does it tell you?
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; Q01 ≥ 80%.
+
+**Then, outside, on Sat 12 Dec:** *100 Days of Code*, Days 1–2 (the band name generator and the tip calculator), without AI. In HAMWE it's the plan item *100 Days of Code, Days 1–2*, under Outside practice. Day 2 rounds money with `round()`; `:.2f` from part 5 does the same job when printing.
+
+---
+
+## [C02.P02] Decisions: comparisons, `if`, `elif`, `else`
+
+**Time:** about 2.5 h over two or three sittings. **AI:** explains only (lesson zero, part 4).
+**You need:** P01.
+**Practice:** HAMWE's Python, inside each Try it.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Compare** two values with `== != < > <= >=` and say whether the answer is `True` or `False`.
+2. **Write** an `if` with its colon and indented block, and say which lines run.
+3. **Choose** between two or more paths with `else` and `elif`, in an order that gives the right answer.
+4. **Combine** conditions with `and`, `or` and `not`.
+5. **Decide** on what a user typed, after converting it, and without caring about capitals.
+6. **Diagnose** `IndentationError`, a `=` where `==` belongs, a missing colon, comparing text with a number, and the two silent ones: checks in the wrong order, and `x == 1 or 2`.
+
+### Why this lesson (5 min)
+
+P01's program told Otieno he still owed KSh -200. A program that can't decide can only do the same thing every time. Every rule in a chama is a decision: late fees, who may borrow, how much. So is every rule in Chama the app, and every design check in `strlib` (is the stress under the limit?). This lesson gives your programs their first choices.
+
+### Part 1 · True and False: comparisons (15 min)
+
+**The idea.** A **comparison** asks a question with a yes-or-no answer. Python's answers are `True` and `False` (capital T, capital F), a kind of value called a **bool**.
+
+| Write | Asks | Example | Gives |
+|---|---|---|---|
+| `==` | equal? | `500 == 500` | `True` |
+| `!=` | not equal? | `500 != 600` | `True` |
+| `<` · `>` | less than? · more than? | `300 > 500` | `False` |
+| `<=` · `>=` | at most? · at least? | `500 >= 500` | `True` |
+
+`==` (two signs) asks whether two things are equal. `=` (one sign) stores a value. Mixing them up is the most common slip in this lesson.
+
+Text can be compared too. Capitals matter: `"yes" == "Yes"` is `False`. And text is never equal to a number: `"500" == 500` is `False`.
+
+**Worked example.**
+
+```python
+paid = 500
+print(paid == 500)
+print(paid > 1000)
+print(paid != 0)
+print("Kamau" == "kamau")
+print("500" == 500)
+x = paid >= 500
+print(x, type(x))
+```
+
+```
+True
+False
+True
+False
+False
+True <class 'bool'>
+```
+
+The last two lines show that `True` is a value like any other: it can be stored under a name.
+
+**Try it.**
+
+1. Predict all five lines, then run it.
+```python
+savings = 3000
+print(savings > 3000)
+print(savings >= 3000)
+print(savings == "3000")
+print(savings * 2 == 6000)
+print("Akinyi" != "Akinyi ")
+```
+
+<details><summary>Answer to 1</summary>
+
+```
+False
+True
+False
+True
+True
+```
+
+The last one is `True` because `"Akinyi "` has a space at the end, so the two strings aren't equal. Stray spaces from typed input cause exactly this.
+</details>
+
+### Part 2 · `if`: doing something only sometimes (20 min)
+
+**The idea.** `if` runs a block of lines only when a condition is `True`:
+
+```
+if condition:
+    this line runs only when the condition is True
+    so does this one
+this line always runs
+```
+
+Three things make it work:
+
+- a **colon** at the end of the `if` line
+- the lines that belong to it are **indented** by 4 spaces (in the code box, Tab gives you 4)
+- the block ends where the indentation stops
+
+In Python, the indentation isn't decoration: it decides which lines belong to the `if`.
+
+**Worked example.** The chama's fine is 50 shillings for paying after the 5th.
+
+```python
+day = 9
+fine = 0
+if day > 5:
+    fine = 50
+    print("Paid late.")
+print(f"Fine: KSh {fine}")
+```
+
+```
+Paid late.
+Fine: KSh 50
+```
+
+Change `day = 9` to `day = 3` and run it: only `Fine: KSh 0` prints. The two indented lines were skipped; the last line runs either way.
+
+**Try it.**
+
+1. Predict what prints, then run it. Then change `balance` to `50` and predict again.
+```python
+balance = 250
+if balance < 100:
+    print("Low balance")
+    print("Top up soon")
+print("Balance:", balance)
+```
+2. Write a program that asks for the number of members present (a whole number), and prints `No quorum: the meeting can't vote.` when fewer than 7 are present. Whatever the number, it should end by printing `Present: 5` (with the real number).
+
+<details><summary>Answer to 1</summary>
+
+With 250, only `Balance: 250`. With 50:
+
+```
+Low balance
+Top up soon
+Balance: 50
+```
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+`int(input(...))` first, then an `if` with a colon, and the `print` for no quorum indented under it.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+present = int(input("Members present? "))
+if present < 7:
+    print("No quorum: the meeting can't vote.")
+print(f"Present: {present}")
+```
+</details>
+
+### Part 3 · `else` and `elif`: choosing between paths (20 min)
+
+**The idea.** `else:` gives the other path: its block runs when the `if` was `False`. Exactly one of the two blocks runs.
+
+`elif` (short for "else if") adds more paths between them. Python checks each condition from the top, runs the block of the **first** one that's `True`, and skips the rest. `else` catches everything that's left.
+
+```
+if first condition:
+    ...
+elif second condition:
+    ...
+else:
+    ...
+```
+
+Because the first `True` wins, **order matters**. When conditions overlap, put the strictest first.
+
+**Worked example.** The fine grows with lateness: nothing up to the 5th, 50 from the 6th to the 10th, 100 after that.
+
+```python
+day = 12
+if day <= 5:
+    fine = 0
+elif day <= 10:
+    fine = 50
+else:
+    fine = 100
+print(f"Day {day}: fine KSh {fine}")
+```
+
+```
+Day 12: fine KSh 100
+```
+
+Day 12 failed `day <= 5`, failed `day <= 10`, so `else` ran. For day 7, `day <= 10` is the first `True`, giving 50. For day 3, `day <= 5` comes first, so `day <= 10` (also true) is never checked.
+
+**Try it.**
+
+1. This program sorts members by how much they've saved. Predict what it prints for 4500, then for 12000, then run both.
+```python
+savings = 4500
+if savings >= 10000:
+    print("Gold")
+elif savings >= 5000:
+    print("Silver")
+elif savings >= 1000:
+    print("Bronze")
+else:
+    print("New")
+```
+2. Finish P01's program. Ask for the amount paid this month (whole shillings). The target is 1000. Print `Still to pay: KSh 300` when they paid less, `Paid in full.` when they paid exactly 1000, and `Paid KSh 200 extra.` when they paid more (with the real numbers).
+
+<details><summary>Answer to 1</summary>
+
+4500 prints `Bronze`. 12000 prints `Gold`: `savings >= 10000` is the first true condition, and the `Silver` and `Bronze` checks are never reached.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+Three paths: less than 1000, exactly 1000, more than 1000. That's `if`, `elif`, `else`.
+</details>
+
+<details><summary>Hint 2 for 2</summary>
+
+Inside the first path, what's owed is `1000 - paid`. Inside the last, the extra is `paid - 1000`.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+paid = int(input("Paid this month? "))
+if paid < 1000:
+    print(f"Still to pay: KSh {1000 - paid:,}")
+elif paid == 1000:
+    print("Paid in full.")
+else:
+    print(f"Paid KSh {paid - 1000:,} extra.")
+```
+
+With `700`: `Still to pay: KSh 300`. With `1200`: `Paid KSh 200 extra.`
+</details>
+
+### Part 4 · `and`, `or`, `not` (15 min)
+
+**The idea.** Join conditions into one:
+
+| Write | `True` when | Example |
+|---|---|---|
+| `a and b` | both are true | `months >= 6 and savings >= 3000` |
+| `a or b` | at least one is true | `day == 6 or day == 7` |
+| `not a` | `a` is false | `not paid_up` |
+
+Each side of `and` and `or` must be a whole comparison. `day == 6 or 7` doesn't mean "day is 6 or 7" (Break it shows what it does mean). Write `day == 6 or day == 7`.
+
+Python also reads a range the way maths writes it: `5 < day <= 10` means `day > 5 and day <= 10`.
+
+**Worked example.** To borrow, a member needs at least 6 months in the chama and at least 3000 saved. They may borrow up to three times their savings.
+
+```python
+months = 8
+savings = 2500
+if months >= 6 and savings >= 3000:
+    print(f"May borrow up to KSh {savings * 3:,}")
+else:
+    print("Not yet eligible.")
+print(months >= 6, savings >= 3000)
+```
+
+```
+Not yet eligible.
+True False
+```
+
+The last line shows why: the first condition is `True`, the second `False`, and `and` needs both.
+
+**Try it.**
+
+1. Predict each line, then run it.
+```python
+day = 7
+print(day == 6 or day == 7)
+print(day > 5 and day < 7)
+print(not day == 7)
+print(1 <= day <= 31)
+```
+2. Write a program that asks for a member's months in the chama and their savings (both whole numbers), and prints whether they may borrow, as in the worked example. Check it with `8` and `4000` (may borrow up to KSh 12,000), then `3` and `9000` (not yet).
+
+<details><summary>Answer to 1</summary>
+
+```
+True
+False
+False
+True
+```
+
+`day > 5 and day < 7` is `False` because 7 isn't less than 7.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+months = int(input("Months in the chama? "))
+savings = int(input("Savings? "))
+if months >= 6 and savings >= 3000:
+    print(f"May borrow up to KSh {savings * 3:,}")
+else:
+    print("Not yet eligible.")
+```
+</details>
+
+### Part 5 · Deciding on what someone typed (20 min)
+
+**The idea.** Two habits make decisions on `input` reliable.
+
+**Convert first.** `input` gives text. Compare text with text, or convert before comparing with a number: `int(input(...)) >= 18`, not `input(...) >= 18`.
+
+**Don't let capitals or stray spaces decide.** People type `yes`, `Yes`, `YES` and ` yes `. Two **methods** (actions a string can do, written after a dot) fix that:
+
+- `.strip()` gives the text without spaces at either end
+- `.lower()` gives it in small letters
+
+So `answer.strip().lower() == "yes"` is `True` for all four.
+
+An empty answer (they just pressed Enter) is the empty string, `""`.
+
+**Worked example.** With ` YES` in the input box (a space before it):
+
+```python
+answer = input("Record the payment? (yes/no) ")
+clean = answer.strip().lower()
+print(f"[{answer}] became [{clean}]")
+if clean == "yes":
+    print("Recorded.")
+elif clean == "":
+    print("No answer given.")
+else:
+    print("Not recorded.")
+```
+
+```
+Record the payment? (yes/no)  YES
+[ YES] became [yes]
+Recorded.
+```
+
+The square brackets in the f-string are only there to make the spaces visible.
+
+**Try it.**
+
+1. Put `Kamau` in the input box. Predict, then run. Then try `kamau ` (with a space at the end).
+```python
+name = input("Who chairs today? ")
+if name.strip().lower() == "kamau":
+    print("Kamau chairs.")
+else:
+    print(f"{name} chairs.")
+```
+2. Write a program that asks `Are you a member? (yes/no)`. For any form of yes, it asks `Savings? ` and prints `Welcome back. Savings: KSh 3,000` (with their number). For any form of no, it prints `Join at the next meeting.` For anything else, `Please answer yes or no.` Check it with `Yes` and `3000` (two lines in the box), then with `NO`, then with `maybe`.
+
+<details><summary>Answer to 1</summary>
+
+`Kamau chairs.` both times: `.strip().lower()` turned `"kamau "` into `"kamau"` before comparing.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+Clean the answer once, under a name, then use `if`, `elif` and `else` on it. The `Savings?` question goes inside the yes block, so it's only asked when it's needed.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```python
+answer = input("Are you a member? (yes/no) ").strip().lower()
+if answer == "yes":
+    savings = int(input("Savings? "))
+    print(f"Welcome back. Savings: KSh {savings:,}")
+elif answer == "no":
+    print("Join at the next meeting.")
+else:
+    print("Please answer yes or no.")
+```
+
+With `NO`, only one line is needed in the box: the program never reaches the second `input`.
+</details>
+
+### Break it (25 min)
+
+As in P01: run each one, write what Python said, why, and the fix, then fix it and open the check. Faults 4, 5, 8 and 9 make no error at all; for those, write what's wrong with the result.
+
+1. No indentation.
+```python
+day = 9
+if day > 5:
+print("Paid late.")
+```
+
+<details><summary>Check 1</summary>
+
+`IndentationError: expected an indented block after 'if' statement on line 2`. Python needs at least one indented line under an `if`. Fix: indent `print` by 4 spaces.
+</details>
+
+2. One `=` instead of two.
+```python
+paid = 500
+if paid = 500:
+    print("Paid in full.")
+```
+
+<details><summary>Check 2</summary>
+
+`SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?` A single `=` stores; it can't ask a question. Fix: `if paid == 500:`. (`:=` is something else, for much later.)
+</details>
+
+3. No colon.
+```python
+paid = 500
+if paid == 500
+    print("Paid in full.")
+```
+
+<details><summary>Check 3</summary>
+
+`SyntaxError: expected ':'`. Every `if`, `elif` and `else` line ends with a colon. Fix: `if paid == 500:`.
+</details>
+
+4. Checks in the wrong order. Predict the tier for 12000 first.
+```python
+savings = 12000
+if savings >= 1000:
+    print("Bronze")
+elif savings >= 5000:
+    print("Silver")
+elif savings >= 10000:
+    print("Gold")
+```
+
+<details><summary>Check 4</summary>
+
+It prints `Bronze`. No error, wrong answer. 12000 is at least 1000, so the first check is `True` and the others are never tried. Fix: strictest first, `>= 10000`, then `>= 5000`, then `>= 1000`.
+</details>
+
+5. Text against a number. Put `5` in the input box.
+```python
+answer = input("2 + 3 = ? ")
+if answer == 5:
+    print("Right")
+else:
+    print("Wrong")
+```
+
+<details><summary>Check 5</summary>
+
+It prints `Wrong` even for the right answer, because `"5" == 5` is `False`: text is never equal to a number. Fix: `if int(answer) == 5:`, or compare text with text, `if answer == "5":`.
+</details>
+
+6. Text against a number, with `>`. Put `600` in the input box.
+```python
+paid = input("Paid? ")
+if paid > 500:
+    print("Above the minimum.")
+```
+
+<details><summary>Check 6</summary>
+
+`TypeError: '>' not supported between instances of 'str' and 'int'`. `==` only says "not equal" (fault 5), but `>` refuses outright: Python won't guess how text compares with a number. Fix: `paid = int(input("Paid? "))`.
+</details>
+
+7. `else if`.
+```python
+day = 7
+if day <= 5:
+    fine = 0
+else if day <= 10:
+    fine = 50
+```
+
+<details><summary>Check 7</summary>
+
+`SyntaxError: expected ':'`. Other languages write `else if`; Python writes `elif`. Python read `else` and expected a colon straight after it. Fix: `elif day <= 10:`.
+</details>
+
+8. A line that lost its indentation. Predict what prints first.
+```python
+balance = 500
+if balance < 100:
+    print("Low balance")
+print("Top up soon")
+```
+
+<details><summary>Check 8</summary>
+
+It prints `Top up soon` though the balance is fine. That line isn't indented, so it isn't part of the `if`: it always runs. Fix: indent it.
+</details>
+
+9. `or` with a bare value. Predict first: is 3 a weekend day?
+```python
+day = 3
+if day == 6 or 7:
+    print("Weekend")
+```
+
+<details><summary>Check 9</summary>
+
+It prints `Weekend`. Python reads it as `(day == 6) or (7)`, and a non-zero number on its own counts as true, so the condition is always true. Fix: `if day == 6 or day == 7:`.
+</details>
+
+10. Capitals. Put `Yes` in the input box.
+```python
+answer = input("Continue? ")
+if answer == "yes":
+    print("Continuing.")
+else:
+    print("Stopped.")
+```
+
+<details><summary>Check 10</summary>
+
+It prints `Stopped.` because `"Yes" == "yes"` is `False`. Fix: `if answer.strip().lower() == "yes":`.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+**Questions with yes-or-no answers**
+
+| | |
+|---|---|
+| `== !=` | equal · not equal (two signs; one `=` stores) |
+| `< > <= >=` | less · more · at most · at least |
+| `True` · `False` | the two answers (a bool) |
+| `a and b` · `a or b` · `not a` | both · at least one · the opposite |
+| `1 <= day <= 31` | a range, as in maths |
+
+**Choosing**
+
+| | |
+|---|---|
+| `if x:` + indented lines | run them only when `x` is true |
+| `elif y:` | otherwise, if `y` is true |
+| `else:` | everything left |
+| first true wins | put the strictest check first |
+
+**Input**
+
+| | |
+|---|---|
+| `int(input(...))` | convert before comparing with a number |
+| `s.strip().lower()` | no stray spaces, no capitals |
+| `""` | the empty string: they just pressed Enter |
+
+**Three habits**
+
+1. A colon after the condition; 4 spaces in.
+2. When conditions overlap, strictest first.
+3. Each side of `and` / `or` is a whole comparison.
+
+### Do it cold (10 min)
+
+Start the clock first. No notes, no AI, no scrolling back.
+
+The chama fines late payers. Write a program that:
+
+1. Asks for the day of the month the member paid (a whole number).
+2. Prints `Invalid day.` if it isn't between 1 and 31, and nothing else.
+3. Otherwise works out the fine: none up to the 5th, 50 from the 6th to the 10th, 100 after the 10th.
+4. Then prints `Paid on day 8: fine KSh 50` (with the real numbers).
+5. Check it with `3`, `8`, `15` and `40`.
+
+<details><summary>One way to write it</summary>
+
+```python
+day = int(input("Day paid? "))
+if day < 1 or day > 31:
+    print("Invalid day.")
+else:
+    if day <= 5:
+        fine = 0
+    elif day <= 10:
+        fine = 50
+    else:
+        fine = 100
+    print(f"Paid on day {day}: fine KSh {fine}")
+```
+
+An `if` can sit inside another block; its own block is then indented twice (8 spaces). Writing the first test as `if not 1 <= day <= 31:` works too.
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**. Try again in three days with a rule of your own (a discount, a pass mark).
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"How does a program choose what to do, and why does the order of the checks matter?"* Then note in your pilot log where you stalled.
+
+### Comeback variants
+
+Use these only for a part that **needed help**, three days later, cold.
+
+- **Part 1.** Predict `print(10 >= 10)`, `print("A" == "a")` and `print(3 != 3.0)`, then check.
+- **Part 2.** Ask for a temperature. Print `Hot day` only when it's above 30, and always print `Reading done.`
+- **Part 3.** Grade a mark: 70 and above `A`, 60 and above `B`, 50 and above `C`, below 50 `Fail`. Check it with 85, 60, 49.
+- **Part 4.** A member may vote if they've attended at least 3 meetings **and** owe nothing, **or** if they're the chair. Write the condition with three named values and test it.
+- **Part 5.** Ask `Pay now? (y/n)`. Treat `Y`, ` y` and `y` as yes, and anything else as no.
+
+### Self-check quiz C02.Q02
+
+1. What is the difference between `=` and `==`?
+2. What do `5 > 5`, `5 >= 5` and `"5" == 5` give?
+3. Which lines run here when `x = 2`, and which when `x = 9`?
+   `if x > 5:` / `    print("big")` / `print("done")`
+4. In an `if` / `elif` / `else`, how many of the blocks run, and which one?
+5. Why can checking `>= 1000` before `>= 10000` give the wrong tier?
+6. Write a condition that is `True` when `day` is 6 or 7.
+7. What does `day == 6 or 7` actually test, and why is it always true?
+8. When is `months >= 6 and savings >= 3000` true?
+9. A user typed `Yes `. Write one comparison that treats it as `"yes"`.
+10. Why does `input("Age? ") > 18` give a `TypeError`, and how do you fix it?
+11. What does `IndentationError: expected an indented block` tell you?
+12. What does Python print for `print(type(3 > 2))`?
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; Q02 ≥ 80%.
+
+**Then, outside, on Sat 19 Dec:** *100 Days of Code*, Day 3 (Treasure Island: `if`, `elif`, `else`, nesting, `and` / `or`), together with Days 4–5 after P03. In HAMWE it's the plan item *100 Days of Code, Days 3–5*, under Outside practice. Do it without AI.
+
+---
+
+## Answer key
+
+<details><summary><b>C02.Q01</b></summary>
+
+1. `Members: 12`, with one space, which `print` adds between the things it's given.
+2. `7` is an int (a whole number), `7.0` is a float (a decimal), `"7"` is a string (text).
+3. `17 // 5` is `3` (5 fits three times) and `17 % 5` is `2` (what's left over).
+4. `/` always gives a float, even when it divides exactly.
+5. `5050` (two strings joined) and `100` (two numbers added).
+6. `25`: 10, then 30, then 25.
+7. Still `50`. `total` was worked out when that line ran; changing `rate` later doesn't redo it.
+8. `amount2` and `my_amount`. `2amount` starts with a digit; `my-amount` reads as `my` minus `amount`.
+9. `f"KSh {amount:,.2f}"`
+10. `44`, because `n` is the text `"4"`. Use `int(n) * 2` (or `n = int(input(...))`).
+11. `NameError`, `SyntaxError` (an unterminated string), `ValueError`.
+12. The last line: it names the kind of error and says what's wrong. Then the line number and the `^` marks show where.
+</details>
+
+<details><summary><b>C02.Q02</b></summary>
+
+1. `=` stores a value under a name; `==` asks whether two values are equal.
+2. `False`, `True`, `False` (text is never equal to a number).
+3. With `x = 2`: only `print("done")`. With `x = 9`: `print("big")`, then `print("done")`.
+4. Exactly one: the block of the first condition that's true, or `else` if none is.
+5. 12000 is also `>= 1000`, so that check is true first and the `>= 10000` check is never reached.
+6. `day == 6 or day == 7` (or `6 <= day <= 7`).
+7. It tests `(day == 6) or 7`. A non-zero number counts as true, so the `or` is always true.
+8. When both parts are true: at least 6 months **and** at least 3000 saved.
+9. `answer.strip().lower() == "yes"`
+10. `input` gives text, and Python won't compare text with a number using `>`. Use `int(input("Age? ")) > 18`.
+11. A line ending in a colon (`if`, `elif`, `else`) must be followed by at least one indented line, and there wasn't one.
+12. `<class 'bool'>`
+</details>
