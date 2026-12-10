@@ -4,10 +4,10 @@
 
 | Field | Value |
 |---|---|
-| Version / date | 0.1 · 10 Dec 2026 (built into HAMWE 2 0.12) |
+| Version / date | 0.2 · 10 Dec 2026 (batch 2: R04–R06, built into HAMWE 2 0.14) |
 | Replaces | STR-V01's modules M01–M10 and the week-one setup. V01 stays in Learn as a reference volume |
 | Prerequisites | None. Assumes school arithmetic and nothing else |
-| Hour budget | Lesson zero 0.5 h · R01 4 h · R02 5 h · R03 4 h (this batch) |
+| Hour budget | Lesson zero 0.5 h · R01 4 h · R02 5 h · R03 4 h · R04 4 h · R05 5 h · R06 4 h (R07 on arrive in later batches) |
 | AI | Explains only. See lesson zero, part 4, in Software's pilot volume |
 | Codes | None in Stage 1. Loads are given in each question; Stage 2 brings the Eurocodes, with BS alongside |
 
@@ -46,7 +46,9 @@ Two structures run through the whole stage: a **steel carport** and a **two-stor
 
 At about 2 hours each weekday, with 25 Dec and 1 Jan off. *Engineering Statics: Open and Interactive* (Baker and Haynes) is free online at engineeringstatics.org. Do its end-of-chapter exercises on the Sunday shown, a week or more after the rung, without AI. Skip the 3D sections; Stage 1 stays flat.
 
-### 0.3 This week (Mon 14 – Fri 18 Dec)
+### 0.3 The batches so far
+
+**Batch 1 (Mon 14 – Fri 18 Dec).**
 
 | Day | Do |
 |---|---|
@@ -56,9 +58,30 @@ At about 2 hours each weekday, with 25 Dec and 1 Jan off. *Engineering Statics: 
 | Thu | R02 parts 2–4 |
 | Fri | R02 part 5 to the end check · R03 why, part 1 |
 
+**Batch 2 (Mon 21 Dec – Mon 4 Jan).** Built into HAMWE 2 0.14. About 2 hours each weekday, with 25 Dec and 1 Jan off.
+
+| Day | Do |
+|---|---|
+| Mon 21 Dec | R03 parts 2–5 |
+| Tue 22 Dec | R03 Break it to the end check · R04 why, parts 1–2 |
+| Wed 23 Dec | R04 parts 3–5 |
+| Thu 24 Dec | R04 Break it to the end check · R05 why, part 1 |
+| Mon 28 Dec | R05 parts 2–4 |
+| Tue 29 Dec | R05 parts 5–6, Break it |
+| Wed 30 Dec | R05 summary to the end check · R06 why, part 1 |
+| Thu 31 Dec | R06 parts 2–4 |
+| Mon 4 Jan | R06 part 5 to the end check |
+
+Sundays: *Engineering Statics* ch. 4 on Sun 27 Dec; ch. 5.1–5.4 on Sun 3 Jan; ch. 5.6–5.7 and 7.8 on Sun 10 Jan, each with that week's field-log spot. R07 to R09 arrive in a later batch, before Mon 4 Jan.
+
 ### 0.4 How it works in HAMWE
 
 Each calculation Try it has three steps: **Estimate first** (a rough number, locked before you calculate), **Calculate** in the calc sheet, then **Check my answer**, which compares your sheet with the lesson's answer to within 2%. Keep a sheet in the calc book when it belongs to the carport or the house. The pilot log runs here too: one line at the foot of each part.
+
+From HAMWE 2 0.14, two more tools:
+
+- **The beam checker.** Lessons draw their beams. Under each drawing, **Open in the checker** opens it over the lesson. There you can switch between the beam, its free-body diagram and its loads' totals, change the supports and loads, and put in your own reactions: **Check mine** compares them, and if any differ it asks you to diagnose first, before **Show the checker's reactions**. It also says whether a beam is solvable, unstable or indeterminate (R05). **Keep as a model** files it in the calc book's Checker tab, numbered M-001 on.
+- **The project board**, the calc book's Projects tab. Each project's load path, level by level, from roof to footings. A member turns **Found** when you've kept its calcs from the lessons, and shows your numbers; the side panel lists its calcs, what it hands down, and what comes next.
 
 ### 0.5 Units and signs used throughout
 
@@ -1437,6 +1460,1588 @@ Out loud, two minutes, no notes: *"What is a moment, how do I find the lever arm
 
 ---
 
+## [S1.R04] Supports and free-body diagrams
+
+**Time:** about 4 h over two sittings. **AI:** explains only.
+**You need:** R01 to R03, HAMWE and a pencil.
+**Practice:** the calc sheet and the beam checker in HAMWE, then pencil and paper, or a diagram page in the notebook.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Name** the three supports, roller, pin and fixed, and say which forces and moments each one gives.
+2. **Count** a beam's unknown reactions from its supports.
+3. **Draw** a free-body diagram: the body cut free, every load on it, every reaction named, with a direction chosen.
+4. **Put** an angled load, a moment and a body's own weight on the diagram in the right place.
+5. **Cut** a piece of the carport or the house free, and say what it gets from its neighbours.
+
+### Why this lesson (5 min)
+
+R01 to R03 had forces in the air. A real structure stands on **supports**, and the supports push back. That push is what holds a purlin up, and it's what the purlin hands down to the truss below it.
+
+Before you can work out a single reaction (R05), you have to draw everything that pushes on the body. That drawing is the **free-body diagram**. Most mistakes in statics happen here, before any arithmetic: a force left out, or a support's moment forgotten. So this rung is mostly drawing, and the arithmetic waits for R05.
+
+From here on, lessons draw beams for you. Under each drawing, **Open in the checker** opens the same beam in the beam checker, where you can switch to its free-body diagram, change it, and later check your own reactions.
+
+### Part 1 · What a support does (15 min)
+
+**The idea.** A support stops a movement, and to stop it, it has to push or pull. That push or pull is a **reaction**. A support gives one reaction for each movement it stops.
+
+| Support | Drawn as | Stops | Gives | Real examples |
+|---|---|---|---|---|
+| **Roller** | a triangle on wheels | moving across the surface it rests on | **1 force**, at right angles to that surface | a beam resting on a wall; a purlin in a slotted cleat |
+| **Pin** | a triangle on the ground | moving in any direction; it can still turn | **2 forces**: one across, one along | a truss bolted to its column with one bolt |
+| **Fixed** | a hatched wall | moving and turning | **2 forces and a moment** | a balcony cast into the slab; a column cast into its footing |
+
+A real connection is never exactly one of the three. Choosing one is part of the engineering, and in Stage 1 the lesson tells you which to use. Two habits come with the choice:
+
+- A beam usually gets **one pin and one roller**. The roller lets it grow and shrink with heat without pushing its supports apart.
+- A **cantilever**, held at one end only, needs a fixed support. With a pin it would swing down.
+
+**Worked example.** The same 4.0 m beam, two ways:
+
+```beam
+title A pin at A and a roller at B
+span 4.0 m
+pin A at 0 m
+roller B at 4.0 m
+load 12 kN at 1.5 m
+```
+
+```beam
+title Fixed at A: a cantilever
+span 1.5 m
+fixed A at 0 m
+load 1.2 kN at 1.5 m
+```
+
+The first has three reactions: two at the pin A and one at the roller B. The second also has three, all at A: two forces and a moment.
+
+**Try it.** For each support, name the type and how many reactions it gives.
+
+1. A steel I-beam sitting on a concrete pad at one end, free to slide a little.
+2. A cantilever canopy bracket welded all round to a steel column.
+3. A truss end bolted to a column cap through one bolt.
+
+<details><summary>Answer to 1</summary>
+
+A roller: 1 reaction, straight up.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+Fixed: 3 reactions, two forces and a moment. The welds stop it moving and turning.
+</details>
+
+<details><summary>Answer to 3</summary>
+
+A pin: 2 reactions, across and along. One bolt stops it moving, but it could turn about the bolt.
+</details>
+
+### Part 2 · Counting the unknowns (10 min)
+
+**The idea.** Each reaction is an **unknown**: a force or moment you'll have to work out. Add up each support's reactions to get the beam's total.
+
+| Beam | Supports | Unknowns |
+|---|---|---|
+| Simply supported | pin + roller | 2 + 1 = **3** |
+| Cantilever | fixed | **3** |
+| Propped cantilever | fixed + roller | 3 + 1 = **4** |
+| On two rollers | roller + roller | 1 + 1 = **2** |
+
+A flat structure has exactly three equations to find them with (R05). So **three** is the number to look for. R05 shows what goes wrong with two (it moves) and with four (statics alone can't find them).
+
+**Worked example.** A beam fixed at A and resting on a roller at B: 3 + 1 = 4 unknowns: A<sub>x</sub>, A<sub>y</sub>, M<sub>A</sub> and B<sub>y</sub>.
+
+**Try it.** Count the unknowns, and name them.
+
+1. A pin at A, a pin at B.
+2. A roller at A, a pin at B.
+3. A pin at A only, in the middle of a beam, like a see-saw.
+
+<details><summary>Answer to 1</summary>
+
+4: A<sub>x</sub>, A<sub>y</sub>, B<sub>x</sub>, B<sub>y</sub>.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+3: A<sub>y</sub>, B<sub>x</sub>, B<sub>y</sub>. Which end has the pin doesn't matter.
+</details>
+
+<details><summary>Answer to 3</summary>
+
+2: A<sub>x</sub>, A<sub>y</sub>. Nothing stops it turning about the pin, which is what a see-saw does.
+</details>
+
+### Part 3 · Drawing a free-body diagram (20 min)
+
+**The idea.** A free-body diagram shows one body on its own, with every force on it. Five steps, every time:
+
+1. **Cut the body free.** Draw just the beam, without its supports.
+2. **Draw every load** on it, where it acts, with its value.
+3. **Put the reactions where the supports were**: one arrow for each force, and a curved arrow for a moment. Name each one: A<sub>x</sub>, A<sub>y</sub>, M<sub>A</sub>.
+4. **Choose a direction** for each unknown: up, right, anticlockwise. You don't need to guess right. If R05's answer comes out negative, the reaction acts the other way.
+5. **Mark the distances** you'll need: where each force acts.
+
+**Worked example.** The 4.0 m beam from part 1, and its free-body diagram:
+
+```beam
+title The beam
+span 4.0 m
+pin A at 0 m
+roller B at 4.0 m
+load 12 kN at 1.5 m
+```
+
+```beam
+title Its free-body diagram
+span 4.0 m
+pin A at 0 m
+roller B at 4.0 m
+load 12 kN at 1.5 m
+show fbd
+```
+
+The supports are gone. In their place: A<sub>x</sub> and A<sub>y</sub> at A, B<sub>y</sub> at B, all chosen pointing right or up. The 12 kN load stays where it was, 1.5 m from A. Three unknowns, ready for R05.
+
+**Try it.** A 5.0 m beam has a pin at A, its left end, and a roller at B, its right end. It carries 8.0 kN at 1.0 m from A and 6.0 kN at 3.5 m. Draw its free-body diagram on a diagram page in the notebook: every load, every reaction named, the distances. Then open the beam below in the checker, switch to **Free-body diagram**, and compare.
+
+```beam
+span 5.0 m
+pin A at 0 m
+roller B at 5.0 m
+load 8.0 kN at 1.0 m
+load 6.0 kN at 3.5 m
+```
+
+<details><summary>Hint 1</summary>
+
+Follow the five steps. How many reactions does a pin give, and a roller?
+</details>
+
+<details><summary>Answer</summary>
+
+```beam
+span 5.0 m
+pin A at 0 m
+roller B at 5.0 m
+load 8.0 kN at 1.0 m
+load 6.0 kN at 3.5 m
+show fbd
+```
+
+Three unknowns: A<sub>x</sub>, A<sub>y</sub> and B<sub>y</sub>. Both loads point down; the distances are 1.0 m, 2.5 m and 1.5 m along the beam. If you also drew the triangles of the supports, the drawing isn't free yet: the supports are replaced by their reactions, not drawn as well.
+</details>
+
+### Part 4 · Angled loads, moments and weight (20 min)
+
+**The idea.** Three kinds of load need care on a free-body diagram.
+
+- **An angled load.** Draw it at its angle, or as its two parts (R02): one **across** the beam and one **along** it. The parts are easier in R05. For an angle θ measured from the beam:
+  - across = F sin θ: this part bends the beam, and the supports' up-and-down reactions carry it;
+  - along = F cos θ: this part pushes or pulls along the beam, and only a pin (or a fixed support) can hold it.
+- **A moment** applied to the beam (a couple, R03): a curved arrow. It turns the beam the same wherever it sits.
+- **The body's own weight**: one arrow at its centre. For a uniform beam, that's the middle.
+
+**Worked example.** A 6.0 kN load pulls down on a beam at 30° to it.
+
+```calc
+F = 6.0 kN
+F_across = F * sin(30)
+F_along = F * cos(30)
+```
+
+Across: **3.00 kN**, down, so it bends the beam. Along: **5.20 kN**, along the beam, so only the pin's A<sub>x</sub> can take it.
+
+```beam
+title A load at 30° to the beam
+span 4.0 m
+pin A at 0 m
+roller B at 4.0 m
+load 6.0 kN at 1.0 m, angle 30
+```
+
+**Try it.**
+
+1. A cable pulls on a beam's end bracket with 10 kN, at 40° to the beam. Find the part across the beam.
+**Result:** 6.43 kN
+**Calc:** Across part of a 10 kN pull at 40°
+2. And the part along the beam.
+**Result:** 7.66 kN
+**Calc:** Along part of a 10 kN pull at 40°
+3. A steel I-beam, 6.0 m long, weighs 31 kg per metre. What is its own weight, in kN, and where does it act?
+**Result:** 1.82 kN
+**Calc:** Weight of a 6.0 m steel beam
+
+<details><summary>Hint 1 for 1</summary>
+
+The angle is measured from the beam, so the part across it uses sin: `10 kN * sin(40)`.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+F_across = 10 kN * sin(40)
+```
+
+**6.43 kN**, across the beam.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+F_along = 10 kN * cos(40)
+```
+
+**7.66 kN**, along the beam: for the pin. Check: 6.43² + 7.66² = 100, so the two parts make the 10 kN back.
+</details>
+
+<details><summary>Hint 1 for 3</summary>
+
+Mass per metre × length gives the mass; × 9.81 m/s² gives the weight (R01). Write `31 kg/m` with its unit.
+</details>
+
+<details><summary>Answer to 3</summary>
+
+```calc
+W = 31 kg/m * 6.0 m * 9.81 m/s2
+```
+
+**1.82 kN**, acting at the middle, 3.0 m from either end.
+</details>
+
+### Part 5 · Cutting the project free (20 min)
+
+**The idea.** You choose what the body is: one purlin, a whole truss, a balcony, a column. Cut where you want a force to show up. The forces at the cut are what that piece gets from its neighbours.
+
+And every force works both ways. If the truss pushes **up** on the purlin with 1.11 kN, the purlin pushes **down** on the truss with 1.11 kN. That's Newton's third law, **action and reaction**, and it's how a load travels down a structure: each piece's reactions become the next piece's loads.
+
+**Worked example 1.** Purlin P2 of the carport, cut free. R01 found its load: 0.743 kN/m along its 3.0 m span. The truss at one end is taken as a pin, the other as a roller.
+
+```beam
+title Purlin P2, cut free
+span 3.0 m
+pin A at 0 m
+roller B at 3.0 m
+udl 0.743 kN/m from 0 m to 3.0 m
+show fbd
+```
+
+Three unknowns. A<sub>y</sub> and B<sub>y</sub> are what the trusses push up with; the same forces push down on the trusses. R06 finds them.
+
+**Worked example 2.** The house's balcony, cut free from the slab it's cast into, with a person at its tip.
+
+```beam
+title The balcony, cut free at the wall
+span 1.5 m
+fixed A at 0 m
+load 1.2 kN at 1.5 m
+show fbd
+```
+
+Three unknowns at the wall: A<sub>x</sub>, A<sub>y</sub> and M<sub>A</sub>. The slab holds the balcony up with A<sub>y</sub>, and stops it rotating with M<sub>A</sub>.
+
+**Try it.** Take truss T2 of the carport as one body. It sits on column C3 at one end (take it as a pin) and C4 at the other (a roller), 5.4 m apart. Five purlins rest on it, at 0, 1.35, 2.70, 4.05 and 5.40 m.
+
+1. Draw its free-body diagram, with a load arrow at each purlin. How many unknowns are there?
+2. The truss's reaction at C3 is an upward force on the truss. What does column C3 feel?
+
+```beam
+title Truss T2, as one body
+span 5.4 m
+pin A at 0 m
+roller B at 5.4 m
+load 1.11375 kN at 0 m
+load 2.2275 kN at 1.35 m
+load 2.2275 kN at 2.70 m
+load 2.2275 kN at 4.05 m
+load 1.11375 kN at 5.40 m
+```
+
+<details><summary>Answer to 1</summary>
+
+Three: A<sub>x</sub> and A<sub>y</sub> at C3, B<sub>y</sub> at C4, with five downward arrows at the purlins. (The loads shown are the ones R06 works out.) Open it in the checker and switch to **Free-body diagram** to compare.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+The same force, pushing **down** on the top of C3: action and reaction. That's the load column C3 carries to its footing.
+</details>
+
+### Break it (30 min)
+
+Cause each fault on purpose: in the calc sheet under it, or by opening its beam in the checker. Write what you saw, why, and the fix. Then open the check.
+
+1. A beam on two rollers. Open it in the checker.
+```beam
+span 4.0 m
+roller A at 0 m
+roller B at 4.0 m
+load 10 kN at 2.0 m
+```
+
+<details><summary>Check 1</summary>
+
+The checker says **Unstable: nothing holds it sideways.** Two rollers give two upward forces and nothing across, so the smallest sideways push would slide it off. Fix: make one support a pin.
+</details>
+
+2. A beam on two pins. Open it in the checker.
+```beam
+span 4.0 m
+pin A at 0 m
+pin B at 4.0 m
+load 10 kN at 2.0 m
+```
+
+<details><summary>Check 2</summary>
+
+**4 unknowns, but only 3 equations: statically indeterminate.** Two pins give four reactions. It stands, but statics alone can't share the sideways forces between them. In a real beam, two pins also stop it growing with heat, so it pushes its supports apart. Fix: make one a roller.
+</details>
+
+3. One pin, in the middle. Open it in the checker.
+```beam
+span 4.0 m
+pin A at 2.0 m
+load 10 kN at 1.0 m
+```
+
+<details><summary>Check 3</summary>
+
+**Unstable: it can turn about its one support.** Two unknowns, and nothing to stop turning. Fix: add a roller at one end, or make A fixed.
+</details>
+
+4. The beam's weight, left as a mass.
+```calc
+W = 31 kg/m * 6.0 m
+```
+
+<details><summary>Check 4</summary>
+
+186 kg: a mass, not a force, so it can't go on a free-body diagram. Multiply by g: `31 kg/m * 6.0 m * 9.81 m/s2` gives 1.82 kN.
+</details>
+
+5. The across and along parts swapped.
+```calc
+F_across = 10 kN * cos(40)
+```
+
+<details><summary>Check 5</summary>
+
+7.66 kN, but that's the part **along** the beam. With the angle measured from the beam, the across part uses sin: 6.43 kN. Sketch the triangle: the side opposite the angle is the one across the beam.
+</details>
+
+6. The weight put at the end.
+```calc
+M = 1.82 kN * 6.0 m
+```
+
+<details><summary>Check 6</summary>
+
+10.9 kNm, double the right 5.46 kNm about the end. A uniform beam's weight acts at its middle, 3.0 m from the end: `1.82 kN * 3.0 m`.
+</details>
+
+7. No sheet. Someone draws a cantilever's free-body diagram with two reactions: a force up and a force across. What's missing, and how would you know?
+
+<details><summary>Check 7</summary>
+
+The moment, M<sub>A</sub>. A fixed support gives three reactions. Without M<sub>A</sub>, nothing on the diagram stops the load turning the cantilever about the wall, so its equations can't balance. Every cantilever's free-body diagram has a curved arrow at the wall.
+</details>
+
+8. No sheet. You drew B<sub>y</sub> pointing down by mistake, and R05's arithmetic will give B<sub>y</sub> = −6.25 kN. Is the diagram wrong?
+
+<details><summary>Check 8</summary>
+
+No. The minus says B<sub>y</sub> acts the other way from the arrow you drew: 6.25 kN **up**. A direction you choose can't be wrong; read the sign at the end.
+</details>
+
+9. No sheet. A free-body diagram of the balcony shows the wall, hatched, with the balcony coming out of it.
+
+<details><summary>Check 9</summary>
+
+It isn't cut free yet: the support is drawn instead of its reactions. You can't write equations about a wall. Replace it with A<sub>x</sub>, A<sub>y</sub> and M<sub>A</sub>.
+</details>
+
+10. No sheet. Column C3 pushes **up** on truss T2 with 4.46 kN. Someone draws column C3's own free-body diagram with that 4.46 kN pushing **up** at its top.
+
+<details><summary>Check 10</summary>
+
+Wrong way. On the column, the truss pushes **down**: action and reaction are equal and opposite. With the arrow up, the column would seem to be pulled off its footing instead of pressed onto it.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+| | |
+|---|---|
+| roller | 1 force, at right angles to the surface |
+| pin | 2 forces, across and along; free to turn |
+| fixed | 2 forces and a moment |
+| unknowns | add up the supports' reactions; look for 3 |
+| free-body diagram | cut free · every load · reactions named · directions chosen · distances |
+| angled load at θ to the beam | across = F sin θ, along = F cos θ |
+| own weight | one arrow at the centre |
+| action and reaction | the force on the next piece is equal and opposite |
+
+**Three habits**
+
+1. Draw the free-body diagram before any arithmetic, every time.
+2. Name every unknown and choose its direction; read the sign at the end.
+3. Count the unknowns: three is the number to look for.
+
+### Do it cold (10 min)
+
+No notes, no AI, no scrolling back. Time yourself.
+
+1. A 6.0 m beam has a pin at A (its left end) and a roller at B (its right end), with 15 kN at 2.0 m from A. Draw its free-body diagram and name the unknowns.
+2. A load of 5.0 kN acts at 25° to the same beam. Find its parts across and along the beam.
+3. A canopy bracket is welded to a column and sticks out 1.2 m, with 2.5 kN at its tip. Draw its free-body diagram and count the unknowns.
+
+<details><summary>What it should show</summary>
+
+1. Three unknowns: A<sub>x</sub>, A<sub>y</sub>, B<sub>y</sub>, with the 15 kN load 2.0 m from A and 4.0 m from B.
+2. Across: 5.0 × sin 25° = **2.11 kN**; along: 5.0 × cos 25° = **4.53 kN**.
+3. Fixed at the column: A<sub>x</sub>, A<sub>y</sub> and M<sub>A</sub>, three unknowns, with the 2.5 kN load 1.2 m out.
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**.
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"What does each kind of support give, and how do I draw a free-body diagram that's ready for the equations?"*
+
+### Comeback variants
+
+- **Part 1.** For a gate on two hinges, a shelf on a bracket and a beam on a bearing pad, name the support type and its reactions.
+- **Part 2.** Count the unknowns for: fixed + pin; roller + roller + roller; fixed alone.
+- **Part 3.** Draw the free-body diagram of a 4.5 m beam, pin and roller, with 10 kN at 1.0 m and 5 kN at 4.0 m.
+- **Part 4.** Split 12 kN at 35° to a beam into its parts, and find the weight of a 5.0 m beam at 22 kg/m.
+- **Part 5.** Cut a column of the carport free: what pushes on its top, and what on its bottom?
+
+### Self-check quiz S1.Q04
+
+1. What is a reaction?
+2. How many reactions does a roller give, and in which direction?
+3. Why does a simply supported beam get one pin and one roller, not two pins?
+4. Which support does a cantilever need, and why?
+5. How many unknowns does a beam fixed at one end and on a roller at the other have?
+6. Name the five steps of a free-body diagram.
+7. You chose A<sub>y</sub> pointing up and its answer comes out negative. What does that mean?
+8. A load of 8 kN acts at 30° to a beam. What is its part across the beam?
+9. Which support reactions can hold the part of a load along the beam?
+10. Where does a uniform beam's own weight act?
+11. Truss T2 sits on column C3. C3 pushes up on T2 with 4.46 kN. What does T2 do to C3?
+12. Why is "the supports drawn on the diagram" a mistake?
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; S1.Q04 ≥ 80%.
+
+**Then, outside:** *Engineering Statics* ch. 5.1–5.4, on Sun 3 Jan. The same Sunday's field-log spot: find a cantilever, and mark where its moment is largest.
+
+---
+
+## [S1.R05] Equilibrium: finding the reactions; stable and solvable
+
+**Time:** about 5 h over three sittings, with 25 Dec off. **AI:** explains only.
+**You need:** R03 and R04.
+**Practice:** the calc sheet and the beam checker in HAMWE, then pencil and paper.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Write** the three equations of equilibrium for a beam, and choose the point to take moments about.
+2. **Find** the reactions of a simply supported beam with several loads, and check them with a second equation.
+3. **Find** the horizontal reaction from an angled load, and the force and moment at a cantilever's support.
+4. **Read** a negative reaction, and say what it means for the connection.
+5. **Say** whether a beam is stable and solvable from its supports, and why.
+
+### Why this lesson (5 min)
+
+R04 drew the free-body diagrams; this rung fills in the numbers. A structure that stands still is in **equilibrium**: the forces on it cancel, and so do their turning effects. Three equations say exactly that, and they give the three unknowns.
+
+Every load on the carport and the house reaches the ground through reactions found this way: purlin to truss, truss to column, column to footing. The checker does the same sums, so from here you can check every beam you solve by hand, and the calc book's project board starts filling in.
+
+### Part 1 · Three equations (15 min)
+
+**The idea.** For a body that doesn't move:
+
+$$\Sigma F_x = 0 \qquad \Sigma F_y = 0 \qquad \Sigma M = 0$$
+
+The forces across add to zero, the forces up and down add to zero, and the moments about **any** point add to zero.
+
+The trick is the point you take moments about. Take them about a support, and that support's reactions drop out: their lever arm is zero (R03). One unknown is left, and one equation gives it.
+
+For a simply supported beam with downward loads:
+
+1. **Moments about A** give B<sub>y</sub>: B<sub>y</sub> × span = Σ(load × distance from A).
+2. **Forces up and down** give A<sub>y</sub>: A<sub>y</sub> = Σloads − B<sub>y</sub>.
+3. **Forces across** give A<sub>x</sub>. With only vertical loads, A<sub>x</sub> = 0.
+
+**Worked example.** A 6.0 m beam, pin at A, roller at B, with 30 kN at 2.0 m from A.
+
+```beam
+span 6.0 m
+pin A at 0 m
+roller B at 6.0 m
+load 30 kN at 2.0 m
+```
+
+```calc
+B_y = 30 kN * 2.0 m / 6.0 m
+A_y = 30 kN - B_y
+```
+
+B<sub>y</sub> = **10.0 kN** and A<sub>y</sub> = **20.0 kN**, both up. The support nearer the load takes more of it.
+
+**Try it.** A 5.0 m beam, pin at A, roller at B, carries 20 kN at 3.0 m from A. Find A<sub>y</sub> and B<sub>y</sub>.
+**Result:** 8.00 kN; 12.0 kN
+**Calc:** Reactions of a 5.0 m beam with one load
+
+<details><summary>Hint 1</summary>
+
+Moments about A first: B<sub>y</sub> × 5.0 m = 20 kN × 3.0 m.
+</details>
+
+<details><summary>Answer</summary>
+
+```calc
+B_y = 20 kN * 3.0 m / 5.0 m
+A_y = 20 kN - B_y
+```
+
+B<sub>y</sub> = **12.0 kN**, A<sub>y</sub> = **8.00 kN**. Open the beam in the checker below and put yours in **Your reactions** to check them there too.
+
+```beam
+span 5.0 m
+pin A at 0 m
+roller B at 5.0 m
+load 20 kN at 3.0 m
+```
+</details>
+
+### Part 2 · Several loads, and the check (20 min)
+
+**The idea.** With several loads, each one makes its own moment about A; add them all. Then check the answer with a **second moment equation**, about B this time:
+
+A<sub>y</sub> × span = Σ(load × distance from B)
+
+It's a separate sum, so a slip in the first one shows up as a mismatch. Engineers check every set of reactions this way, or with the checker, before using them.
+
+**Worked example.** A 4.0 m beam carries 10 kN at 1.0 m and 20 kN at 3.0 m from A.
+
+```calc
+B_y = (10 kN * 1.0 m + 20 kN * 3.0 m) / 4.0 m
+A_y = 10 kN + 20 kN - B_y
+A_check = (10 kN * 3.0 m + 20 kN * 1.0 m) / 4.0 m
+```
+
+B<sub>y</sub> = **17.5 kN**, A<sub>y</sub> = **12.5 kN**, and the check about B also gives 12.5 kN.
+
+```beam
+span 4.0 m
+pin A at 0 m
+roller B at 4.0 m
+load 10 kN at 1.0 m
+load 20 kN at 3.0 m
+show answers
+```
+
+**Try it.** R03's strip of the house's roof slab: 4.0 m between two walls, carrying tanks of 6.0 kN at 1.0 m and 9.0 kN at 3.0 m from the left wall, A. Take A as a pin and the right wall, B, as a roller. Find A<sub>y</sub> and B<sub>y</sub>, then check them.
+**Result:** 6.75 kN; 8.25 kN
+**Calc:** Reactions of the roof slab strip
+**Project:** house
+
+<details><summary>Hint 1</summary>
+
+About A: B<sub>y</sub> × 4.0 m = 6.0 × 1.0 + 9.0 × 3.0.
+</details>
+
+<details><summary>Hint 2</summary>
+
+R03 found the two tanks act together as 15.0 kN at 2.20 m. That gives B<sub>y</sub> in one line too: 15.0 × 2.20 ÷ 4.0.
+</details>
+
+<details><summary>Answer</summary>
+
+```calc
+B_y = (6.0 kN * 1.0 m + 9.0 kN * 3.0 m) / 4.0 m
+A_y = 6.0 kN + 9.0 kN - B_y
+```
+
+B<sub>y</sub> = **8.25 kN** and A<sub>y</sub> = **6.75 kN**. Check about B: (6.0 × 3.0 + 9.0 × 1.0) ÷ 4.0 = 6.75 kN. These are the loads the two walls carry from the tanks.
+</details>
+
+### Part 3 · Angled loads and the horizontal reaction (20 min)
+
+**The idea.** Split an angled load into its parts across and along the beam (R04). Then:
+
+- the **across** parts go into the moment and up-and-down sums, as before;
+- the **along** parts go into ΣF<sub>x</sub> = 0, and the pin's A<sub>x</sub> balances them.
+
+Watch the direction: if the load leans to the right, A<sub>x</sub> must push to the left, so with right as positive, A<sub>x</sub> comes out negative.
+
+**Worked example.** R04's 6.0 kN load, at 30° to a 4.0 m beam, 1.0 m from A, leaning down and to the right.
+
+```calc
+F_across = 6.0 kN * sin(30)
+F_along = 6.0 kN * cos(30)
+A_x = -F_along
+B_y = F_across * 1.0 m / 4.0 m
+A_y = F_across - B_y
+```
+
+A<sub>x</sub> = **−5.20 kN** (5.20 kN, pushing left), B<sub>y</sub> = **0.750 kN**, A<sub>y</sub> = **2.25 kN**. Only the 3.00 kN across the beam reaches the supports' up-and-down reactions.
+
+```beam
+span 4.0 m
+pin A at 0 m
+roller B at 4.0 m
+load 6.0 kN at 1.0 m, angle 30
+show answers
+```
+
+**Try it.** A 5.0 m beam, pin at A, roller at B, carries 8.0 kN at its middle, at 60° to the beam, leaning down and to the right. Find A<sub>x</sub>, A<sub>y</sub> and B<sub>y</sub>, with right and up as positive.
+**Result:** -4.00 kN; 3.46 kN
+**Calc:** Reactions under an angled load
+
+<details><summary>Hint 1</summary>
+
+Across: 8.0 × sin 60°. Along: 8.0 × cos 60°. The load is in the middle, so the across part shares equally.
+</details>
+
+<details><summary>Answer</summary>
+
+```calc
+F_across = 8.0 kN * sin(60)
+F_along = 8.0 kN * cos(60)
+A_x = -F_along
+B_y = F_across * 2.5 m / 5.0 m
+A_y = F_across - B_y
+```
+
+A<sub>x</sub> = **−4.00 kN** (the pin pushes left), A<sub>y</sub> = B<sub>y</sub> = **3.46 kN**.
+
+```beam
+span 5.0 m
+pin A at 0 m
+roller B at 5.0 m
+load 8.0 kN at 2.5 m, angle 60
+```
+</details>
+
+### Part 4 · Cantilevers: the fixed support's moment (15 min)
+
+**The idea.** A cantilever has all three unknowns at its one support. Take moments about that support:
+
+- A<sub>y</sub> = the sum of the loads, pushing up;
+- M<sub>A</sub> = Σ(load × distance from the support), turning against the loads;
+- A<sub>x</sub> = 0, with only vertical loads.
+
+Downward loads on a cantilever that sticks out to the right turn it clockwise, so M<sub>A</sub> turns **anticlockwise**, and comes out positive in this track's signs.
+
+**Worked example.** R03's canopy bracket: 2.0 kN at the tip, 1.8 m out from the column.
+
+```calc
+A_y = 2.0 kN
+M_A = 2.0 kN * 1.8 m
+```
+
+A<sub>y</sub> = **2.00 kN** up and M<sub>A</sub> = **3.60 kNm** anticlockwise. The welds at the column must resist both.
+
+```beam
+span 1.8 m
+fixed A at 0 m
+load 2.0 kN at 1.8 m
+show answers
+```
+
+**Try it.** The house's balcony sticks out 1.5 m from the slab. A person of 1.2 kN stands at the tip, and a planter of 2.0 kN sits 1.0 m out. Find A<sub>y</sub> and M<sub>A</sub> at the slab.
+**Result:** 3.20 kN; 3.80 kNm
+**Calc:** Balcony reactions at the wall
+**Project:** house
+
+<details><summary>Hint 1</summary>
+
+A<sub>y</sub> is the two loads added. M<sub>A</sub> is each load times its own distance from the wall, added.
+</details>
+
+<details><summary>Answer</summary>
+
+```calc
+A_y = 1.2 kN + 2.0 kN
+M_A = 1.2 kN * 1.5 m + 2.0 kN * 1.0 m
+```
+
+A<sub>y</sub> = **3.20 kN** and M<sub>A</sub> = **3.80 kNm**. The balcony's own weight comes in R06, spread along it.
+
+```beam
+span 1.5 m
+fixed A at 0 m
+load 1.2 kN at 1.5 m
+load 2.0 kN at 1.0 m
+```
+</details>
+
+### Part 5 · Overhangs, and a reaction that pulls (20 min)
+
+**The idea.** When a load sits beyond a support, on an **overhang**, the beam acts like a see-saw over that support. The far support may have to **pull down** to stop the beam lifting. The equations show it with a negative answer.
+
+A reaction that pulls means the connection must be able to pull: bolts or straps holding the beam down, not just a beam resting on a wall. Missing a hold-down is a classic failure, and the sign is how you catch it.
+
+The same method works for a **moment** applied to the beam. Put it into the moment sum with its sign (anticlockwise +); it doesn't enter the force sums at all.
+
+**Worked example.** A 5.0 m beam: pin A at 0, roller B at 4.0 m, and 5.0 kN at the end of the 1.0 m overhang.
+
+```calc
+B_y = 5.0 kN * 5.0 m / 4.0 m
+A_y = 5.0 kN - B_y
+```
+
+B<sub>y</sub> = **6.25 kN**, more than the load itself, and A<sub>y</sub> = **−1.25 kN**: A pulls down. B is the pivot of the see-saw.
+
+```beam
+span 5.0 m
+pin A at 0 m
+roller B at 4.0 m
+load 5.0 kN at 5.0 m
+show answers
+```
+
+**Try it.**
+
+1. A canopy beam is 4.5 m long, on a pin at A (0 m) and a roller at B (3.0 m), with 6.0 kN at its free end. Find A<sub>y</sub> and B<sub>y</sub>.
+**Result:** -3.00 kN; 9.00 kN
+**Calc:** Reactions of an overhanging canopy beam
+2. A 4.0 m beam, pin at A, roller at B, has no loads but an 8.0 kNm clockwise moment applied at its middle (a bracket being twisted). Find A<sub>y</sub> and B<sub>y</sub>.
+**Result:** -2.00 kN; 2.00 kN
+**Calc:** Reactions under an applied moment
+
+<details><summary>Hint 1 for 1</summary>
+
+About A: B<sub>y</sub> × 3.0 m = 6.0 kN × 4.5 m.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+B_y = 6.0 kN * 4.5 m / 3.0 m
+A_y = 6.0 kN - B_y
+```
+
+B<sub>y</sub> = **9.00 kN** and A<sub>y</sub> = **−3.00 kN**: A must be held down with 3.00 kN.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+About A, anticlockwise +: B<sub>y</sub> × 4.0 m − 8.0 kNm = 0. No load pushes up or down, so A<sub>y</sub> + B<sub>y</sub> = 0.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+B_y = 8.0 kNm / 4.0 m
+A_y = 0 kN - B_y
+```
+
+B<sub>y</sub> = **2.00 kN** up and A<sub>y</sub> = **−2.00 kN**, down. The two reactions make a couple (R03) that balances the applied moment: 2.00 kN × 4.0 m = 8.0 kNm.
+
+```beam
+span 4.0 m
+pin A at 0 m
+roller B at 4.0 m
+moment 8.0 kNm clockwise at 2.0 m
+```
+</details>
+
+### Part 6 · Stable and solvable (20 min)
+
+**The idea.** Three equations can find three unknowns, and only three. Compare a beam's unknowns (R04) with 3:
+
+| Unknowns | The beam is | Because |
+|---|---|---|
+| fewer than 3 | **unstable** | some movement has nothing to stop it: it slides or turns |
+| 3, well placed | **stable and solvable** (statically determinate) | the three equations give all three |
+| more than 3 | **indeterminate** | it stands, but statics alone can't share the load; Stage 3 solves these |
+
+"Well placed" matters. Three unknowns still fail if they can't stop every movement:
+
+- **all parallel**, like three rollers: nothing holds it sideways;
+- **all through one point**, like a pin and a roller at the same place: nothing stops it turning about that point.
+
+Indeterminate beams aren't bad. A beam continuous over three supports is stiffer than two simple ones, and many real beams are like that. They just need more than statics, so Stage 1 keeps to determinate ones.
+
+The checker reads every beam this way. Its message at the top says which of the three a beam is.
+
+**Worked example.** Four beams, each 4.0 m with a load in the middle:
+
+| Supports | Unknowns | The checker says |
+|---|---|---|
+| pin A, roller B | 3 | Solvable |
+| fixed A | 3 | Solvable |
+| fixed A, roller B | 4 | Statically indeterminate |
+| roller A, roller B, roller C | 3 | Unstable: nothing holds it sideways |
+
+**Try it.** Say whether each is unstable, solvable or indeterminate, and why. Then open each in the checker.
+
+1. A pin at A and a pin at B.
+```beam
+span 4.0 m
+pin A at 0 m
+pin B at 4.0 m
+load 10 kN at 2.0 m
+```
+2. A roller at A and a fixed support at B.
+```beam
+span 4.0 m
+roller A at 0 m
+fixed B at 4.0 m
+load 10 kN at 2.0 m
+```
+3. A pin and a roller, both at the middle.
+```beam
+span 4.0 m
+pin A at 2.0 m
+roller B at 2.0 m
+load 10 kN at 1.0 m
+```
+
+<details><summary>Answer to 1</summary>
+
+Indeterminate: 4 unknowns, 3 equations.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+Indeterminate: 1 + 3 = 4 unknowns. This is a propped cantilever.
+</details>
+
+<details><summary>Answer to 3</summary>
+
+Unstable. There are 3 unknowns, but all at one point, so nothing stops it turning about the middle.
+</details>
+
+### Break it (30 min)
+
+Cause each fault on purpose: in the calc sheet under it, or by opening its beam in the checker. Write what you saw, why, and the fix. Then open the check.
+
+1. The distance measured from the wrong end.
+```calc
+B_y = 30 kN * 4.0 m / 6.0 m
+A_y = 30 kN - B_y
+```
+
+<details><summary>Check 1</summary>
+
+B<sub>y</sub> = 20.0 kN and A<sub>y</sub> = 10.0 kN: swapped. The 4.0 m is the load's distance from B, but the moments are about A. The check about B catches it: A<sub>y</sub> × 6.0 = 30 × 4.0 gives 20.0 kN, not 10.0.
+</details>
+
+2. Forgot to divide by the span.
+```calc
+B_y = 30 kN * 2.0 m
+```
+
+<details><summary>Check 2</summary>
+
+60.0 kNm: a moment, not a force. B<sub>y</sub> × span = the moment, so divide by the 6.0 m span. **Read the unit of the result.**
+</details>
+
+3. The force sum written backwards.
+```calc
+B_y = 10 kN
+A_y = B_y - 30 kN
+```
+
+<details><summary>Check 3</summary>
+
+A<sub>y</sub> = −20.0 kN, which would mean A pulls down. Up and down must balance: A<sub>y</sub> + B<sub>y</sub> = 30 kN, so A<sub>y</sub> = 30 − 10 = 20.0 kN up.
+</details>
+
+4. The angled load used whole.
+```calc
+B_y = 8.0 kN * 2.5 m / 5.0 m
+```
+
+<details><summary>Check 4</summary>
+
+4.00 kN, but only the part across the beam, 6.93 kN, makes a moment about A. B<sub>y</sub> = 6.93 × 2.5 ÷ 5.0 = 3.46 kN. The along part goes to A<sub>x</sub>.
+</details>
+
+5. The span with no unit.
+```calc
+B_y = 30 kN * 2.0 m / 6000
+```
+
+<details><summary>Check 5</summary>
+
+The sheet flags 6000 as having no unit, and the answer comes out in kNm. Fix: `6000 mm` or `6.0 m`; then B<sub>y</sub> = 10.0 kN.
+</details>
+
+6. A reaction that comes out negative.
+```calc
+B_y = 5.0 kN * 5.0 m / 4.0 m
+A_y = 5.0 kN - B_y
+```
+
+<details><summary>Check 6</summary>
+
+A<sub>y</sub> = −1.25 kN. Not a mistake: with the load on the overhang, A has to hold the beam **down**. The fix is in the design, not the sums: A needs bolts or a strap that can pull.
+</details>
+
+7. The cantilever's moment taken about the tip.
+```calc
+M_A = 2.0 kN * 0 m
+```
+
+<details><summary>Check 7</summary>
+
+0 kNm, as if the bracket needed no moment at the column. Moments must be taken about the support, where M<sub>A</sub> acts: 2.0 kN × 1.8 m = 3.60 kNm.
+</details>
+
+8. Two pins. Open it in the checker and read what it says about the reactions.
+```beam
+span 4.0 m
+pin A at 0 m
+pin B at 4.0 m
+load 10 kN at 2.0 m
+```
+
+<details><summary>Check 8</summary>
+
+The checker says **statically indeterminate** and doesn't solve it. The vertical reactions here are 5 kN each by symmetry, but A<sub>x</sub> and B<sub>x</sub> could be any equal and opposite pair: statics can't say how hard the two pins squeeze the beam. Fix: one roller.
+</details>
+
+9. The supports at one point. Open it in the checker.
+```beam
+span 4.0 m
+pin A at 0 m
+roller B at 0 m
+load 10 kN at 3.0 m
+```
+
+<details><summary>Check 9</summary>
+
+**Unstable: the supports can't stop it turning.** Both reactions act at A, so nothing has a lever arm to resist the load's moment about A. Fix: move B along the beam, to 4.0 m.
+</details>
+
+10. No sheet. A 4.0 m beam carries 10 kN in the middle. Someone's reactions come out as 20 kN at each end. Believable?
+
+<details><summary>Check 10</summary>
+
+No. The reactions must add up to the load: 10 kN in all, 5 kN each here. 40 kN of reactions for 10 kN of load means the up-and-down sum was never checked.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+| | |
+|---|---|
+| ΣF<sub>x</sub> = 0 · ΣF<sub>y</sub> = 0 · ΣM = 0 | three equations, three unknowns |
+| moments about A | A's reactions drop out; gives B<sub>y</sub> |
+| moments about B | the check: gives A<sub>y</sub> again |
+| angled load | across part into moments; along part to the pin's A<sub>x</sub> |
+| cantilever | A<sub>y</sub> = Σloads; M<sub>A</sub> = Σ(load × distance) |
+| negative reaction | it acts the other way; a hold-down may be needed |
+| applied moment | into the moment sum only, with its sign |
+| unstable · solvable · indeterminate | fewer than 3, or badly placed · 3, well placed · more than 3 |
+
+**Three habits**
+
+1. Take moments about a support: one unknown at a time.
+2. Check with a second moment equation, or the checker.
+3. Check that the reactions add up to the loads.
+
+### Do it cold (10 min)
+
+No notes, no AI, no scrolling back. Time yourself.
+
+1. A 6.0 m beam, pin at A, roller at B, with 12 kN at 1.5 m and 8.0 kN at 4.5 m from A. Find A<sub>y</sub> and B<sub>y</sub>, and check them.
+2. A cantilever 2.0 m long carries 3.0 kN at its tip and 1.5 kN at 0.5 m. Find A<sub>y</sub> and M<sub>A</sub>.
+3. Is a beam on a fixed support and a pin solvable by statics? Say why.
+
+<details><summary>What the sheet should show</summary>
+
+1. B<sub>y</sub> = (12 × 1.5 + 8.0 × 4.5) ÷ 6.0 = **9.00 kN**; A<sub>y</sub> = 20 − 9.00 = **11.0 kN**. Check about B: (12 × 4.5 + 8.0 × 1.5) ÷ 6.0 = 11.0 kN.
+2. A<sub>y</sub> = **4.50 kN**; M<sub>A</sub> = 3.0 × 2.0 + 1.5 × 0.5 = **6.75 kNm**.
+3. No: 3 + 2 = 5 unknowns, 3 equations. Indeterminate.
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**.
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"How do I find a beam's reactions, how do I check them, and how can I tell before I start whether statics can find them at all?"*
+
+### Comeback variants
+
+- **Part 1.** A 4.0 m beam, pin and roller, with 18 kN at 1.0 m. Find both reactions.
+- **Part 2.** A 5.0 m beam with 6 kN at 1.0 m, 8 kN at 2.5 m and 4 kN at 4.0 m. Find both reactions and check them about B.
+- **Part 3.** 10 kN at 45° to a 3.0 m beam, at 1.0 m from A. Find all three reactions.
+- **Part 4.** A 1.2 m shelf bracket, fixed, with 0.4 kN at 0.3 m and 0.6 kN at 1.1 m. Find A<sub>y</sub> and M<sub>A</sub>.
+- **Part 5.** A 6.0 m beam on supports at 1.0 m and 5.0 m, with 10 kN at each end. Find both reactions.
+- **Part 6.** Classify: fixed alone; pin + roller + roller; two rollers and a pin all on one vertical line.
+
+### Self-check quiz S1.Q05
+
+1. Write the three equations of equilibrium.
+2. Why take moments about a support?
+3. A 6 m beam has 12 kN at 2 m from A. What is B<sub>y</sub>?
+4. How do you check a pair of reactions without the checker?
+5. An angled load's along part: which reaction takes it?
+6. A load leans to the right. Which way does the pin's A<sub>x</sub> push, and what sign does it get?
+7. What are the reactions at a cantilever's support?
+8. A cantilever carries 4 kN, 2 m out. What is M<sub>A</sub>?
+9. A reaction comes out as −3 kN. What does it mean for the connection?
+10. Where does an applied moment go in the equations?
+11. Name the three things a beam can be, judged by its supports.
+12. Why is a pin and a roller at the same point unstable, though there are 3 unknowns?
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; S1.Q05 ≥ 80%.
+
+**Then, outside:** *Engineering Statics* ch. 5.6–5.7, on Sun 10 Jan, with R06's chapter. The same Sunday's field-log spot: a roof going up, or an open carport; trace its load path.
+
+---
+
+## [S1.R06] Distributed loads and the load path
+
+**Time:** about 4 h over two or three sittings, with 1 Jan off. **AI:** explains only.
+**You need:** R01, R03 and R05.
+**Practice:** the calc sheet and the beam checker in HAMWE, then pencil and paper.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Replace** a uniform load by its total, acting at its middle, and find a beam's reactions from it.
+2. **Handle** a load over part of a span, together with point loads.
+3. **Find** the total and the position of a load that grows steadily, like water pressure on a tank wall.
+4. **Use** tributary widths and areas to turn a roof's load into line loads, then point loads.
+5. **Follow** a load from the roof to the ground, member by member, on the carport and the house.
+
+### Why this lesson (5 min)
+
+Most loads aren't points. A slab's weight, a wall on a beam, wind on a sheet, water in a tank: they're **spread**. R01 turned area loads into line loads; R03 found where a set of loads acts; R05 found reactions from point loads. This rung joins the three.
+
+It also finishes Stage 1's first big job: the **load path**. Roof sheets rest on purlins, purlins on trusses, trusses on columns, columns on footings. Each piece's reactions are the next piece's loads (R04's action and reaction). By the end, the calc book's project board shows the carport's load from its roof to the top of every column, and the house's beam B1 down to its column.
+
+### Part 1 · A uniform load: its total, at its middle (15 min)
+
+**The idea.** A load spread evenly at w kN/m over a length L acts, for the equations, like one point load:
+
+- its **total** is W = w × L (kN/m × m = kN);
+- it acts at the **middle** of the loaded length.
+
+So for a simply supported beam loaded all along its span, each support takes half: R<sub>A</sub> = R<sub>B</sub> = wL/2.
+
+The beam still carries the load spread out; the total at the middle is only for the reactions. R09 shows why the difference matters inside the beam.
+
+**Worked example.** A timber floor joist spans 5.0 m and carries 1.2 kN/m.
+
+```calc
+W = 1.2 kN/m * 5.0 m
+R = W / 2
+```
+
+W = **6.00 kN**, acting at 2.5 m; each support takes **3.00 kN**.
+
+```beam
+title The joist, with its load as one total at the middle
+span 5.0 m
+pin A at 0 m
+roller B at 5.0 m
+udl 1.2 kN/m from 0 m to 5.0 m
+show resultant
+```
+
+**Try it.** Purlin P2 of the carport carries 0.743 kN/m (R01) over its 3.0 m span between two trusses. Find the reaction at each end: the load it hands each truss.
+**Result:** 1.11 kN
+**Calc:** Reactions of a carport purlin
+**Project:** carport
+
+<details><summary>Hint 1</summary>
+
+W = w × L, then half to each end. Or in one line: `0.743 kN/m * 3.0 m / 2`.
+</details>
+
+<details><summary>Answer</summary>
+
+```calc
+w = 0.743 kN/m
+R = w * 3.0 m / 2
+```
+
+**1.11 kN** at each end: R01's 2.23 kN total, shared equally. Check it in the checker:
+
+```beam
+title Purlin P2
+span 3.0 m
+pin A at 0 m
+roller B at 3.0 m
+udl 0.743 kN/m from 0 m to 3.0 m
+```
+</details>
+
+### Part 2 · Part of a span, and loads together (20 min)
+
+**The idea.** A spread load over **part** of a span: its total is w × the **loaded** length, and it acts at the middle of that length, not the middle of the beam. Measure that point from A.
+
+With point loads as well, each load, spread or point, makes its own moment about A. Add them all, exactly as in R05.
+
+**Worked example.** A 6.0 m beam carries 10 kN/m over its first 2.0 m and a 15 kN point load at 4.0 m.
+
+```calc
+W = 10 kN/m * 2.0 m
+B_y = (W * 1.0 m + 15 kN * 4.0 m) / 6.0 m
+A_y = W + 15 kN - B_y
+```
+
+W = 20.0 kN at 1.0 m from A. B<sub>y</sub> = **13.3 kN** and A<sub>y</sub> = **21.7 kN**.
+
+```beam
+span 6.0 m
+pin A at 0 m
+roller B at 6.0 m
+udl 10 kN/m from 0 m to 2.0 m
+load 15 kN at 4.0 m
+show resultant
+```
+
+**Try it.** A 5.0 m beam, pin at A, roller at B, carries 4.0 kN/m over its last 2.0 m (from 3.0 m to 5.0 m) and 10 kN at 1.0 m from A. Find A<sub>y</sub> and B<sub>y</sub>.
+**Result:** 9.60 kN; 8.40 kN
+**Calc:** Reactions under a part-span load
+
+<details><summary>Hint 1</summary>
+
+The spread load's total is 4.0 × 2.0 = 8.0 kN. Where is the middle of the loaded part, measured from A?
+</details>
+
+<details><summary>Hint 2</summary>
+
+At 4.0 m from A: halfway between 3.0 m and 5.0 m.
+</details>
+
+<details><summary>Answer</summary>
+
+```calc
+W = 4.0 kN/m * 2.0 m
+B_y = (W * 4.0 m + 10 kN * 1.0 m) / 5.0 m
+A_y = W + 10 kN - B_y
+```
+
+B<sub>y</sub> = **8.40 kN** and A<sub>y</sub> = **9.60 kN**.
+
+```beam
+span 5.0 m
+pin A at 0 m
+roller B at 5.0 m
+udl 4.0 kN/m from 3.0 m to 5.0 m
+load 10 kN at 1.0 m
+```
+</details>
+
+### Part 3 · A load that grows steadily: triangles (15 min)
+
+**The idea.** Water and soil press harder the deeper you go, so their load on a wall grows steadily from nothing at the top to its largest at the bottom: a **triangle**.
+
+- Its **total** is half the largest value times the length: W = ½ × w<sub>max</sub> × L. It's the triangle's area.
+- It acts at **a third of the length from the big end**, where the triangle's centre is.
+
+**Worked example.** A 1.0 m wide strip of a retaining wall, 2.0 m high, has soil pressing on it from 0 at the top to 20 kN/m at the base.
+
+```calc
+W = 20 kN/m * 2.0 m / 2
+M = W * 2.0 m / 3
+```
+
+W = **20.0 kN**, acting 0.667 m above the base, so its moment about the base is **13.3 kNm**. The wall's base must resist both.
+
+```beam
+title The wall, drawn lying down: base on the left, top on the right
+span 2.0 m
+fixed A at 0 m
+spread 20 to 0 kN/m from 0 m to 2.0 m
+show resultant
+```
+
+**Try it.** A water tank is 1.5 m deep. Water weighs 9.81 kN/m³, so on a 1.0 m wide strip of its wall, the pressure grows from 0 at the surface to 9.81 kN/m³ × 1.5 m × 1.0 m at the bottom.
+
+1. What is the total load on the strip?
+**Result:** 11.0 kN
+**Calc:** Water load on a tank wall strip
+2. What moment does it make about the bottom of the wall?
+**Result:** 5.52 kNm
+**Calc:** Water moment at the base of a tank wall
+
+<details><summary>Hint 1 for 1</summary>
+
+First the pressure at the bottom: `p = 9.81 kN/m3 * 1.5 m * 1.0 m`, in kN/m. Then half of p times the depth.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+p = 9.81 kN/m3 * 1.5 m * 1.0 m
+W = p * 1.5 m / 2
+```
+
+p = 14.7 kN/m at the bottom, so W = **11.0 kN**.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+The total acts a third of the way up from the bottom (the big end): 1.5 ÷ 3 = 0.5 m.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+p = 9.81 kN/m3 * 1.5 m * 1.0 m
+W = p * 1.5 m / 2
+M = W * 1.5 m / 3
+```
+
+M = **5.52 kNm** per metre of wall.
+</details>
+
+### Part 4 · Tributary width: from area, to line, to point (20 min)
+
+**The idea.** Each member collects the load from the area around it, up to halfway to its neighbours. That area is its **tributary** area, and its width is the tributary width (R01's "strip").
+
+- An **area load** × tributary width = a **line load** on a beam or purlin (R01).
+- A line load's **reactions** are point loads on whatever holds that member up (part 1).
+- Where two spans meet on one support, it gets a reaction **from each side**.
+
+A short cut gives the same number: a point load = the area load × the **tributary area** of that point.
+
+On the carport, purlins sit 1.35 m apart across the 5.4 m span, and trusses 3.0 m apart along its 6.0 m length. An inner purlin collects a 1.35 m strip. An edge purlin, P1 or P5, has roof on one side only, so it collects half as much: 0.675 m.
+
+**Worked example.** The load on truss T2 from edge purlin P1, at T2's end joint. P1 spans 3.0 m to each side of T2.
+
+```calc
+w_1 = 0.55 kN/m2 * 0.675 m
+R_1 = w_1 * 3.0 m / 2
+P_end = 2 * R_1
+```
+
+P1 carries 0.371 kN/m and hands 0.557 kN to each truss it rests on. T2 is in the middle, so it gets a reaction from the span on each side: **1.11 kN** at its end joint. The short cut agrees: 0.55 kN/m² × (0.675 m × 3.0 m) = 1.11 kN.
+
+**Try it.** An inner joint of truss T2 carries purlin P2, from both sides. What is the load at that joint?
+**Result:** 2.23 kN
+**Calc:** Joint load on truss T2
+**Project:** carport
+
+<details><summary>Hint 1</summary>
+
+Part 1 found P2's reaction: 1.11 kN at each end. How many P2 spans end on truss T2?
+</details>
+
+<details><summary>Answer</summary>
+
+```calc
+R_2 = 0.743 kN/m * 3.0 m / 2
+P = 2 * R_2
+```
+
+**2.23 kN**: 1.11 kN from each side. The short cut: 0.55 kN/m² × (1.35 m × 3.0 m) = 2.23 kN.
+</details>
+
+### Part 5 · Down to the ground (20 min)
+
+**The idea.** Now follow the load all the way down. At each level: cut the member free (R04), put on the loads handed down from above, find its reactions (R05), and hand them on. A column adds its own weight on the way down.
+
+**Worked example.** The carport's **end** truss T1 has roof on one side only, so each of its joints gets half of T2's: 0.557, 1.11, 1.11, 1.11 and 0.557 kN.
+
+```calc
+P_e = 0.55 kN/m2 * 0.675 m * 1.5 m
+P_i = 0.55 kN/m2 * 1.35 m * 1.5 m
+W = 2 * P_e + 3 * P_i
+R = W / 2
+```
+
+Each joint's tributary area runs 1.5 m along the roof, half the 3.0 m to T2. T1 carries **4.46 kN** in all, symmetric, so each end hands **2.23 kN** to a corner column: half of what T2 hands each of its columns.
+
+```beam
+title Truss T1 (an end truss), as one body
+span 5.4 m
+pin A at 0 m
+roller B at 5.4 m
+load 0.5569 kN at 0 m
+load 1.1138 kN at 1.35 m
+load 1.1138 kN at 2.70 m
+load 1.1138 kN at 4.05 m
+load 0.5569 kN at 5.40 m
+show answers
+```
+
+**Try it.**
+
+1. Truss T2 carries 1.11 kN at each end joint and 2.23 kN at each of its three inner joints. Find its reactions.
+**Result:** 4.46 kN
+**Calc:** Reactions of truss T2
+**Project:** carport
+2. Column C3 takes one end of T2. It is a 100 × 100 × 4 mm steel box, 2.4 m tall, weighing 11.7 kg per metre. What load reaches its footing?
+**Result:** 4.74 kN
+**Calc:** Load down column C3
+**Project:** carport
+3. Beam B1 in the house carries the floor, 19.1 kN/m, and a block wall, 8.40 kN/m (R01). What is its total line load?
+**Result:** 27.5 kN/m
+**Calc:** Total line load on beam B1
+**Project:** house
+4. B1 spans 4.2 m between two columns. Find its reactions.
+**Result:** 57.8 kN
+**Calc:** Reactions of beam B1
+**Project:** house
+5. The column under one end of B1 is 230 × 230 mm concrete (25 kN/m³), 3.0 m tall. What load reaches its footing from B1 and its own weight?
+**Result:** 61.8 kN
+**Calc:** Load down a column under B1
+**Project:** house
+
+<details><summary>Hint 1 for 1</summary>
+
+The truss is symmetric: add the five joint loads and halve them.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+P_e = 0.55 kN/m2 * 0.675 m * 3.0 m
+P_i = 0.55 kN/m2 * 1.35 m * 3.0 m
+W = 2 * P_e + 3 * P_i
+R = W / 2
+```
+
+W = 8.91 kN, so each end takes **4.46 kN**. This truss is the one in the checker's truss mode, from R07.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+The truss's reaction pushes down on the column (R04), and the column's weight adds to it: `11.7 kg/m * 2.4 m * 9.81 m/s2`.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+R = 4.46 kN
+W_c = 11.7 kg/m * 2.4 m * 9.81 m/s2
+N = R + W_c
+```
+
+The column weighs 0.275 kN, so **4.74 kN** reaches the footing.
+</details>
+
+<details><summary>Answer to 3</summary>
+
+```calc
+w = 19.1 kN/m + 8.40 kN/m
+```
+
+**27.5 kN/m**. Both loads run along the whole of B1, so they simply add.
+</details>
+
+<details><summary>Hint 1 for 4</summary>
+
+Part 1: a uniform load along the whole span, so half to each end.
+</details>
+
+<details><summary>Answer to 4</summary>
+
+```calc
+w = 19.1 kN/m + 8.40 kN/m
+R = w * 4.2 m / 2
+```
+
+**57.8 kN** at each end. Check in the checker:
+
+```beam
+title Beam B1
+span 4.2 m
+pin A at 0 m
+roller B at 4.2 m
+udl 27.5 kN/m from 0 m to 4.2 m
+```
+</details>
+
+<details><summary>Answer to 5</summary>
+
+```calc
+R = 57.8 kN
+W_c = 25 kN/m3 * 230 mm * 230 mm * 3.0 m
+N = R + W_c
+```
+
+The column weighs 3.97 kN, so **61.8 kN** reaches its footing from B1. Other beams that meet at the same column add their own reactions; Stage 2 adds them up.
+</details>
+
+Keep each of these in the calc book. The project board then shows both load paths, member by member.
+
+### Break it (30 min)
+
+Cause each fault on purpose in the calc sheet under it. Write what the sheet showed, why, and the fix. Then open the check.
+
+1. The length left out.
+```calc
+R = 0.743 kN/m / 2
+```
+
+<details><summary>Check 1</summary>
+
+0.372 kN/m: still a line load, not a force. A reaction is in kN: multiply by the span first, `0.743 kN/m * 3.0 m / 2` gives 1.11 kN.
+</details>
+
+2. The total put at one end.
+```calc
+B_y = 2.23 kN * 3.0 m / 3.0 m
+```
+
+<details><summary>Check 2</summary>
+
+2.23 kN: all the load on one support. A uniform load's total acts at the middle, 1.5 m from A, so B<sub>y</sub> = 2.23 × 1.5 ÷ 3.0 = 1.11 kN.
+</details>
+
+3. A part-span load taken over the whole span.
+```calc
+W = 10 kN/m * 6.0 m
+```
+
+<details><summary>Check 3</summary>
+
+60.0 kN, three times too much. The load covers only the first 2.0 m: W = 10 × 2.0 = 20.0 kN.
+</details>
+
+4. A triangle's total put at its middle.
+```calc
+M = 11.0 kN * 0.75 m
+```
+
+<details><summary>Check 4</summary>
+
+8.25 kNm, half as much again as the right 5.52 kNm. A triangle's total acts a third of the way from the big end, 0.5 m, not halfway.
+</details>
+
+5. A triangle without the half.
+```calc
+W = 14.7 kN/m * 1.5 m
+```
+
+<details><summary>Check 5</summary>
+
+22.1 kN: twice the right 11.0 kN. That's a rectangle as deep as the triangle's biggest value. A triangle's area is half: `14.7 kN/m * 1.5 m / 2`.
+</details>
+
+6. An edge purlin given a full strip.
+```calc
+w_1 = 0.55 kN/m2 * 1.35 m
+```
+
+<details><summary>Check 6</summary>
+
+0.743 kN/m, but P1 has roof on one side only: its strip runs to halfway to P2, 0.675 m. The right load is 0.371 kN/m. Over-loading an edge member is safe but wasteful; under-loading an inner one is dangerous.
+</details>
+
+7. A joint given one side only.
+```calc
+P = 0.743 kN/m * 3.0 m / 2
+```
+
+<details><summary>Check 7</summary>
+
+1.11 kN: one purlin span's reaction. An inner truss gets a span from **each** side, so its joint takes 2.23 kN. Only the end trusses, T1 and T3, have one side.
+</details>
+
+8. An area load used as a line load.
+```calc
+R = 0.55 kN/m2 * 3.0 m / 2
+```
+
+<details><summary>Check 8</summary>
+
+0.825 kN/m: the unit shows a step is missing. A kN/m² load needs the tributary width before it becomes kN/m: × 1.35 m first.
+</details>
+
+9. The column's weight forgotten.
+```calc
+N = 4.46 kN
+```
+
+<details><summary>Check 9</summary>
+
+4.46 kN reaches the top of the column, but the footing also carries the column itself: 4.74 kN. Small here; for the house's concrete column it's 3.97 kN, and for a tall building's columns it adds up floor by floor.
+</details>
+
+10. No sheet. The whole carport roof weighs about 0.55 kN/m² × 5.4 m × 6.0 m = 17.8 kN. Someone says each of its six columns carries 17.8 kN. Believable?
+
+<details><summary>Check 10</summary>
+
+No. The columns share the 17.8 kN: about 4.46 kN each under T2, and 2.23 kN at each corner. 6 × 17.8 kN would be the roof counted six times. The column loads must add back up to the total: 2 × 4.46 + 4 × 2.23 = 17.8 kN.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+| | |
+|---|---|
+| uniform load | total w × L, at the middle of the loaded length |
+| simply supported, loaded all along | each reaction wL/2 |
+| triangle | total ½ w<sub>max</sub> L, a third of L from the big end |
+| tributary width | halfway to each neighbour; an edge member gets half |
+| area load × tributary width | line load |
+| line load's reactions | point loads on the member below |
+| two spans on one support | a reaction from each side |
+| load path | roof → purlins → trusses → columns → footings |
+
+**Three habits**
+
+1. Spread loads stay spread on the beam; the total at its centre is only for the reactions.
+2. Check the units at each step: kN/m², kN/m, kN.
+3. At the bottom of a load path, check the reactions add up to the total load.
+
+### Do it cold (10 min)
+
+No notes, no AI, no scrolling back. Time yourself.
+
+1. A 4.0 m beam carries 6.0 kN/m along its whole span. Find its reactions.
+2. The same beam carries 6.0 kN/m over its first 1.0 m only, and 8.0 kN at 3.0 m. Find A<sub>y</sub> and B<sub>y</sub>.
+3. A roof loads 0.60 kN/m²; purlins are 1.2 m apart and span 4.0 m between rafters. Find the load an inner rafter joint gets from the purlins.
+
+<details><summary>What the sheet should show</summary>
+
+1. W = 24.0 kN, so **12.0 kN** each.
+2. W = 6.0 kN at 0.5 m. B<sub>y</sub> = (6.0 × 0.5 + 8.0 × 3.0) ÷ 4.0 = **6.75 kN**; A<sub>y</sub> = 14.0 − 6.75 = **7.25 kN**.
+3. Line load 0.60 × 1.2 = 0.720 kN/m; each purlin end 0.720 × 4.0 ÷ 2 = 1.44 kN; two spans meet: **2.88 kN** (or 0.60 × 1.2 × 4.0).
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**.
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"How does the carport's roof load reach the ground, and what happens to it at each step?"*
+
+### Comeback variants
+
+- **Part 1.** A 6.0 m beam carrying 3.5 kN/m along its span. Find its reactions, then check them in the checker.
+- **Part 2.** A 6.0 m beam with 5.0 kN/m from 2.0 m to 6.0 m, and 12 kN at 1.0 m. Find both reactions.
+- **Part 3.** Soil pressure on a 1.0 m strip of a 2.4 m retaining wall grows from 0 to 30 kN/m. Find its total and its moment at the base.
+- **Part 4.** Purlins 1.5 m apart spanning 4.5 m, on a roof of 0.50 kN/m². Find an inner and an edge purlin's line loads, and an inner joint's load.
+- **Part 5.** Follow the house's B1 load down a 3.0 m column of 300 × 300 mm concrete instead. What reaches the footing?
+
+### Self-check quiz S1.Q06
+
+1. A beam carries 5 kN/m over 4 m. What is the total, and where does it act?
+2. What are the reactions of a simply supported beam with w along its whole span L?
+3. A spread load covers 2.0 m to 5.0 m of a beam. Where does its total act, measured from A?
+4. What is the total of a triangular load, and where does it act?
+5. Why does water press on a tank wall as a triangle?
+6. What is a tributary width?
+7. Why does an edge purlin carry half the load of an inner one?
+8. An area load is 0.55 kN/m² and the tributary width is 1.35 m. What is the line load?
+9. Why does an inner truss joint get twice a purlin's end reaction?
+10. What is the tributary area of a joint, and how does it give the joint's load?
+11. What does a column add to the load on the way down?
+12. How do you check a load path at the bottom?
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; S1.Q06 ≥ 80%.
+
+**Then, outside:** *Engineering Statics* ch. 7.8, on Sun 10 Jan, with R05's chapter. The same Sunday's field-log spot: trace the load path of a roof going up, or an open carport.
+
+---
+
 ## Answer key
 
 <details><summary><b>S1.Q00</b></summary>
@@ -1494,4 +3099,52 @@ Out loud, two minutes, no notes: *"What is a moment, how do I find the lever arm
 10. The force was **divided** by the distance instead of multiplied.
 11. It leaves the answer in kNm (a moment), not m. Divide by the **total load**.
 12. About **3 kNm**.
+</details>
+
+<details><summary><b>S1.Q04</b></summary>
+
+1. The force, or moment, a support gives back to stop the structure moving.
+2. One, at right angles to the surface it rests on: for a beam on a wall, straight up.
+3. With two pins it can't grow and shrink with heat, so it pushes its supports apart, and its four reactions can't be found by statics. A roller at one end lets it move along.
+4. A fixed support. With a pin or a roller it would swing down: it needs the support's moment.
+5. Four: A<sub>x</sub>, A<sub>y</sub>, M<sub>A</sub> and B<sub>y</sub>.
+6. Cut the body free; draw every load; put the reactions where the supports were, and name them; choose a direction for each; mark the distances.
+7. A<sub>y</sub> acts down: the other way from the arrow.
+8. 8 × sin 30° = 4.00 kN.
+9. A pin's (or a fixed support's) force along the beam, A<sub>x</sub>. A roller can't hold it.
+10. At its middle.
+11. It pushes down on C3 with 4.46 kN: action and reaction.
+12. Equations need forces. With the supports drawn instead of their reactions, the body isn't cut free, and the unknowns aren't on the diagram.
+</details>
+
+<details><summary><b>S1.Q05</b></summary>
+
+1. ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0, ΣM = 0.
+2. Its own reactions have no lever arm about it, so they drop out and one unknown is left.
+3. 12 × 2 ÷ 6 = 4.00 kN.
+4. Take moments about B as well; and check the reactions add up to the loads.
+5. The pin's A<sub>x</sub> (or a fixed support's). Never the roller.
+6. To the left, so it's negative with right as positive.
+7. Two forces and a moment: A<sub>x</sub>, A<sub>y</sub> and M<sub>A</sub>.
+8. 4 × 2 = 8.00 kNm.
+9. It acts the other way: it pulls. The connection must be able to hold the beam down, with bolts or straps.
+10. Into the moment sum only, with its sign. It doesn't enter the force sums.
+11. Unstable, solvable (statically determinate) or indeterminate.
+12. All three reactions act at that point, so none has a lever arm about it. Nothing stops the beam turning there.
+</details>
+
+<details><summary><b>S1.Q06</b></summary>
+
+1. 20 kN, acting at the middle, 2 m from either end.
+2. wL/2 at each end.
+3. At 3.5 m: the middle of the loaded length.
+4. ½ × w<sub>max</sub> × L, acting a third of L from the big end.
+5. The pressure grows with depth, from nothing at the surface to its largest at the bottom.
+6. The width of the strip a member collects load from: halfway to its neighbour on each side.
+7. It has roof on one side only, so its strip runs to halfway to the next purlin: half as wide.
+8. 0.55 × 1.35 = 0.743 kN/m.
+9. A purlin span ends on it from each side, and each hands it one end reaction.
+10. The area it collects from: halfway to its neighbours each way. The area load times that area gives the joint load.
+11. Its own weight.
+12. Add up the reactions at the bottom and check they equal the total load on the top.
 </details>
