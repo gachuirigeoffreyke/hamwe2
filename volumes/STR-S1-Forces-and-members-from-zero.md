@@ -4,10 +4,10 @@
 
 | Field | Value |
 |---|---|
-| Version / date | 0.2 · 10 Dec 2026 (batch 2: R04–R06, built into HAMWE 2 0.14) |
+| Version / date | 0.3 · 11 Dec 2026 (batch 3: R07–R09, built into HAMWE 2 0.16) |
 | Replaces | STR-V01's modules M01–M10 and the week-one setup. V01 stays in Learn as a reference volume |
 | Prerequisites | None. Assumes school arithmetic and nothing else |
-| Hour budget | Lesson zero 0.5 h · R01 4 h · R02 5 h · R03 4 h · R04 4 h · R05 5 h · R06 4 h (R07 on arrive in later batches) |
+| Hour budget | Lesson zero 0.5 h · R01 4 h · R02 5 h · R03 4 h · R04 4 h · R05 5 h · R06 4 h · R07 5 h · R08 4 h · R09 5 h (R10 on arrive in later batches) |
 | AI | Explains only. See lesson zero, part 4, in Software's pilot volume |
 | Codes | None in Stage 1. Loads are given in each question; Stage 2 brings the Eurocodes, with BS alongside |
 
@@ -72,7 +72,22 @@ At about 2 hours each weekday, with 25 Dec and 1 Jan off. *Engineering Statics: 
 | Thu 31 Dec | R06 parts 2–4 |
 | Mon 4 Jan | R06 part 5 to the end check |
 
-Sundays: *Engineering Statics* ch. 4 on Sun 27 Dec; ch. 5.1–5.4 on Sun 3 Jan; ch. 5.6–5.7 and 7.8 on Sun 10 Jan, each with that week's field-log spot. R07 to R09 arrive in a later batch, before Mon 4 Jan.
+Sundays: *Engineering Statics* ch. 4 on Sun 27 Dec; ch. 5.1–5.4 on Sun 3 Jan; ch. 5.6–5.7 and 7.8 on Sun 10 Jan, each with that week's field-log spot.
+
+**Batch 3 (Mon 4 – Wed 13 Jan).** Built into HAMWE 2 0.16. About 2 hours each weekday.
+
+| Day | Do |
+|---|---|
+| Mon 4 Jan | R06 part 5 to the end check · R07 why, part 1 |
+| Tue 5 Jan | R07 parts 2–4 |
+| Wed 6 Jan | R07 parts 5–6, Break it to the end check |
+| Thu 7 Jan | R08 why, parts 1–3 |
+| Fri 8 Jan | R08 parts 4–5, Break it to the end check · R09 why, part 1 |
+| Mon 11 Jan | R09 parts 2–4 |
+| Tue 12 Jan | R09 parts 5–6, Break it |
+| Wed 13 Jan | R09 summary to the end check |
+
+Sundays: *Engineering Statics* ch. 6.1–6.5 on Sun 17 Jan (trusses), and ch. 8.1–8.6 on Sun 24 Jan (inside a beam), each with that week's field-log spot. R10 to R12 arrive in 0.17, before Wed 13 Jan.
 
 ### 0.4 How it works in HAMWE
 
@@ -81,6 +96,8 @@ Each calculation Try it has three steps: **Estimate first** (a rough number, loc
 From HAMWE 2 0.14, two more tools:
 
 - **The beam checker.** Lessons draw their beams. Under each drawing, **Open in the checker** opens it over the lesson. There you can switch between the beam, its free-body diagram and its loads' totals, change the supports and loads, and put in your own reactions: **Check mine** compares them, and if any differ it asks you to diagnose first, before **Show the checker's reactions**. It also says whether a beam is solvable, unstable or indeterminate (R05). **Keep as a model** files it in the calc book's Checker tab, numbered M-001 on.
+- **The truss checker** (from 0.16). Lessons draw their trusses too, with **Open in the checker** under each. Joints, members, supports and joint loads are set in a form; it says whether the truss is solvable (members + reactions = 2 × joints), unstable or indeterminate. Put in your member forces, tension + and compression −, and **Check mine**. If any differ it asks you to diagnose first; opening a joint's free-body diagram, with its two equations written out, counts as needed help. **Show the checker's forces** colours each member: compression in clay, tension in blue, thicker for bigger forces, zero-force members dashed. Trusses are kept as models beside the beams.
+- **Shear and moment** (from 0.16), a fourth view in the beam checker: the shear force and bending moment diagrams under the beam, with their key values and the biggest moment. Type a position into **cut at** to read V and M there.
 - **The project board**, the calc book's Projects tab. Each project's load path, level by level, from roof to footings. A member turns **Found** when you've kept its calcs from the lessons, and shows your numbers; the side panel lists its calcs, what it hands down, and what comes next.
 
 ### 0.5 Units and signs used throughout
@@ -3042,6 +3059,1776 @@ Out loud, two minutes, no notes: *"How does the carport's roof load reach the gr
 
 ---
 
+## [S1.R07] Trusses I: the method of joints
+
+**Time:** about 5 h over three sittings. **AI:** explains only.
+**You need:** R02, R05 and R06.
+**Practice:** the calc sheet and the truss checker in HAMWE, then pencil and paper.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Say** what a truss is, and why each of its members only pulls or pushes.
+2. **Split** a sloping member's force into its across and up parts, using the slope's lengths.
+3. **Count** members, reactions and joints to say whether a truss is solvable, unstable or indeterminate.
+4. **Find** member forces joint by joint, and tell tension from compression by the sign.
+5. **Spot** zero-force members without a calculation.
+6. **Find** the forces in the end panel of the carport's truss T2.
+
+### Why this lesson (5 min)
+
+R06 left the carport's truss T2 as one body: five joint loads on top (1.11, 2.23, 2.23, 2.23 and 1.11 kN) and 4.46 kN down into each column. Between the roof and the columns, the load travels through 17 slim steel members. Which of them are pushed, which are pulled, and how hard? R12 to R16 size each member from that answer.
+
+Trusses are everywhere you look up: roof trusses, carports, fuel station canopies, bridges, telecom masts, the frames under solar panels. They are light because every member carries load along its length, which is the most efficient way steel can work.
+
+### Part 1 · What a truss is (15 min)
+
+**The idea.** A **truss** is a frame of straight members joined at their ends, built from triangles. A triangle can't change shape without a member changing length; a square can fold flat. That's why every truss you see is triangles.
+
+To analyse one, take three simplifications:
+
+- the joints are **pins**: they hold the members together but don't stop them turning;
+- loads arrive **only at the joints** (the purlins sit on T2's top joints, R06);
+- each member's own weight is small next to the loads; if you need it, put half at each end joint.
+
+Then every member has forces at its two ends only. For it to balance (R05), those two forces must be equal, opposite and **along the member's line**. So a truss member only ever **pulls** (tension) or **pushes** (compression). That one fact makes trusses easy to solve.
+
+Real joints are bolted or welded, so they do resist some turning. For slim members it makes little difference, and the pin model is what every first design uses.
+
+**Worked example.** The simplest truss: one triangle. A is a pin, B a roller, and a 10 kN load hangs at the top joint C.
+
+```truss
+title A one-triangle truss
+joint A at 0, 0
+joint B at 4.0, 0
+joint C at 2.0, 1.5
+members A-B B-C C-A
+pin A
+roller B
+load 10 kN at C
+```
+
+Each sloping member runs 2.0 m across and 1.5 m up, so its length is √(2.0² + 1.5²) = 2.5 m (R02's Pythagoras).
+
+**Try it.** T2's diagonal U0–L1 runs one panel across (1.35 m) and the truss's depth up (0.60 m).
+
+1. How long is it?
+**Result:** 1.48 m
+**Calc:** Length of a diagonal of truss T2
+2. It's a 50 × 50 × 3 mm steel box weighing 4.25 kg per metre. Shared between its two end joints, how much of its weight goes to each?
+**Result:** 0.0308 kN
+
+<details><summary>Hint 1 for 1</summary>
+
+Pythagoras: the length is √(across² + up²). In the sheet, square each length in brackets: `sqrt((1.35 m)^2 + (0.60 m)^2)`.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+L = sqrt((1.35 m)^2 + (0.60 m)^2)
+```
+
+**1.48 m.** Write `(1.35 m)^2`, not `1.35 m^2`: the second means 1.35 square metres.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+Weight = mass per metre × length × g (R01), then half to each end.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+L = sqrt((1.35 m)^2 + (0.60 m)^2)
+W = 4.25 kg/m * L * 9.81 m/s2
+W_end = W / 2
+```
+
+**0.0308 kN** at each end: about 1.4% of the 2.23 kN on an inner joint. Small enough to leave out in Stage 1.
+</details>
+
+### Part 2 · Pulls, pushes and a member's parts (15 min)
+
+**The idea.** At a joint, a member in **tension** pulls the joint towards the member's middle. A member in **compression** pushes the joint away.
+
+You rarely know which it is before you start, so use one rule every time:
+
+- **draw every unknown member force pulling away from the joint**, as if it were in tension;
+- solve: a **plus** answer is **tension**, a **minus** answer is **compression**.
+
+The member's force is the same at both of its ends, with the same sign. Find it at one joint and you know it at the other.
+
+A sloping member's force has an **across** part and an **up** part. You don't need its angle: the member's own lengths give the shares (R02's similar triangles).
+
+- across part = force × across ÷ length
+- up part = force × up ÷ length
+
+**Worked example.** In the one-triangle truss, member C–A carries 8.33 kN in compression. It runs 2.0 m across and 1.5 m up, 2.5 m long.
+
+```calc
+F = 8.333 kN
+F_x = F * 2.0 m / 2.5 m
+F_y = F * 1.5 m / 2.5 m
+```
+
+Its across part is **6.67 kN** and its up part **5.00 kN**. Check: √(6.67² + 5.00²) = 8.33 kN.
+
+**Try it.** T2's diagonal U0–L1 carries 8.23 kN. Find its across part and its up part.
+**Result:** 7.52 kN; 3.34 kN
+
+<details><summary>Hint 1</summary>
+
+Across 1.35 m, up 0.60 m, length 1.48 m from part 1. Multiply the force by each share.
+</details>
+
+<details><summary>Answer</summary>
+
+```calc
+L = sqrt((1.35 m)^2 + (0.60 m)^2)
+F_x = 8.23 kN * 1.35 m / L
+F_y = 8.23 kN * 0.60 m / L
+```
+
+**7.52 kN** across and **3.34 kN** up. Keep both: you'll meet them again in part 6.
+</details>
+
+### Part 3 · Will it stand? Counting (15 min)
+
+**The idea.** Each joint is a point. A point has no size, so moments about it say nothing new: each joint gives **two** equations, ΣF<sub>x</sub> = 0 and ΣF<sub>y</sub> = 0 (R02's balance at a point).
+
+The unknowns are the **m** member forces and the **r** reactions. With **j** joints:
+
+- **m + r = 2j**: just enough equations. Solvable, if the shape is sound.
+- **m + r < 2j**: too few members or supports. It moves: **unstable**.
+- **m + r > 2j**: more unknowns than equations. **Indeterminate**: Stage 3 solves these.
+
+The count is needed but it isn't enough. Take a diagonal out of one panel and put an extra one in another: the count still works, but the panel without a diagonal folds. Look for a triangle in every panel.
+
+**Worked example.** Truss T2 has 10 joints (L0 to L4 along the bottom, U0 to U4 along the top), 17 members, a pin (2 reactions) and a roller (1).
+
+```calc
+n = 17 + 2 + 1
+e = 2 * 10
+```
+
+20 = 20: solvable. The checker says the same in its status line: *Solvable: 17 members + 3 reactions = 2 × 10 joints*.
+
+```truss
+title Truss T2
+joint L0 at 0, 0
+joint L1 at 1.35, 0
+joint L2 at 2.70, 0
+joint L3 at 4.05, 0
+joint L4 at 5.40, 0
+joint U0 at 0, 0.60
+joint U1 at 1.35, 0.60
+joint U2 at 2.70, 0.60
+joint U3 at 4.05, 0.60
+joint U4 at 5.40, 0.60
+members L0-L1 L1-L2 L2-L3 L3-L4 U0-U1 U1-U2 U2-U3 U3-U4
+members L0-U0 L1-U1 L2-U2 L3-U3 L4-U4 U0-L1 U1-L2 U3-L2 U4-L3
+pin L0
+roller L4
+load 1.1138 kN at U0
+load 2.2275 kN at U1
+load 2.2275 kN at U2
+load 2.2275 kN at U3
+load 1.1138 kN at U4
+```
+
+**Try it.**
+
+1. A roof truss has 9 joints, a pin and a roller. How many members make it just solvable?
+**Result:** 15
+2. Another has 6 joints, 10 members, a pin and a roller. Work out m + r and 2j. Solvable, unstable or indeterminate?
+**Result:** 13; 12
+
+<details><summary>Hint 1 for 1</summary>
+
+m + r = 2j, so m = 2j − r. A pin and a roller give 3 reactions.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+m = 2 * 9 - 3
+```
+
+**15 members.**
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+n = 10 + 3
+e = 2 * 6
+```
+
+13 > 12: one unknown too many, so it's **indeterminate**. One member could come out and the truss would still stand, if every panel keeps its triangle.
+</details>
+
+### Part 4 · The method of joints (25 min)
+
+**The idea.** Walk the truss joint by joint:
+
+1. **Reactions first**, from the whole truss (R05).
+2. **Pick a joint with no more than two unknown members.** Usually a support.
+3. **Draw its free-body diagram:** the joint, its load or reaction, and every member force pulling away.
+4. **Write ΣF<sub>x</sub> = 0 and ΣF<sub>y</sub> = 0.** If only one unknown has an up part, start with ΣF<sub>y</sub>: it gives that one directly.
+5. **Carry what you found** to the next joint along: same member, same force, same sign.
+6. Repeat until every member is known. The last joint is a free check: its equations should balance with nothing left over.
+
+**Worked example.** The one-triangle truss. By symmetry, A<sub>y</sub> = B<sub>y</sub> = 5.00 kN, and A<sub>x</sub> = 0.
+
+```truss
+title Joint A, cut free
+joint A at 0, 0
+joint B at 4.0, 0
+joint C at 2.0, 1.5
+members A-B B-C C-A
+pin A
+roller B
+load 10 kN at C
+show joint A eq
+```
+
+At A, two members: A–C (up and right, 1.5 up per 2.5 along) and A–B (right). Only A–C has an up part, so ΣF<sub>y</sub> first:
+
+```calc
+F_AC = -5.00 kN * 2.5 m / 1.5 m
+F_AB = -F_AC * 2.0 m / 2.5 m
+```
+
+F<sub>AC</sub> = **−8.33 kN**: compression. F<sub>AB</sub> = **6.67 kN**: tension. The rafters push and the tie at the bottom pulls, which is how every simple roof works. Joint C is the check: two 8.33 kN pushes, each with an up part of 5.00 kN, hold up the 10 kN.
+
+```truss
+title The answers
+joint A at 0, 0
+joint B at 4.0, 0
+joint C at 2.0, 1.5
+members A-B B-C C-A
+pin A
+roller B
+load 10 kN at C
+show answers
+```
+
+**Try it.** A small pitched roof truss: span 6.0 m in two 3.0 m halves, rising 2.0 m at the middle, with 4.0 kN at each of the three top joints D, E and F. A is a pin and C a roller, so each takes 6.0 kN.
+
+```truss
+title A pitched roof truss
+joint A at 0, 0
+joint B at 3.0, 0
+joint C at 6.0, 0
+joint D at 1.5, 1.0
+joint E at 3.0, 2.0
+joint F at 4.5, 1.0
+members A-B B-C A-D D-E E-F F-C D-B B-E B-F
+pin A
+roller C
+load 4.0 kN at D
+load 4.0 kN at E
+load 4.0 kN at F
+```
+
+1. At joint A: find the forces in A–D and A–B.
+**Result:** −10.8 kN; 9.00 kN
+2. At joint D: find the forces in D–E and D–B.
+**Result:** −7.21 kN; −3.61 kN
+
+<details><summary>Hint 1 for 1</summary>
+
+A–D runs 1.5 m across and 1.0 m up. Its length is √(1.5² + 1.0²). At A, only A–D has an up part: ΣF<sub>y</sub> = 6.0 kN + F<sub>AD</sub> × 1.0 ÷ L = 0.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+L = sqrt((1.5 m)^2 + (1.0 m)^2)
+F_AD = -6.0 kN * L / 1.0 m
+F_AB = -F_AD * 1.5 m / L
+```
+
+F<sub>AD</sub> = **−10.8 kN** (compression) and F<sub>AB</sub> = **9.00 kN** (tension).
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+At D, A–D is known (−10.8 kN), and both unknowns slope. From D, A–D points down-left, D–E up-right and D–B down-right, all with the same 1.5 : 1.0 slope. Divide each equation by the share they all have.
+</details>
+
+<details><summary>Hint 2 for 2</summary>
+
+Sideways: F<sub>DE</sub> + F<sub>DB</sub> = F<sub>AD</sub>. Up: F<sub>DE</sub> − F<sub>DB</sub> = F<sub>AD</sub> + 4.0 kN × L ÷ 1.0 m. Add the two, then subtract them.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+L = sqrt((1.5 m)^2 + (1.0 m)^2)
+F_AD = -6.0 kN * L / 1.0 m
+S = F_AD
+D = F_AD + 4.0 kN * L / 1.0 m
+F_DE = (S + D) / 2
+F_DB = (S - D) / 2
+```
+
+F<sub>DE</sub> = **−7.21 kN** and F<sub>DB</sub> = **−3.61 kN**: both compression. Open the truss in the checker to see the rest.
+</details>
+
+### Part 5 · Zero-force members (15 min)
+
+**The idea.** Some members carry nothing under a given load. You can spot them before any sum:
+
+- **At an unloaded joint with three members, two of them in line,** the third carries nothing. The two in line balance each other; nothing else can balance the third's push or pull.
+- **At an unloaded joint with only two members, not in line,** both carry nothing.
+- The same holds wherever **all the forces at a joint but one lie along one line**, reactions included: that one is zero.
+
+Why build a member that carries nothing? Because it carries something under **other** loads (wind lifting the roof, a hoist hung from a joint, a person on the bottom chord), it stops long compressed members bowing sideways, and it holds the shape while the truss goes up.
+
+**Worked example.** A footbridge truss: six 2.0 m panels, 2.0 m deep, with 10 kN at each of the five inner bottom joints, where the deck sits.
+
+```truss
+title A footbridge truss
+joint L0 at 0, 0
+joint L1 at 2.0, 0
+joint L2 at 4.0, 0
+joint L3 at 6.0, 0
+joint L4 at 8.0, 0
+joint L5 at 10.0, 0
+joint L6 at 12.0, 0
+joint U1 at 2.0, 2.0
+joint U2 at 4.0, 2.0
+joint U3 at 6.0, 2.0
+joint U4 at 8.0, 2.0
+joint U5 at 10.0, 2.0
+members L0-L1 L1-L2 L2-L3 L3-L4 L4-L5 L5-L6 U1-U2 U2-U3
+members U3-U4 U4-U5 L0-U1 U5-L6 L1-U1 L2-U2 L3-U3 L4-U4
+members L5-U5 U1-L2 U2-L3 U4-L3 U5-L4
+pin L0
+roller L6
+load 10 kN at L1
+load 10 kN at L2
+load 10 kN at L3
+load 10 kN at L4
+load 10 kN at L5
+```
+
+Look at joint U3, at the top middle. It has no load, and three members: U2–U3 and U3–U4 in line along the top, and the post U3–L3 going down. ΣF<sub>y</sub> at U3 has only one force in it, so F<sub>U3–L3</sub> = 0. In the checker's **Forces** view it shows dashed.
+
+**Try it.**
+
+1. Truss T2 carries only its five roof loads, all straight down. Which of its members carry nothing, and which joint shows it?
+2. A 2.0 kN lamp is hung from the footbridge's top joint U3. What does post U3–L3 carry now?
+**Result:** −2.00 kN
+
+<details><summary>Hint 1 for 1</summary>
+
+Every load on T2 is vertical, so its pin takes no sideways force: L0<sub>x</sub> = 0. Now look at joint L0's forces: which one isn't vertical?
+</details>
+
+<details><summary>Answer to 1</summary>
+
+**L0–L1 and L3–L4.** At L0 the reaction and the post L0–U0 are vertical, and L0<sub>x</sub> = 0, so the only sideways force left is L0–L1's: it must be zero. The roller end, L4, is the same. They're still worth building: a sideways load, wind on the end of the carport, would load them.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+At U3 the two top members still balance each other sideways. What's left to hold the lamp up?
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+F_post = -2.0 kN
+```
+
+ΣF<sub>y</sub> at U3: −F<sub>U3–L3</sub> − 2.0 kN = 0, so F<sub>U3–L3</sub> = **−2.00 kN**: the post now pushes up on U3, in compression. "Zero-force" belongs to a load case, not to a member.
+</details>
+
+### Part 6 · Truss T2's end panel (25 min)
+
+**The idea.** Now the carport. T2's joints, from R06: loads of **1.11 kN** at U0 and U4, **2.23 kN** at U1, U2 and U3, and reactions of **4.46 kN** up at L0 and L4. The panels are 1.35 m wide and the truss 0.60 m deep, so every diagonal is 1.48 m long.
+
+The order to walk the end panel:
+
+- **L0**: two members, the post L0–U0 and the bottom chord L0–L1. ΣF<sub>y</sub> gives the post.
+- **U0**: now only U0–U1 and U0–L1 are unknown. ΣF<sub>y</sub> gives the diagonal (only it has an up part), ΣF<sub>x</sub> the top chord.
+- **L1**: U0–L1 is known, leaving the post L1–U1 and the bottom chord L1–L2.
+
+**Worked example.** Joint L0. The reaction pushes it up with 4.46 kN. Draw the post pulling away from L0, up into the truss, and the bottom chord pulling to the right. ΣF<sub>y</sub>: 4.46 kN + F<sub>L0–U0</sub> = 0, so F<sub>L0–U0</sub> = −4.46 kN: the post is in **compression**, pushing the joint down onto the column, as it must. ΣF<sub>x</sub>: F<sub>L0–L1</sub> + L0<sub>x</sub> = 0, and L0<sub>x</sub> = 0, so F<sub>L0–L1</sub> = 0, as part 5 found.
+
+```truss
+title Joint U0, cut free
+joint L0 at 0, 0
+joint L1 at 1.35, 0
+joint L2 at 2.70, 0
+joint L3 at 4.05, 0
+joint L4 at 5.40, 0
+joint U0 at 0, 0.60
+joint U1 at 1.35, 0.60
+joint U2 at 2.70, 0.60
+joint U3 at 4.05, 0.60
+joint U4 at 5.40, 0.60
+members L0-L1 L1-L2 L2-L3 L3-L4 U0-U1 U1-U2 U2-U3 U3-U4
+members L0-U0 L1-U1 L2-U2 L3-U3 L4-U4 U0-L1 U1-L2 U3-L2 U4-L3
+pin L0
+roller L4
+load 1.1138 kN at U0
+load 2.2275 kN at U1
+load 2.2275 kN at U2
+load 2.2275 kN at U3
+load 1.1138 kN at U4
+show joint U0 eq
+```
+
+At U0, the post's −4.46 kN enters ΣF<sub>y</sub> as a push **up** on U0: −F<sub>L0–U0</sub> = +4.46 kN. Watch that sign: it's the one most often lost.
+
+**Try it.** The lesson's answers carry R06's unrounded numbers (4.455, 1.114 and 2.228 kN), so yours may differ in the last figure. The check allows 2%.
+
+1. Find the forces in the post L0–U0, the diagonal U0–L1 and the top chord U0–U1.
+**Result:** −4.46 kN; 8.23 kN; −7.52 kN
+**Calc:** End-panel forces of truss T2
+**Project:** carport
+2. Go on to joint L1: find the post L1–U1 and the bottom chord L1–L2.
+**Result:** −3.34 kN; 7.52 kN
+**Calc:** Forces at joint L1 of truss T2
+**Project:** carport
+
+<details><summary>Hint 1 for 1</summary>
+
+The post comes from L0 (the worked example). At U0, ΣF<sub>y</sub>: +4.46 − 1.11 − F<sub>U0–L1</sub> × 0.60 ÷ 1.48 = 0. The diagonal pulls U0 down and to the right.
+</details>
+
+<details><summary>Hint 2 for 1</summary>
+
+ΣF<sub>x</sub> at U0: F<sub>U0–U1</sub> + F<sub>U0–L1</sub> × 1.35 ÷ 1.48 = 0.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+P_e = 0.55 kN/m2 * 0.675 m * 3.0 m
+P_i = 0.55 kN/m2 * 1.35 m * 3.0 m
+R = (2 * P_e + 3 * P_i) / 2
+L = sqrt((1.35 m)^2 + (0.60 m)^2)
+F_post = -R
+F_d = (R - P_e) * L / 0.60 m
+F_top = -F_d * 1.35 m / L
+```
+
+Post **−4.46 kN** (compression), diagonal **8.23 kN** (tension), top chord **−7.52 kN** (compression). This is a **Pratt** truss: its diagonals slope down towards the middle, so under roof loads they pull, and the short posts push.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+At L1, U0–L1 pulls L1 up and to the left: up part 8.23 × 0.60 ÷ 1.48, across part 8.23 × 1.35 ÷ 1.48. L0–L1 is zero.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+F_d = 8.23 kN
+L = sqrt((1.35 m)^2 + (0.60 m)^2)
+F_post = -F_d * 0.60 m / L
+F_bot = F_d * 1.35 m / L
+```
+
+Post L1–U1 **−3.34 kN**, bottom chord L1–L2 **7.52 kN**. Now open T2 in the checker below: put in your seven forces and three reactions, and **Check mine**. Keep it as a model under the carport.
+
+```truss
+title Truss T2
+joint L0 at 0, 0
+joint L1 at 1.35, 0
+joint L2 at 2.70, 0
+joint L3 at 4.05, 0
+joint L4 at 5.40, 0
+joint U0 at 0, 0.60
+joint U1 at 1.35, 0.60
+joint U2 at 2.70, 0.60
+joint U3 at 4.05, 0.60
+joint U4 at 5.40, 0.60
+members L0-L1 L1-L2 L2-L3 L3-L4 U0-U1 U1-U2 U2-U3 U3-U4
+members L0-U0 L1-U1 L2-U2 L3-U3 L4-U4 U0-L1 U1-L2 U3-L2 U4-L3
+pin L0
+roller L4
+load 1.1138 kN at U0
+load 2.2275 kN at U1
+load 2.2275 kN at U2
+load 2.2275 kN at U3
+load 1.1138 kN at U4
+```
+</details>
+
+### Break it (30 min)
+
+Cause each fault on purpose in the calc sheet under it. Write what the sheet showed, why, and the fix. Then open the check.
+
+1. The across share used for the up part.
+```calc
+F_d = 3.34 kN * 1.48 m / 1.35 m
+```
+
+<details><summary>Check 1</summary>
+
+3.66 kN. At U0 the diagonal's **up** part must hold 3.34 kN, and the up share is 0.60 ÷ 1.48. So F = 3.34 × 1.48 ÷ 0.60 = 8.23 kN. Dividing by the across length gives a force that's far too small.
+</details>
+
+2. The slope's length added up instead of found by Pythagoras.
+```calc
+L = 1.35 m + 0.60 m
+```
+
+<details><summary>Check 2</summary>
+
+1.95 m. The diagonal is the long side of a right triangle: √(1.35² + 0.60²) = 1.48 m. Any member's length is shorter than its across and up added.
+</details>
+
+3. The top chord's force written without its sign.
+```calc
+F_top = 8.23 kN * 1.35 m / 1.48 m
+```
+
+<details><summary>Check 3</summary>
+
+7.51 kN, as if in tension. ΣF<sub>x</sub> at U0: F<sub>U0–U1</sub> + 7.51 kN = 0, so F<sub>U0–U1</sub> = −7.52 kN: compression. A top chord of a simply supported truss is pushed; a bottom chord is pulled.
+</details>
+
+4. Joint U0 done without the post.
+```calc
+F_d = 1.11 kN * 1.48 m / 0.60 m
+```
+
+<details><summary>Check 4</summary>
+
+2.74 kN. Only the 1.11 kN load was balanced. The post L0–U0 pushes up on U0 with 4.46 kN too, so the diagonal's up part is 4.46 − 1.11 = 3.34 kN, and F = 8.23 kN.
+</details>
+
+5. Every joint given a full load.
+```calc
+R = 5 * 2.23 kN / 2
+```
+
+<details><summary>Check 5</summary>
+
+5.58 kN. The end joints U0 and U4 collect half a strip of roof each (R06), so they get 1.11 kN, not 2.23 kN. The reaction is (2 × 1.11 + 3 × 2.23) ÷ 2 = 4.46 kN.
+</details>
+
+6. Only the top joints counted.
+```calc
+n = 17 + 3
+e = 2 * 5
+```
+
+<details><summary>Check 6</summary>
+
+20 against 10: it looks badly indeterminate. Every joint counts, top and bottom: 10 joints, so 2j = 20 and the truss is just solvable.
+</details>
+
+7. Millimetres over a bare number.
+```calc
+F_d = 3.34 kN * 1477 mm / 0.60
+```
+
+<details><summary>Check 7</summary>
+
+The sheet gives the answer in kNm, not kN. 0.60 lost its unit, so the length on top never cancelled. Write `0.60 m`, or keep both lengths in the same unit.
+</details>
+
+8. An angle given as a decimal.
+```calc
+F_d = 3.34 kN / sin(0.418)
+```
+
+<details><summary>Check 8</summary>
+
+About 458 kN. The sheet works in degrees, so sin(0.418) is the sine of under half a degree. The diagonal's angle is atan(0.60 ÷ 1.35) = 24.0°, and 3.34 ÷ sin 24.0° = 8.22 kN. The length shares avoid angles altogether.
+</details>
+
+9. The post's force carried to U0 with the wrong sign.
+```calc
+F_d = (-4.46 kN - 1.11 kN) * 1.48 m / 0.60 m
+```
+
+<details><summary>Check 9</summary>
+
+−13.7 kN. F<sub>L0–U0</sub> = −4.46 kN means the post pushes, on both its ends. At U0 it pushes **up**: in ΣF<sub>y</sub> at U0 it enters as −F<sub>L0–U0</sub> = +4.46 kN. Then the diagonal is (4.46 − 1.11) × 1.48 ÷ 0.60 = 8.23 kN.
+</details>
+
+10. No sheet. A friend's working says T2's top chord carries 45 kN. Believable?
+
+<details><summary>Check 10</summary>
+
+No. The whole truss carries only 8.91 kN. For a simply supported truss under a fairly even load, the biggest chord force is about the total load × span ÷ (8 × depth): 8.91 × 5.4 ÷ (8 × 0.60) = 10.0 kN. R08 shows where that rule comes from. 45 kN is four or five times too big: look for a length in mm used as m, or a share upside down.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+| | |
+|---|---|
+| truss | straight members pinned at their ends, loads at the joints, built of triangles |
+| two-force member | each member only pulls (tension, +) or pushes (compression, −) |
+| unknowns | always drawn pulling away from the joint; a minus answer means compression |
+| a member's parts | force × across ÷ length; force × up ÷ length |
+| solvable | m + r = 2j, with a triangle in every panel |
+| method of joints | reactions; a joint with ≤ 2 unknowns; ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0; carry on |
+| zero-force member | at an unloaded joint, all forces but one in line: that one is zero |
+| a Pratt truss | diagonals down towards the middle: diagonals pull, posts push |
+
+**Three habits**
+
+1. Reactions first; then the joint with the fewest unknowns.
+2. Unknowns pulling away, every time, so the sign tells you tension or compression.
+3. Use the last joint as a check: it must balance with what you've already found.
+
+### Do it cold (10 min)
+
+No notes, no AI, no scrolling back. Time yourself.
+
+1. A one-triangle truss spans 6.0 m between a pin A and a roller B, with its top joint C 2.0 m above the middle and 12 kN hanging at C. Find the forces in A–C and A–B.
+2. A truss has 8 joints, 13 members, a pin and a roller. Solvable, unstable or indeterminate?
+3. In the footbridge truss, why does the middle post carry nothing under the deck loads?
+
+<details><summary>What the sheet should show</summary>
+
+1. Reactions 6.00 kN each. A–C is 3.0 across, 2.0 up, √13 = 3.61 m long. ΣF<sub>y</sub> at A: F<sub>AC</sub> = −6.00 × 3.61 ÷ 2.0 = **−10.8 kN**. ΣF<sub>x</sub>: F<sub>AB</sub> = 10.8 × 3.0 ÷ 3.61 = **9.00 kN**.
+2. 13 + 3 = 16 = 2 × 8: **solvable**, if every panel has its triangle.
+3. Its top joint U3 has no load, and its other two members lie in one line, so nothing can balance a force in the post: **zero**.
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**.
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"How does a truss carry its load with members that only pull or push, and how do you find which ones pull?"*
+
+### Comeback variants
+
+- **Part 1.** T2's end posts are 0.60 m of the same 4.25 kg/m box. How much of a post's weight goes to each of its joints?
+- **Part 2.** A rafter runs 3.0 m across and 1.2 m up, and carries 15 kN in compression. Find its across and up parts.
+- **Part 3.** A truss has 12 joints, a pin and a roller. How many members make it just solvable? And with 22?
+- **Part 4.** A one-triangle truss spans 5.0 m with its top 1.5 m above the middle and 8.0 kN at the top. Find all three member forces.
+- **Part 5.** In the footbridge, the deck loads move to the top joints U1 to U5 instead. Which member is zero-force now? Check in the checker.
+- **Part 6.** End truss T1 carries half of T2's loads (R06). Find its end-panel forces: L0–U0, U0–L1 and U0–U1.
+
+### Self-check quiz S1.Q07
+
+1. What makes a frame a truss, and why does each truss member carry only a pull or a push?
+2. A member pulls on the joints at its ends. Is it in tension or compression?
+3. On a joint's free-body diagram, which way do you draw an unknown member force, and what does a minus answer mean?
+4. A diagonal runs 1.35 m across and 0.60 m up. How long is it?
+5. That diagonal carries 10 kN. What is its up part?
+6. Write the count that says a truss can be solved by statics.
+7. A truss has 7 joints, 11 members, a pin and a roller. Solvable, unstable or indeterminate?
+8. Why must the first joint you solve have no more than two unknowns?
+9. Why do you usually find the reactions first?
+10. State a rule that finds a zero-force member without a calculation.
+11. Give two reasons to build a member that carries nothing.
+12. In truss T2 under its roof loads, which members are in compression?
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; T2 is kept as a model with your forces checked; S1.Q07 ≥ 80%.
+
+**Then, outside:** *Engineering Statics* ch. 6.1–6.4, on Sun 17 Jan, with R08's ch. 6.5. The same Sunday's field-log spot: find a truss you can see from below, and mark one member you think is pushed and one you think is pulled.
+
+---
+
+
+## [S1.R08] Trusses II: the method of sections
+
+**Time:** about 4 h over two sittings. **AI:** explains only.
+**You need:** R03, R05 and R07.
+**Practice:** the calc sheet and the truss checker in HAMWE, then pencil and paper.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Cut** a truss through three members and treat one side as a body in balance.
+2. **Find** a chord's force alone, by taking moments about the point where the other two cut members meet.
+3. **Find** a diagonal's force from the up-and-down balance of one side.
+4. **Estimate** chord forces as the moment at the section divided by the depth, and choose between joints and sections.
+5. **Find** the forces in the middle panel of the carport's truss T2.
+
+### Why this lesson (5 min)
+
+R07 walked T2 joint by joint from the end. To reach a member in the middle of a long truss, that's a long walk, and one slip early on spoils every joint after it.
+
+The **method of sections** goes straight there. Cut the truss in two through the panel you want, keep one side, and use R05's three equations on it. One cut, one to three equations, done. It also shows *why* chords carry what they do, and that leads straight into R09: the inside of a beam.
+
+### Part 1 · Cutting a truss in two (15 min)
+
+**The idea.** Cut the truss with a line through **three members** whose forces you want, splitting it into two parts. Keep one part (usually the side with fewer forces on it).
+
+That part is a rigid body in balance, so it gives **three** equations: ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0 and ΣM = 0 (R05). On it act:
+
+- its own loads and reactions, and nothing from the other side;
+- the three cut members' forces, drawn **pulling away** from the part, as in R07. Plus is tension, minus compression.
+
+Three equations, three unknowns. A cut through four unknown members won't solve on its own.
+
+**Worked example.** Truss T2, cut through its second panel: the top chord U1–U2, the diagonal U1–L2 and the bottom chord L1–L2. The left part keeps joints L0, L1, U0 and U1, with the reaction 4.46 kN at L0 and the loads 1.11 kN at U0 and 2.23 kN at U1.
+
+```truss
+title T2 cut through panel 2: the left part
+joint L0 at 0, 0
+joint L1 at 1.35, 0
+joint L2 at 2.70, 0
+joint L3 at 4.05, 0
+joint L4 at 5.40, 0
+joint U0 at 0, 0.60
+joint U1 at 1.35, 0.60
+joint U2 at 2.70, 0.60
+joint U3 at 4.05, 0.60
+joint U4 at 5.40, 0.60
+members L0-L1 L1-L2 L2-L3 L3-L4 U0-U1 U1-U2 U2-U3 U3-U4
+members L0-U0 L1-U1 L2-U2 L3-U3 L4-U4 U0-L1 U1-L2 U3-L2 U4-L3
+pin L0
+roller L4
+load 1.1138 kN at U0
+load 2.2275 kN at U1
+load 2.2275 kN at U2
+load 2.2275 kN at U3
+load 1.1138 kN at U4
+section U1-U2 U1-L2 L1-L2
+show left
+```
+
+**Try it.** On that left part, add up the outside forces that act up and down: the reaction and the two loads. What is the net upward force?
+**Result:** 1.11 kN
+
+<details><summary>Hint 1</summary>
+
+Up is +. The reaction is up; the two loads are down.
+</details>
+
+<details><summary>Answer</summary>
+
+```calc
+V = 4.455 kN - 1.114 kN - 2.228 kN
+```
+
+**1.11 kN** upwards. Only one cut member slopes, the diagonal, so it alone must pull that 1.11 kN back down. Part 3 uses exactly this.
+</details>
+
+### Part 2 · Moments where two members meet (20 min)
+
+**The idea.** Take moments about the point where **two of the three cut members meet**. Their forces pass through that point, so they make no moment and drop out. One unknown is left, found in one line.
+
+- For the **bottom chord**, take moments about the **top** joint where the top chord and the diagonal meet.
+- For the **top chord**, take moments about the **bottom** joint where the bottom chord and the diagonal meet.
+
+A chord force is horizontal, so its lever arm about a joint on the other chord is the truss's **depth**. The point you take moments about doesn't have to be on the part you kept: any point works for ΣM = 0.
+
+**Worked example.** T2's bottom chord L1–L2, by moments about U1 (anticlockwise +):
+
+- the reaction, 4.46 kN up at L0, 1.35 m left of U1: clockwise, −4.46 × 1.35;
+- the 1.11 kN load at U0, also 1.35 m to the left, pointing down: anticlockwise, +1.11 × 1.35;
+- the 2.23 kN load acts **at** U1: no lever arm, no moment;
+- F<sub>L1–L2</sub>, pulling right, 0.60 m below U1: anticlockwise, +0.60 × F.
+
+```calc
+F_bot = (4.455 kN - 1.114 kN) * 1.35 m / 0.60 m
+```
+
+F<sub>L1–L2</sub> = **7.52 kN**, tension: the same as R07's joint L1, in one line.
+
+**Try it.** The footbridge from R07: six 2.0 m panels, 2.0 m deep, 10 kN at each inner bottom joint, so 25 kN at each support. Cut it through its third panel: the top chord U2–U3, the diagonal U2–L3 and the bottom chord L2–L3.
+
+```truss
+title The footbridge cut through panel 3
+joint L0 at 0, 0
+joint L1 at 2.0, 0
+joint L2 at 4.0, 0
+joint L3 at 6.0, 0
+joint L4 at 8.0, 0
+joint L5 at 10.0, 0
+joint L6 at 12.0, 0
+joint U1 at 2.0, 2.0
+joint U2 at 4.0, 2.0
+joint U3 at 6.0, 2.0
+joint U4 at 8.0, 2.0
+joint U5 at 10.0, 2.0
+members L0-L1 L1-L2 L2-L3 L3-L4 L4-L5 L5-L6 U1-U2 U2-U3
+members U3-U4 U4-U5 L0-U1 U5-L6 L1-U1 L2-U2 L3-U3 L4-U4
+members L5-U5 U1-L2 U2-L3 U4-L3 U5-L4
+pin L0
+roller L6
+load 10 kN at L1
+load 10 kN at L2
+load 10 kN at L3
+load 10 kN at L4
+load 10 kN at L5
+section U2-U3 U2-L3 L2-L3
+show left
+```
+
+1. Find the bottom chord L2–L3, by moments about U2.
+**Result:** 40.0 kN
+**Calc:** Footbridge bottom chord L2–L3
+2. Find the top chord U2–U3, by moments about L3.
+**Result:** −45.0 kN
+**Calc:** Footbridge top chord U2–U3
+
+<details><summary>Hint 1 for 1</summary>
+
+U2 is at 4.0 m. The reaction is 4.0 m to its left; the load at L1 is 2.0 m to its left; the load at L2 is directly below U2. The chord is 2.0 m below U2.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+F_bot = (25 kN * 4.0 m - 10 kN * 2.0 m) / 2.0 m
+```
+
+**40.0 kN**, tension.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+L3 is at 6.0 m. Now the loads at L1 and L2 are both on the left part, 4.0 m and 2.0 m left of L3. The top chord pulling right, 2.0 m above L3, turns clockwise.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+M = 25 kN * 6.0 m - 10 kN * 4.0 m - 10 kN * 2.0 m
+F_top = -M / 2.0 m
+```
+
+**−45.0 kN**, compression. Check them both in the checker: open the truss and switch to **Forces**.
+</details>
+
+### Part 3 · The diagonal: up and down (15 min)
+
+**The idea.** With parallel chords, both chords are horizontal: they have no up part. So **ΣF<sub>y</sub> = 0** on one side has only one unknown in it, the diagonal.
+
+The net upward force of the outside forces on the left part (part 1's number) must be balanced by the diagonal's up part:
+
+- diagonal's up part = net upward force on the part;
+- diagonal's force = up part × length ÷ depth.
+
+That net upward force has a name, and R09 uses it a lot: the **shear force** in the panel.
+
+**Worked example.** T2's diagonal U1–L2. Part 1 found 1.11 kN up on the left part. U1–L2 pulls the left part at U1 down and to the right, so its up part is −F × 0.60 ÷ 1.48:
+
+```calc
+L = sqrt((1.35 m)^2 + (0.60 m)^2)
+F_d = 1.114 kN * L / 0.60 m
+```
+
+F<sub>U1–L2</sub> = **2.74 kN**, tension.
+
+**Try it.** In the footbridge each diagonal runs 2.0 m across and 2.0 m up.
+
+1. Find the diagonal U2–L3 in panel 3.
+**Result:** 7.07 kN
+2. Find the diagonal U1–L2 in panel 2, nearer the support.
+**Result:** 21.2 kN
+
+<details><summary>Hint 1 for 1</summary>
+
+On the left part: 25 kN up, two loads of 10 kN down. The diagonal's length is √(2.0² + 2.0²).
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+L = sqrt((2.0 m)^2 + (2.0 m)^2)
+V = 25 kN - 10 kN - 10 kN
+F_d = V * L / 2.0 m
+```
+
+**7.07 kN**, tension.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+Cut through panel 2 instead. Only one load, at L1, is on the left part now.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+L = sqrt((2.0 m)^2 + (2.0 m)^2)
+V = 25 kN - 10 kN
+F_d = V * L / 2.0 m
+```
+
+**21.2 kN**, three times panel 3's. Diagonals work hardest near the supports, where the shear is biggest; chords work hardest in the middle. Part 4 says why.
+</details>
+
+### Part 4 · Choosing, and chords as moment over depth (20 min)
+
+**The idea.** Look again at part 2's moment sums. About the joint, the outside forces on the left part make a moment M: the reaction's turning less the loads'. The chord has to balance it, with the depth as its lever arm:
+
+- **chord force = M ÷ depth**: the top chord pushes and the bottom chord pulls, each with about that force.
+
+M is the **bending moment** at the section, the same quantity R09 finds inside a beam. A truss is a beam with its material pulled out into two chords: the chords take the bending, the diagonals take the shear.
+
+So:
+
+- **deeper truss, smaller chord forces**: double the depth, halve them;
+- chord forces peak where M peaks, near the middle; diagonal forces peak near the supports.
+
+**Which method?**
+
+- **Joints**: for every member, or members near a support.
+- **Sections**: for one or two members anywhere, especially in the middle. Cut through no more than three unknowns.
+- Either way, check one answer with the other, or in the checker.
+
+**Worked example.** T2's top chord U1–U2, as M ÷ depth. The moment about L2 of the outside forces on the left part:
+
+```calc
+M = 4.455 kN * 2.70 m - 1.114 kN * 2.70 m - 2.228 kN * 1.35 m
+F_top = -M / 0.60 m
+```
+
+M = 6.01 kNm, so F<sub>U1–U2</sub> = **−10.0 kN**: compression, the biggest force in T2. R07's break-it check guessed about 10.0 kN; this is where that rule comes from.
+
+**Try it.**
+
+1. The footbridge is rebuilt 1.5 m deep instead of 2.0 m, with the same panels and loads. What does the top chord U2–U3 carry now?
+**Result:** −60.0 kN
+2. How deep would T2 have to be to bring its biggest top-chord force down to 7.5 kN?
+**Result:** 0.802 m
+
+<details><summary>Hint 1 for 1</summary>
+
+The reactions and loads haven't changed, so M at L3 is still part 2's 90.0 kNm. Only the lever arm changes.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+M = 25 kN * 6.0 m - 10 kN * 4.0 m - 10 kN * 2.0 m
+F_top = -M / 1.5 m
+```
+
+**−60.0 kN**: a third more, from a quarter less depth.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+depth = M ÷ chord force, with M = 6.01 kNm.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+M = 4.455 kN * 2.70 m - 1.114 kN * 2.70 m - 2.228 kN * 1.35 m
+d = M / 7.5 kN
+```
+
+**0.802 m**. A deeper truss uses lighter chords, but longer posts and diagonals, and more cladding at the ends. Choosing the depth is a design call: span ÷ 10 to span ÷ 6 is common for roof trusses.
+</details>
+
+### Part 5 · Truss T2's middle panel (20 min)
+
+**The idea.** Put parts 2 to 4 together on T2's second panel, cut as in part 1:
+
+- **L1–L2**: moments about U1;
+- **U1–U2**: moments about L2;
+- **U1–L2**: ΣF<sub>y</sub> on the left part.
+
+Then check all 17 members in the checker, and keep the model.
+
+**Worked example.** Parts 2, 3 and 4 already did each one: 7.52 kN, 2.74 kN and −10.0 kN. By symmetry, panel 3 is the mirror of panel 2: U2–U3 = −10.0 kN, U3–L2 = 2.74 kN, L2–L3 = 7.52 kN.
+
+**Try it.** Do the middle panel in one sheet, from R06's joint loads, as a calc for the project.
+**Result:** −10.0 kN; 2.74 kN; 7.52 kN
+**Calc:** Middle-panel forces of truss T2
+**Project:** carport
+
+<details><summary>Hint 1</summary>
+
+Start from the joint loads and reaction, as R07's part 6 did. Three more lines: one per member, each from its own equation.
+</details>
+
+<details><summary>Answer</summary>
+
+```calc
+P_e = 0.55 kN/m2 * 0.675 m * 3.0 m
+P_i = 0.55 kN/m2 * 1.35 m * 3.0 m
+R = (2 * P_e + 3 * P_i) / 2
+L = sqrt((1.35 m)^2 + (0.60 m)^2)
+F_top = -(R * 2.70 m - P_e * 2.70 m - P_i * 1.35 m) / 0.60 m
+F_d = (R - P_e - P_i) * L / 0.60 m
+F_bot = (R - P_e) * 1.35 m / 0.60 m
+```
+
+Top chord U1–U2 **−10.0 kN**, diagonal U1–L2 **2.74 kN**, bottom chord L1–L2 **7.52 kN**. Every member of T2 is now known:
+
+```truss
+title Truss T2: every member
+joint L0 at 0, 0
+joint L1 at 1.35, 0
+joint L2 at 2.70, 0
+joint L3 at 4.05, 0
+joint L4 at 5.40, 0
+joint U0 at 0, 0.60
+joint U1 at 1.35, 0.60
+joint U2 at 2.70, 0.60
+joint U3 at 4.05, 0.60
+joint U4 at 5.40, 0.60
+members L0-L1 L1-L2 L2-L3 L3-L4 U0-U1 U1-U2 U2-U3 U3-U4
+members L0-U0 L1-U1 L2-U2 L3-U3 L4-U4 U0-L1 U1-L2 U3-L2 U4-L3
+pin L0
+roller L4
+load 1.1138 kN at U0
+load 2.2275 kN at U1
+load 2.2275 kN at U2
+load 2.2275 kN at U3
+load 1.1138 kN at U4
+show answers
+```
+
+The biggest push is 10.0 kN in the middle of the top chord; the biggest pull 8.23 kN in the end diagonals. Those two numbers size T2's members in R15 and R12.
+</details>
+
+### Break it (30 min)
+
+Cause each fault on purpose in the calc sheet under it. Write what the sheet showed, why, and the fix. Then open the check.
+
+1. A load on the left part left out.
+```calc
+F_bot = 4.46 kN * 1.35 m / 0.60 m
+```
+
+<details><summary>Check 1</summary>
+
+10.0 kN, a third too big. The 1.11 kN at U0 is on the left part too, 1.35 m from U1. F = (4.46 − 1.11) × 1.35 ÷ 0.60 = 7.52 kN.
+</details>
+
+2. The panel width used as the chord's lever arm.
+```calc
+F_bot = (4.46 kN - 1.11 kN) * 1.35 m / 1.35 m
+```
+
+<details><summary>Check 2</summary>
+
+3.35 kN. A chord force is horizontal, so its lever arm about U1 is the vertical distance, the depth: 0.60 m. The 1.35 m belongs to the reaction and the load, not the chord.
+</details>
+
+3. The top chord's sign dropped.
+```calc
+F_top = (4.455 kN * 2.70 m - 1.114 kN * 2.70 m - 2.228 kN * 1.35 m) / 0.60 m
+```
+
+<details><summary>Check 3</summary>
+
++10.0 kN, as if it pulled. About L2, the outside forces turn the left part clockwise by 6.01 kNm. A chord pulling right, 0.60 m above L2, would turn it clockwise too, so it can't balance them: the chord must push. ΣM: −6.01 − 0.60 × F = 0, so F = −10.0 kN. The top chord of a simply supported truss pushes.
+</details>
+
+4. A load at the moment point given a lever arm.
+```calc
+F_bot = (4.46 kN * 1.35 m - 1.11 kN * 1.35 m - 2.23 kN * 1.35 m) / 0.60 m
+```
+
+<details><summary>Check 4</summary>
+
+2.52 kN. The 2.23 kN load acts **at** U1, the point you're taking moments about: its lever arm is zero. Leave it out of this sum (it's still in ΣF<sub>y</sub>).
+</details>
+
+5. The diagonal's share turned upside down.
+```calc
+F_d = 1.11 kN * 0.60 m / 1.48 m
+```
+
+<details><summary>Check 5</summary>
+
+0.450 kN. 1.11 kN is the diagonal's **up part**; the force itself is bigger: F = up part × length ÷ up = 1.11 × 1.48 ÷ 0.60 = 2.74 kN. A member's force is never smaller than either of its parts.
+</details>
+
+6. A load from the other side counted.
+```calc
+V = 4.46 kN - 1.11 kN - 2.23 kN - 2.23 kN
+```
+
+<details><summary>Check 6</summary>
+
+−1.11 kN. The 2.23 kN at U2 acts on the right part, not the left: the cut runs between U1 and U2. Only forces on the part you keep go into its equations: V = 1.11 kN.
+</details>
+
+7. Four members cut.
+```calc
+n = 4
+e = 3
+```
+
+<details><summary>Check 7</summary>
+
+Four unknowns, three equations. A cut through U1–U2, U1–L2, L1–L2 **and** the post L2–U2 can't be solved on its own. Cut through three, or start from a joint where a fourth is already known.
+</details>
+
+8. A load on the left part forgotten, on the footbridge.
+```calc
+F_top = -(25 kN * 6.0 m - 10 kN * 4.0 m) / 2.0 m
+```
+
+<details><summary>Check 8</summary>
+
+−55.0 kN. Cut through panel 3, the left part also carries the 10 kN at L2, 2.0 m from L3: M = 150 − 40 − 20 = 90 kNm, and F = −45.0 kN.
+</details>
+
+9. The depth with no unit.
+```calc
+F_top = -6.01 kNm / 600
+```
+
+<details><summary>Check 9</summary>
+
+The sheet gives −0.0100 kNm: still a moment, not a force, and a thousand times too small. Write `600 mm`: −10.0 kN.
+</details>
+
+10. No sheet. Doubling T2's depth to 1.20 m halves its chord forces. Does it halve its diagonals' forces too?
+
+<details><summary>Check 10</summary>
+
+No. A diagonal's **up part** still has to carry the panel's shear, 1.11 kN, whatever the depth. Deeper, the diagonal is steeper, so less of its force is wasted sideways: √(1.35² + 1.20²) = 1.81 m long, so F = 1.11 × 1.81 ÷ 1.20 = 1.67 kN, down from 2.74 kN but not half of it.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+| | |
+|---|---|
+| method of sections | cut through ≤ 3 unknown members; keep one side; three equations |
+| cut members | drawn pulling away from the kept side; minus means compression |
+| a chord alone | moments about where the other two cut members meet |
+| a chord's lever arm | the truss's depth |
+| a diagonal (parallel chords) | ΣF<sub>y</sub>: its up part = the panel's shear |
+| chord force | ≈ bending moment at the section ÷ depth |
+| where forces peak | chords mid-span; diagonals near the supports |
+| joints or sections | joints for everything near a support; sections for one member anywhere |
+
+**Three habits**
+
+1. Draw the kept part on its own, with only its own loads and reactions.
+2. Choose the moment point so that two unknowns pass through it.
+3. Check one answer by the other method, or in the checker.
+
+### Do it cold (10 min)
+
+No notes, no AI, no scrolling back. Time yourself.
+
+1. In the footbridge (25 kN reactions, 10 kN at each inner bottom joint, 2.0 m panels, 2.0 m deep), cut through panel 2 and find the bottom chord L1–L2.
+2. A Pratt roof truss has four 3.0 m panels and is 1.5 m deep. Its top joints carry 3 kN, 6 kN, 6 kN, 6 kN and 3 kN. Find the force in a top chord member next to the middle joint.
+3. When would you use the method of joints, and when sections?
+
+<details><summary>What the sheet should show</summary>
+
+1. Moments about U1 (at 2.0 m): the load at L1 is right below U1, so F = 25 × 2.0 ÷ 2.0 = **25.0 kN**, tension.
+2. Reactions 12.0 kN each. Moments about the middle bottom joint, 6.0 m from the end: M = 12 × 6.0 − 3 × 6.0 − 6 × 3.0 = 36.0 kNm, so F = −36.0 ÷ 1.5 = **−24.0 kN**.
+3. Joints to find every member, starting at a support; sections to reach one or two members quickly, anywhere, cutting no more than three unknowns.
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**.
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"Why does a truss's top chord push and its bottom chord pull, and what sets how hard?"*
+
+### Comeback variants
+
+- **Part 1.** Cut the footbridge through panel 2. What is the net upward force on the left part?
+- **Part 2.** Find the footbridge's top chord U1–U2, by moments about L2.
+- **Part 3.** The footbridge's deck loads rise to 12 kN each. Find the diagonal U1–L2.
+- **Part 4.** T2 is built 0.90 m deep instead. What does its top chord U1–U2 carry?
+- **Part 5.** End truss T1 carries half of T2's loads. Find its middle-panel forces.
+
+### Self-check quiz S1.Q08
+
+1. In the method of sections, what do you cut through, and how many unknown members at most?
+2. Why that many?
+3. About which point do you take moments to find one chord force alone?
+4. To find T2's bottom chord L1–L2, about which joint do you take moments?
+5. What is a horizontal chord force's lever arm about a joint on the other chord?
+6. With parallel chords, which equation gives a diagonal's force?
+7. A truss is 0.60 m deep and the moment at a section is 6.0 kNm. Roughly what do its chords carry there?
+8. In a simply supported truss under roof loads, which chord pushes?
+9. Where in the span are chord forces biggest, and where diagonal forces?
+10. When is the method of sections quicker than the method of joints?
+11. What does doubling a truss's depth do to its chord forces?
+12. Why do only the forces on the kept side go into its equations?
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; S1.Q08 ≥ 80%.
+
+**Then, outside:** *Engineering Statics* ch. 6.5, on Sun 17 Jan, with R07's ch. 6.1–6.4.
+
+---
+
+
+## [S1.R09] Inside a beam: shear force and bending moment
+
+**Time:** about 5 h over three sittings. **AI:** explains only.
+**You need:** R03, R05, R06 and R08.
+**Practice:** the calc sheet and the beam checker in HAMWE (its **Shear and moment** view), then pencil and paper.
+
+**Learning outcomes.** By the end, without help, you can:
+
+1. **Cut** a beam and show the shear force V and bending moment M that hold the two parts together.
+2. **Use** the signs: V from the upward forces left of the cut; M positive when the beam sags, negative when it hogs.
+3. **Find** V and M at any point, from whichever part is easier.
+4. **Write** V and M along a span under a spread load, and draw their diagrams.
+5. **Find** where the bending moment is largest, and its size, with point loads, spread loads and overhangs.
+6. **Find** the largest bending moment in the carport's purlin P2 and the house's beam B1.
+
+### Why this lesson (5 min)
+
+So far each beam was one body: loads in, reactions out (R05, R06). But a beam breaks **inside**, somewhere along its length. To size it (R13), you need to know what it carries at every point, and where that's worst.
+
+R08 showed the way. Cut a truss, and its chords must make a moment that balances the outside forces: the **bending moment**. Its diagonals carry the up-and-down force: the **shear**. A beam is the same, except its "chords" are its own top and bottom, joined by its web. This rung finds V and M inside a beam; R10 draws their diagrams fast; R13 turns them into stresses.
+
+### Part 1 · Cutting a beam (15 min)
+
+**The idea.** Cut a beam at a point and look at the part to the left. Its loads and reactions don't balance on their own, so the part to the right must be holding it, through the cut, with:
+
+- a **shear force V**, across the beam (kN);
+- a **bending moment M**, turning (kNm);
+- an **axial force N**, along the beam, when a load slopes. Most beams in Stage 1 have none.
+
+The left part is in balance (R05), so:
+
+- **V = the upward forces on the left part**, added up: reactions up +, loads down −;
+- **M = the moments of those forces about the cut**, with the turn that makes the beam **sag** taken as +. In practice: each upward force × its distance to the cut, +; each downward load × its distance to the cut, −.
+
+A spread load counts only for the length **left of the cut**: its total there, at the middle of that length (R06).
+
+**Worked example.** R06's beam: 6.0 m, a pin at A and a roller at B, 10 kN/m over its first 2.0 m and 15 kN at 4.0 m. R06 found A<sub>y</sub> = 21.7 kN and B<sub>y</sub> = 13.3 kN. Cut at 1.5 m:
+
+```beam
+title R06's beam, cut at 1.5 m
+span 6.0 m
+pin A at 0 m
+roller B at 6.0 m
+udl 10 kN/m from 0 m to 2.0 m
+load 15 kN at 4.0 m
+cut 1.5 m
+```
+
+Left of the cut: A<sub>y</sub> up, and 10 kN/m over 1.5 m, so 15 kN down, acting 0.75 m from the cut.
+
+```calc
+A_y = (20 kN * 5.0 m + 15 kN * 2.0 m) / 6.0 m
+V = A_y - 10 kN/m * 1.5 m
+M = A_y * 1.5 m - 10 kN/m * 1.5 m * 0.75 m
+```
+
+V = **6.67 kN** and M = **21.3 kNm**. Drawn on the left part's cut face, they balance it:
+
+```beam
+title The part left of the cut, held by V and M
+span 6.0 m
+pin A at 0 m
+roller B at 6.0 m
+udl 10 kN/m from 0 m to 2.0 m
+load 15 kN at 4.0 m
+cut 1.5 m
+show left answers
+```
+
+**Try it.** The same beam, cut at 3.0 m instead. Find V and M there.
+**Result:** 1.67 kN; 25.0 kNm
+**Calc:** Shear and moment in a beam at a cut
+
+<details><summary>Hint 1</summary>
+
+At 3.0 m, the whole 10 kN/m stretch is left of the cut: 20 kN, acting at 1.0 m from A. How far is that from the cut?
+</details>
+
+<details><summary>Answer</summary>
+
+```calc
+A_y = (20 kN * 5.0 m + 15 kN * 2.0 m) / 6.0 m
+V = A_y - 20 kN
+M = A_y * 3.0 m - 20 kN * 2.0 m
+```
+
+V = **1.67 kN** and M = **25.0 kNm**. The 20 kN acts 2.0 m from the cut, not 1.0 m: distances are measured **to the cut**. Open the beam in the checker, switch to **Shear and moment** and type 3.0 into **cut at**.
+</details>
+
+### Part 2 · Sagging, hogging, and the easier side (15 min)
+
+**The idea.** The sign of M says which way the beam bends:
+
+- **sagging**, + : curved like a smile, the bottom stretched, the top squeezed. A simply supported beam under its load sags all along.
+- **hogging**, − : curved like a frown, the top stretched, the bottom squeezed. Cantilevers hog, and so do beams where they run over a support.
+
+It matters for design: concrete is reinforced on the side that stretches (Stage 4).
+
+You can use **either** part. The right part gives the same V and M, from its own forces:
+
+- V = the **downward** forces on the right part, less its upward ones;
+- M = −(each downward load × its distance to the cut) + (each upward force × its distance to the cut).
+
+Choose the part with fewer forces on it. For a cantilever, the free end's side needs no reactions at all.
+
+**Worked example.** The house's balcony (R05): 1.5 m out from the wall, 2.0 kN at 1.0 m and a person's 1.2 kN at the tip. At the wall, from the right part (everything but the wall):
+
+```calc
+V = 2.0 kN + 1.2 kN
+M = -(2.0 kN * 1.0 m + 1.2 kN * 1.5 m)
+```
+
+V = **3.20 kN** and M = **−3.80 kNm**: hogging, the top of the slab stretched. Those are R05's reactions at the wall: the cut there meets them.
+
+```beam
+title The balcony, with its shear and moment
+span 1.5 m
+fixed A at 0 m
+load 2.0 kN at 1.0 m
+load 1.2 kN at 1.5 m
+show diagrams
+```
+
+**Try it.** Cut the balcony at 0.5 m from the wall. Find V and M.
+**Result:** 3.20 kN; −2.20 kNm
+**Calc:** Shear and moment in the balcony
+**Project:** house
+
+<details><summary>Hint 1</summary>
+
+Use the right part: both loads are on it, 0.5 m and 1.0 m from the cut.
+</details>
+
+<details><summary>Answer</summary>
+
+```calc
+V = 2.0 kN + 1.2 kN
+M = -(2.0 kN * 0.5 m + 1.2 kN * 1.0 m)
+```
+
+V = **3.20 kN** and M = **−2.20 kNm**. From the left part instead: 3.20 × 0.5 − 3.80 = −2.20 kNm, the same.
+</details>
+
+### Part 3 · V and M along a span (20 min)
+
+**The idea.** Cut at a general point, x from A, and the answers become formulas. For a simply supported beam with w kN/m along its whole span L, each reaction is wL/2 (R06), and left of the cut is w × x acting at x/2:
+
+- V = wL/2 − w x: a straight line, from +wL/2 at A to −wL/2 at B, **zero at mid-span**;
+- M = (wL/2) x − w x²/2: a curve, zero at both ends, **biggest at mid-span**:
+
+> M<sub>max</sub> = wL²/8
+
+Remember it: it's the most used formula in structural design. Plotting V and M along the beam gives the **shear force diagram** and the **bending moment diagram**. HAMWE draws positive values upwards, as *Engineering Statics* does. Many UK and Kenyan drawings put the bending moment on the stretched side instead, so sagging hangs below the line; R10 shows both.
+
+**Worked example.** R06's floor joist: 5.0 m, 1.2 kN/m.
+
+```calc
+w = 1.2 kN/m
+V_A = w * 5.0 m / 2
+M_max = w * (5.0 m)^2 / 8
+```
+
+V runs from **3.00 kN** at A to −3.00 kN at B; M peaks at **3.75 kNm** at 2.5 m.
+
+```beam
+title The joist's shear and bending moment
+span 5.0 m
+pin A at 0 m
+roller B at 5.0 m
+udl 1.2 kN/m from 0 m to 5.0 m
+show diagrams
+```
+
+**Try it.** A 4.0 m beam carries 6.0 kN/m along its whole span.
+
+1. Find M at 1.0 m from A.
+**Result:** 9.00 kNm
+2. Find the largest M.
+**Result:** 12.0 kNm
+
+<details><summary>Hint 1 for 1</summary>
+
+Each reaction is 6.0 × 4.0 ÷ 2 = 12.0 kN. Left of a cut at 1.0 m: 12.0 kN up, 1.0 m away; 6.0 kN down, 0.5 m away.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+A_y = 6.0 kN/m * 4.0 m / 2
+M = A_y * 1.0 m - 6.0 kN/m * 1.0 m * 0.5 m
+```
+
+**9.00 kNm**.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+M_max = 6.0 kN/m * (4.0 m)^2 / 8
+```
+
+**12.0 kNm**, at mid-span. At 1.0 m, a quarter of the way along, M is already three quarters of the maximum: the curve is flat near the middle.
+</details>
+
+### Part 4 · Point loads: straight lines and jumps (20 min)
+
+**The idea.** Between point loads nothing is added, so:
+
+- **V is flat** between loads, and **jumps** at each one: down by a load, up by a reaction;
+- **M is a straight line** between loads, and changes slope at each one;
+- with no spread load, **M is biggest under a point load**: the one where V changes from + to −.
+
+**Worked example.** A 6.0 m beam with 30 kN at 2.0 m from A. A<sub>y</sub> = 20.0 kN and B<sub>y</sub> = 10.0 kN (R05).
+
+```calc
+A_y = 30 kN * 4.0 m / 6.0 m
+M_load = A_y * 2.0 m
+```
+
+V is 20.0 kN from A to the load, then 20 − 30 = −10.0 kN to B. M rises in a straight line to **40.0 kNm** under the load, then falls straight to zero at B.
+
+```beam
+title A point load: flat shear, straight-line moment
+span 6.0 m
+pin A at 0 m
+roller B at 6.0 m
+load 30 kN at 2.0 m
+show diagrams
+```
+
+**Try it.** Back to R06's beam: 6.0 m, 10 kN/m over its first 2.0 m, 15 kN at 4.0 m, A<sub>y</sub> = 21.7 kN.
+
+1. Find M at 2.0 m (where the spread load ends) and at 4.0 m (under the point load).
+**Result:** 23.3 kNm; 26.7 kNm
+2. Where is V zero, or where does it change sign? Why is the biggest M there?
+
+<details><summary>Hint 1 for 1</summary>
+
+At 4.0 m, left of the cut: A<sub>y</sub> 4.0 m away, and the spread load's 20 kN acting at 1.0 m from A, so 3.0 m from the cut.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+A_y = (20 kN * 5.0 m + 15 kN * 2.0 m) / 6.0 m
+M_2 = A_y * 2.0 m - 20 kN * 1.0 m
+M_4 = A_y * 4.0 m - 20 kN * 3.0 m
+```
+
+M = **23.3 kNm** at 2.0 m and **26.7 kNm** at 4.0 m. From the right part, M at 4.0 m is just B<sub>y</sub> × 2.0 = 13.3 × 2.0 = 26.7 kNm: quicker.
+</details>
+
+<details><summary>Hint 1 for 2</summary>
+
+V starts at 21.7 kN and drops 10 kN per metre over the first 2.0 m. What is it at 2.0 m, and what happens at 4.0 m?
+</details>
+
+<details><summary>Answer to 2</summary>
+
+V falls from 21.7 to 1.67 kN over the spread load, never reaching zero there. It stays at **+1.67 kN** to 4.0 m, then the 15 kN takes it to **−13.3 kN**. So V changes sign **at 4.0 m**, under the point load. Left of there V is +, so M climbs; right of there V is −, so M falls. M is biggest where it stops climbing: 26.7 kNm at 4.0 m.
+
+```beam
+title R06's beam: its shear and moment
+span 6.0 m
+pin A at 0 m
+roller B at 6.0 m
+udl 10 kN/m from 0 m to 2.0 m
+load 15 kN at 4.0 m
+show diagrams
+```
+</details>
+
+### Part 5 · Where M is largest; overhangs (20 min)
+
+**The idea.** Part 4's answer is the rule: **M is largest where V is zero or changes sign.** Under a spread load, V passes through zero part-way along a stretch, so:
+
+1. write V for that stretch and set it to zero to find x;
+2. put that x into M.
+
+With an **overhang**, the beam hogs over the support it runs past, so it has two largest values to find: the biggest sagging M in the span, and the biggest hogging M over the support. Both matter: R13 checks each.
+
+**Worked example.** A 5.0 m beam on a pin at A and a roller at 4.0 m, with 3.0 kN/m all along, so 1.0 m overhangs. R05's moments give A<sub>y</sub> = 5.63 kN and B<sub>y</sub> = 9.38 kN.
+
+```calc
+B_y = 3.0 kN/m * 5.0 m * 2.5 m / 4.0 m
+A_y = 3.0 kN/m * 5.0 m - B_y
+x = A_y / 3.0 kN/m
+M_max = A_y * x - 3.0 kN/m * x * x / 2
+M_B = -3.0 kN/m * 1.0 m * 1.0 m / 2
+```
+
+V = 5.63 − 3.0x is zero at x = **1.88 m**, where M = **5.27 kNm**, sagging. Over B, from the overhang's side: M = −3.0 × 1.0 × 0.5 = **−1.50 kNm**, hogging.
+
+```beam
+title An overhang: sagging in the span, hogging over B
+span 5.0 m
+pin A at 0 m
+roller B at 4.0 m
+udl 3.0 kN/m from 0 m to 5.0 m
+show diagrams
+```
+
+**Try it.** A 6.0 m beam rests on supports at 0 and 5.0 m, so 1.0 m overhangs, and carries 4.0 kN/m all along.
+
+1. Find the biggest sagging M.
+**Result:** 11.5 kNm
+2. Find the hogging M over the support at 5.0 m.
+**Result:** −2.00 kNm
+
+<details><summary>Hint 1 for 1</summary>
+
+First the reactions: the 24 kN total acts at 3.0 m. Then V = A<sub>y</sub> − 4.0x = 0.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+B_y = 4.0 kN/m * 6.0 m * 3.0 m / 5.0 m
+A_y = 4.0 kN/m * 6.0 m - B_y
+x = A_y / 4.0 kN/m
+M_max = A_y * x - 4.0 kN/m * x * x / 2
+```
+
+A<sub>y</sub> = 9.60 kN, so V is zero at 2.40 m and M<sub>max</sub> = **11.5 kNm**. Not at the middle of the 5.0 m span: the overhang's load lifts the span a little, and moves the peak towards A.
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+M_B = -4.0 kN/m * 1.0 m * 1.0 m / 2
+```
+
+**−2.00 kNm**, from the overhang alone: 4.0 kN acting 0.5 m from the support. Check both in the checker's **Shear and moment** view.
+</details>
+
+### Part 6 · Purlin P2 and beam B1 (20 min)
+
+**The idea.** Both project beams are simply supported with a load along their whole span, so part 3 does it: M<sub>max</sub> = wL²/8 at mid-span, and the biggest V, at the ends, is the reaction R06 found.
+
+**Worked example.** For the truss as a whole, R08 found 6.01 kNm at T2's middle, carried by its chords 0.60 m apart. A purlin and a beam carry their moments the same way, inside their own depth: R13 shows how.
+
+**Try it.**
+
+1. Purlin P2 carries 0.743 kN/m over its 3.0 m span between trusses. Find its biggest bending moment.
+**Result:** 0.836 kNm
+**Calc:** Bending in purlin P2
+**Project:** carport
+2. Beam B1 carries 27.5 kN/m over its 4.2 m span. Find its biggest bending moment.
+**Result:** 60.6 kNm
+**Calc:** Bending in beam B1
+**Project:** house
+
+<details><summary>Hint 1 for 1</summary>
+
+wL²/8, with L squared in brackets: `(3.0 m)^2`.
+</details>
+
+<details><summary>Answer to 1</summary>
+
+```calc
+w = 0.743 kN/m
+M_max = w * (3.0 m)^2 / 8
+```
+
+**0.836 kNm** at mid-span, with 1.11 kN of shear at each end.
+
+```beam
+title Purlin P2
+span 3.0 m
+pin A at 0 m
+roller B at 3.0 m
+udl 0.743 kN/m from 0 m to 3.0 m
+show diagrams
+```
+</details>
+
+<details><summary>Answer to 2</summary>
+
+```calc
+w = 19.1 kN/m + 8.40 kN/m
+M_max = w * (4.2 m)^2 / 8
+```
+
+**60.6 kNm** at mid-span, with 57.8 kN of shear at each end. Seventy times the purlin's, from 37 times the load on less than one and a half times the span: span counts twice.
+
+```beam
+title Beam B1
+span 4.2 m
+pin A at 0 m
+roller B at 4.2 m
+udl 27.5 kN/m from 0 m to 4.2 m
+show diagrams
+```
+</details>
+
+Keep both in the calc book. The project board shows them under P2 and B1.
+
+### Break it (30 min)
+
+Cause each fault on purpose in the calc sheet under it. Write what the sheet showed, why, and the fix. Then open the check.
+
+1. The whole spread load used for a cut part-way along it.
+```calc
+M = 21.7 kN * 1.5 m - 20 kN * 0.75 m
+```
+
+<details><summary>Check 1</summary>
+
+17.6 kNm. At 1.5 m only 1.5 m of the 10 kN/m is left of the cut: 15 kN, not 20 kN. M = 21.7 × 1.5 − 15 × 0.75 = 21.3 kNm.
+</details>
+
+2. A distance measured from A instead of to the cut.
+```calc
+M = 21.7 kN * 3.0 m - 20 kN * 1.0 m
+```
+
+<details><summary>Check 2</summary>
+
+45.1 kNm. The 20 kN acts 1.0 m from A, which is 2.0 m from a cut at 3.0 m. Every lever arm is measured to the cut: M = 65.0 − 40.0 = 25.0 kNm.
+</details>
+
+3. A cantilever's moment written as positive.
+```calc
+M = 2.0 kN * 1.0 m + 1.2 kN * 1.5 m
+```
+
+<details><summary>Check 3</summary>
+
++3.80 kNm, as if the balcony sagged. It hogs: its top is stretched. From the right part, downward loads give −: M = −3.80 kNm. The sign tells the designer which face to reinforce.
+</details>
+
+4. wL²/8 on a cantilever.
+```calc
+M = 3.0 kN/m * (1.5 m)^2 / 8
+```
+
+<details><summary>Check 4</summary>
+
+0.844 kNm. wL²/8 is for a simply supported span loaded all along. A cantilever's spread load acts at half its length from the wall: M = −w × L × L/2 = −wL²/2 = −3.38 kNm, four times as much.
+</details>
+
+5. The span not squared.
+```calc
+M = 6.0 kN/m * 4.0 m / 8
+```
+
+<details><summary>Check 5</summary>
+
+3.00 kN: the unit says it's a force, not a moment. wL²/8 needs L twice: 6.0 × 4.0² ÷ 8 = 12.0 kNm.
+</details>
+
+6. A point load's beam taken at its middle.
+```calc
+M = 20 kN * 3.0 m
+```
+
+<details><summary>Check 6</summary>
+
+60.0 kNm, but at 3.0 m the 30 kN load at 2.0 m is left of the cut too: M = 20 × 3.0 − 30 × 1.0 = 30.0 kNm. And the middle isn't the worst place: M peaks under the load, 40.0 kNm.
+</details>
+
+7. Both reactions counted in V.
+```calc
+V = 21.7 kN + 13.3 kN - 20 kN
+```
+
+<details><summary>Check 7</summary>
+
+15.0 kN. V comes from one part only. At 3.0 m, the left part has A<sub>y</sub> and the 20 kN: V = 1.67 kN. B<sub>y</sub> belongs to the right part.
+</details>
+
+8. The overhanging beam's peak taken at the middle of its length.
+```calc
+M = 9.6 kN * 3.0 m - 4.0 kN/m * 3.0 m * 1.5 m
+```
+
+<details><summary>Check 8</summary>
+
+10.8 kNm, 6% below the true 11.5 kNm, so on the unsafe side. The peak is where V = 0: 9.6 ÷ 4.0 = 2.40 m. Find x first, then M.
+</details>
+
+9. The span in millimetres, without its unit.
+```calc
+M = 27.5 kN/m * (4200)^2 / 8
+```
+
+<details><summary>Check 9</summary>
+
+The sheet gives about 6.06 × 10⁷ kN/m: 4200 has no unit, so the answer stays a line load, and a huge one. Write `(4200 mm)^2` or `(4.2 m)^2`: 60.6 kNm.
+</details>
+
+10. No sheet. Someone says B1 bends most at its two ends, "because that's where the 57.8 kN reactions are". Right?
+
+<details><summary>Check 10</summary>
+
+No. At a simple support M is zero: there's nothing on the far side of the cut to turn it. The ends are where the **shear** is biggest, 57.8 kN. The bending moment is biggest at mid-span, where V is zero: 60.6 kNm. Beams are checked for both, at different places.
+</details>
+
+### Your one-page summary (10 min)
+
+Keep this. Under each line, add one line in your own words.
+
+| | |
+|---|---|
+| a cut | the parts are held together by V (across), M (turning) and N (along) |
+| V from the left part | the upward forces left of the cut, added up |
+| M from the left part | their moments about the cut: up forces +, down loads − |
+| sagging / hogging | + bottom stretched / − top stretched |
+| either part | same V and M; take the one with fewer forces |
+| full spread load, simply supported | V from +wL/2 to −wL/2; M<sub>max</sub> = wL²/8 at mid-span |
+| point loads | V flat, jumping at each load; M straight lines |
+| biggest M | where V is zero or changes sign; over a support with an overhang, hogging |
+
+**Three habits**
+
+1. Measure every lever arm to the cut.
+2. Find where V is zero before looking for the biggest M.
+3. Check the sign: does the beam sag or hog there?
+
+### Do it cold (10 min)
+
+No notes, no AI, no scrolling back. Time yourself.
+
+1. A 5.0 m simply supported beam carries 8.0 kN/m along its span. Find the shear at its ends and its biggest bending moment.
+2. A 4.0 m simply supported beam carries 12 kN at 1.0 m from A. Find its biggest bending moment.
+3. A 2.0 m cantilever carries 5.0 kN at its tip. Find V and M at the wall.
+
+<details><summary>What the sheet should show</summary>
+
+1. V = 8.0 × 5.0 ÷ 2 = **20.0 kN**; M<sub>max</sub> = 8.0 × 5.0² ÷ 8 = **25.0 kNm**.
+2. A<sub>y</sub> = 12 × 3.0 ÷ 4.0 = 9.00 kN; under the load, M = 9.00 × 1.0 = **9.00 kNm**.
+3. V = **5.00 kN**; M = −5.0 × 2.0 = **−10.0 kNm**, hogging.
+</details>
+
+If it took over 10 minutes, or you had to look anything up, mark it **needed help**.
+
+### Explain-back (5 min)
+
+Out loud, two minutes, no notes: *"If you cut a loaded beam in two, what holds the two parts together, and where along it is that biggest?"*
+
+### Comeback variants
+
+- **Part 1.** R06's beam again, cut at 5.0 m. Find V and M, from whichever part is easier.
+- **Part 2.** The balcony, cut at 1.2 m from the wall. Find V and M.
+- **Part 3.** A 6.0 m beam carries 3.5 kN/m along its span. Find M at 1.5 m and the largest M.
+- **Part 4.** A 5.0 m beam carries 10 kN at 1.5 m and 10 kN at 3.5 m. Find M under each load and between them.
+- **Part 5.** A 5.0 m beam on supports at 0 and 4.0 m carries 2.0 kN/m along its length and 3.0 kN at its tip. Find the biggest sagging and hogging moments.
+- **Part 6.** Edge purlin P1 carries 0.371 kN/m over 3.0 m. Find its biggest M. Then B1's, if it spanned 4.8 m.
+
+### Self-check quiz S1.Q09
+
+1. Name the three forces that can act at a cut inside a beam.
+2. How do you find V at a cut from the left part?
+3. How do you find M at a cut from the left part?
+4. What do sagging and hogging mean, and which is positive here?
+5. A 4.0 m simply supported beam carries 5.0 kN/m along its span. What is its biggest bending moment?
+6. Along that beam, where is M biggest, and where is V biggest?
+7. Between two point loads, what shapes are the V and M diagrams?
+8. What happens to V at a point load?
+9. Where along a beam is M largest?
+10. A 2.0 m cantilever carries 3.0 kN at its tip. What is M at the wall?
+11. Why does a beam with an overhang hog over the support it runs past?
+12. How does R08's "chord force = M ÷ depth" connect a truss to a beam?
+
+**Done when:** every part is read; the Break it notes are written; Do it cold is done in 10 minutes without help; the explain-back is done; S1.Q09 ≥ 80%.
+
+**Then, outside:** *Engineering Statics* ch. 8.1–8.6, on Sun 24 Jan. The same Sunday's field-log spot: find a beam carrying a wall or a slab, and mark where you think it bends most.
+
+---
+
 ## Answer key
 
 <details><summary><b>S1.Q00</b></summary>
@@ -3147,4 +4934,52 @@ Out loud, two minutes, no notes: *"How does the carport's roof load reach the gr
 10. The area it collects from: halfway to its neighbours each way. The area load times that area gives the joint load.
 11. Its own weight.
 12. Add up the reactions at the bottom and check they equal the total load on the top.
+</details>
+
+<details><summary><b>S1.Q07</b></summary>
+
+1. Straight members joined at their ends by pins, built of triangles, with loads only at the joints. Each member then has a force at each end only; to balance, the two must be equal, opposite and along its line.
+2. Tension.
+3. Pulling away from the joint, as if in tension. A minus answer means compression.
+4. √(1.35² + 0.60²) = **1.48 m**.
+5. 10 × 0.60 ÷ 1.48 = **4.06 kN**.
+6. **m + r = 2j**: members plus reactions equal twice the joints.
+7. 11 + 3 = 14 = 2 × 7: **solvable**, if every panel has its triangle.
+8. A joint gives only two equations, ΣF<sub>x</sub> = 0 and ΣF<sub>y</sub> = 0.
+9. Until they're known, every joint has at least three unknowns: the support joints' reactions are what let you start.
+10. At an unloaded joint with three members, two in line, the third carries nothing (or: at an unloaded joint with two members not in line, both carry nothing).
+11. Any two of: it carries load under other loads (wind, a hoist, a person); it braces long compressed members against bowing sideways; it holds the shape while the truss is put up.
+12. The top chord and the posts (verticals).
+</details>
+
+<details><summary><b>S1.Q08</b></summary>
+
+1. Through the members you want, no more than **three** unknown ones, cutting the truss into two parts.
+2. A part is a rigid body with three equations: ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0, ΣM = 0.
+3. The point where the other two cut members meet: their forces pass through it and drop out.
+4. **U1**, where U1–U2 and U1–L2 meet.
+5. The truss's depth.
+6. **ΣF<sub>y</sub> = 0**: the chords have no up part, so the diagonal's up part balances the outside forces on the part.
+7. About 6.0 ÷ 0.60 = **10 kN**: the top chord pushing, the bottom chord pulling.
+8. The top chord.
+9. Chord forces near mid-span, where the bending moment peaks; diagonal forces near the supports, where the shear is biggest.
+10. When you want one or two members, especially in the middle of a long truss.
+11. Halves them.
+12. Forces on the other side act on the other part. The cut members' forces stand in for everything the other side does to this one.
+</details>
+
+<details><summary><b>S1.Q09</b></summary>
+
+1. Shear force V (across the beam), bending moment M (turning) and axial force N (along it).
+2. Add up the upward forces on the left part: reactions up +, loads down −.
+3. Add the moments of the left part's forces about the cut: upward forces × their distance +, downward loads × their distance −.
+4. Sagging: curved like a smile, bottom stretched. Hogging: curved like a frown, top stretched. Sagging is positive.
+5. 5.0 × 4.0² ÷ 8 = **10.0 kNm**.
+6. M at mid-span; V at the ends (supports).
+7. V is flat; M is a straight line.
+8. It jumps by the size of the load: down for a load, up for a reaction.
+9. Where V is zero or changes sign (and, with an overhang, over the support it runs past, hogging).
+10. −3.0 × 2.0 = **−6.00 kNm**, hogging.
+11. The overhang's load, on the far side of the support, turns the beam over the support, stretching its top.
+12. A truss's chords make the couple that resists the bending moment: each carries M ÷ depth. In a beam, its own top and bottom do the same job inside its depth.
 </details>
