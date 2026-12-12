@@ -843,6 +843,10 @@ a.rref{white-space:nowrap}
 @media (max-width:700px){.today-head:has(.head-r .seg){flex-wrap:wrap}.today-head .head-r:has(.seg){flex-basis:100%;display:flex;justify-content:space-between;gap:8px}}
 @media (max-width:700px){.frlvt th:nth-child(2),.frlvt td:nth-child(2),.frlvt th:nth-child(5),.frlvt td:nth-child(5),.frlvt th:nth-child(6),.frlvt td:nth-child(6),.frlvt th:nth-child(7),.frlvt td:nth-child(7){display:none}.frlvt select{min-width:0;width:118px}.frlvt td.wrap{min-width:90px}}
 @media (max-width:700px){.frlvt table{white-space:normal}.frlvt th,.frlvt td{padding:7px 6px}.frlvt td.wrap,.frlvt th.wrap{min-width:0}.frlvt select{width:108px}}
+/* 0.18: the chosen backup file, and the paste route */
+.imp-name{display:block;margin-top:-6px;color:var(--tf-green);overflow-wrap:anywhere}.imp-name:empty{display:none}
+.imp-paste{margin-top:4px}.imp-paste > summary{cursor:pointer;color:var(--muted);font-size:14px;padding:6px 0}
+.imp-paste textarea{width:100%;box-sizing:border-box;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;margin:6px 0 8px}
 /* ===================== HAMWE 2: pieces new in HAMWE 2 that the field studio keeps =====================
    base.css is HAMWE 1's design language; field.css (after this file) is 0.2's field studio; pages.css draws the new pages. */
 .later{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--muted)}
@@ -3402,6 +3406,79 @@ p.hz-warn{flex-direction:row;align-items:center;gap:8px}
   .hz-toc ol{max-height:210px;overflow:auto}
   .hz-pft .bz-th{display:none}.hz-pft .bz-tr{grid-template-columns:minmax(0,1fr) auto auto 30px!important}.hz-pft .bz-tr > :nth-child(2){display:none}
 }
+/* ===================== Hazina (0.18): the ramp, its rungs and projects, the sandbox ===================== */
+/* ---- the ramp strip ---- */
+.hz-ramp{display:flex;flex-direction:column;gap:8px;min-width:0}
+.hz-rh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.hz-rh small{font-size:12.5px}
+.hz-ramp ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+.hz-ramp li{display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px;border-radius:16px;border:1px dashed var(--line);min-width:0}
+.hz-ramp li b{font-size:12.5px;font-weight:400;line-height:1.3}.hz-ramp li small{font-size:11.5px;color:var(--muted)}
+.hz-ramp li.cred b{color:var(--muted)}
+.hz-ramp li.cur{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}.hz-ramp li.cur b{font-weight:500;color:var(--ink)}
+.hz-rn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none;background:var(--sunk);color:var(--muted)}
+.hz-ramp li.cur .hz-rn{background:var(--a-hz);color:var(--on-hz)}.hz-ramp li.past .hz-rn{background:var(--g-hz);color:var(--t-hz)}
+@media (max-width:999px){.hz-ramp ol{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.hz-ramp li{flex:0 0 132px;scroll-snap-align:start}}
+.hz-ramp.mini{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-direction:row}
+.hz-ramp.mini li{padding:0;border:0;flex:none}.hz-ramp.mini .hz-rn{width:24px;height:24px;font-size:11.5px}
+/* ---- Stage 1: rungs and projects ---- */
+.hz-pathg{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){.hz-pathg{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr)}}
+.hz-s1h{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}.hz-s1h > div{flex:1 1 auto;min-width:0}
+.hz-s1h h2{margin:2px 0 0;font-size:20px;font-weight:500}.hz-s1p{width:220px;max-width:100%}.hz-s1p small{width:auto}
+.hz-rungs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.hz-rung{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);min-width:0}
+.hz-rung.cur{border:1.5px solid var(--a-hz);box-shadow:var(--shadow)}
+.hz-rc{min-width:44px;height:30px;padding:0 8px;border-radius:10px;background:var(--sunk);display:grid;place-items:center;font-size:12.5px;font-weight:600;box-sizing:border-box;flex:none}
+.hz-rung.cur .hz-rc{background:var(--g-hz);color:var(--t-hz)}
+.hz-rt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 240px}.hz-rt b{font-size:15px;font-weight:500}.hz-rt small{font-size:12.5px;color:var(--muted)}
+.hz-proj{margin-left:58px;padding:12px 14px;border-radius:16px;border:1px dashed var(--line);background:var(--panel,var(--sunk));display:flex;flex-direction:column;gap:8px;min-width:0}
+.hz-ph{display:flex;align-items:center;gap:8px;min-width:0}.hz-ph b{font-size:13.5px;font-weight:500;flex:1 1 auto;min-width:0}
+.hz-pi{width:26px;height:26px;border-radius:8px;background:var(--g-hz);color:var(--t-hz);display:grid;place-items:center;flex:none}
+.hz-ptl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hz-ptl li{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.4}.hz-ptl li.ok{color:var(--muted)}
+.hz-ptl i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;font-style:normal}
+.hz-ptl li.ok i{background:var(--tf-green);border-color:var(--tf-green);color:var(--card)}
+.hz-pn{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hz-pn small{flex:1 1 200px;font-size:12.5px;color:var(--muted)}.hz-pn b{color:var(--ink);font-weight:500}
+@media (max-width:699px){.hz-proj{margin-left:20px}.hz-rung{gap:10px;padding:12px}.hz-rung .bz-btn{order:5}}
+/* ---- the side column ---- */
+.hz-wkl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.hz-wkl li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.4}
+.hz-wkl li > span:first-child{width:72px;flex:none;color:var(--muted);font-size:12.5px;padding-top:1px}.hz-wkl li > span:nth-child(2){flex:1;min-width:0}
+.hz-wkl li.today > span:first-child{color:var(--t-hz);font-weight:600}.hz-wkl b{font-weight:500}
+.hz-ok{width:18px;height:18px;border-radius:50%;background:var(--tf-green);color:var(--card);display:grid;place-items:center;flex:none;font-style:normal}
+.hz-old{margin-top:4px}.hz-old > summary{cursor:pointer;color:var(--muted);font-size:13.5px;padding:8px 2px}.hz-old[open] > summary{margin-bottom:10px}
+/* ---- Home's path card ---- */
+.hz-nx{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;background:var(--sunk)}
+.hz-nx > span:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1 1 200px;min-width:0}.hz-nx b{font-size:15px;font-weight:500}.hz-nx small{font-size:12.5px;color:var(--muted)}
+
+/* ---- the sandbox, beside a Hazina lesson ---- */
+.hz-sbhost{min-height:200px}
+.hz-sb{display:flex;flex-direction:column;gap:12px;padding:4px 2px 12px;min-width:0}
+.hz-sbh{display:flex;flex-direction:column;gap:3px}.hz-sbh b{font-size:16px;font-weight:500}.hz-sbh > small{font-size:12.5px;color:var(--muted);line-height:1.4}
+.hz-sbc{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:3px 8px;border-radius:7px;background:var(--g-hz);color:var(--t-hz)}
+.hz-sbc svg{width:13px;height:13px}
+.hz-sbtabs{align-self:flex-start;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}.hz-sbtabs button{height:30px;padding:0 10px;font-size:13px;white-space:nowrap;flex:none}
+@media (max-width:460px){.hz-sbtabs button{padding:0 8px;font-size:12.5px}}
+.hz-sbb{display:flex;flex-direction:column;gap:10px;min-width:0}
+.hz-sbl{margin:0;font-size:13.5px;line-height:1.45}
+.hz-sbbars{display:flex;align-items:flex-end;gap:8px;height:150px;padding:6px 4px 0;border-bottom:1px solid var(--line)}
+.hz-sbbars span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;min-width:0}
+.hz-sbbars i{display:block;width:100%;max-width:34px;border-radius:4px 4px 0 0;background:var(--a-hz)}
+.hz-sbbars small{font-size:11.5px;color:var(--muted)}
+.hz-sbt{width:100%;border-collapse:collapse;font-size:13px}.hz-sbt th{font-weight:600;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+.hz-sbt td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}.hz-sbt .num,.hz-sbt th.num{text-align:right;white-space:nowrap}
+.hz-sb2{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.hz-sbs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hz-sbs li{display:flex;flex-direction:column;gap:6px;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.hz-sbs li.off{border-color:var(--tf-amber)}.hz-sbs li small{font-size:12.5px;color:var(--tf-amber);line-height:1.4}
+.hz-sbsl{display:flex;gap:8px;align-items:baseline}.hz-sbsl b{flex:1;font-weight:500;font-size:13.5px;min-width:0}.hz-sbsl .num{font-size:13px;white-space:nowrap}
+.hz-sbk{display:flex;flex-wrap:wrap;gap:4px}
+.hz-sbk button{border:1px solid var(--line);background:none;color:var(--muted);border-radius:99px;height:28px;padding:0 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.hz-sbk button[aria-pressed="true"]{background:var(--a-hz);border-color:var(--a-hz);color:var(--on-hz);font-weight:500}
+.hz-sbmg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hz-sbm{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--sunk);min-width:0}
+.hz-sbm small{font-size:11.5px;color:var(--muted);line-height:1.35}.hz-sbm b{font-size:17px;font-weight:500}
+.hz-sb button:disabled{opacity:.5;cursor:default}
 /* ===================== the learn engine (0.10) =====================
    The part player, the practice shell, the notebook, the lesson's page and Today's practice, on the Planex tokens.
    The components bring their own CSS (injected); this file gives them the host's colours and lays out the pages. */
@@ -3568,9 +3645,13 @@ p.hz-warn{flex-direction:row;align-items:center;gap:8px}
 .lxth-svg{width:150px;height:auto;max-height:220px;border-radius:10px;border:1px solid var(--line);box-shadow:var(--shadow)}
 
 /* ---- Today's practice ---- */
+/* 0.18: the columns follow the page's own width, not the window's: on a wide screen the old rule gave the comeback
+   whatever was left between two fixed columns inside an 860px page, and it was squeezed to a sliver */
+main[data-view="practice"]{max-width:1440px}
+.lxpw{container-type:inline-size;min-width:0}
 .lxp{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
-@media (min-width:760px){.lxp{grid-template-columns:minmax(240px,.8fr) minmax(0,1.6fr)}.lxps{grid-column:1 / -1;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
-@media (min-width:1700px){.lxp{grid-template-columns:300px minmax(0,1fr) 340px}.lxps{grid-column:auto;display:flex!important;flex-direction:column}}
+@container (min-width:720px){.lxp{grid-template-columns:minmax(240px,.8fr) minmax(0,1.6fr)}.lxps{grid-column:1 / -1;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+@container (min-width:1160px){.lxp{grid-template-columns:minmax(260px,300px) minmax(0,1fr) minmax(280px,340px)}.lxps{grid-column:auto;display:flex!important;flex-direction:column}}
 .lxq{display:flex;flex-direction:column;gap:6px}
 .lxq-r{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .lxq-r svg{flex:none;color:var(--ac-t)}
@@ -3869,7 +3950,7 @@ ol.cb-bl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:co
 "use strict";
 /* HAMWE 2: the mini-apps version of HAMWE. Six apps report to one command center; Hazina (0.9) runs under all six as the supply line. 0.10 rebuilds the learn engine.
    build.py assembles this file and the rest of source/src into one offline index.html. */
-const VERSION = "0.17.1";
+const VERSION = "0.18";
 /* HAMWE 2 keeps its own storage, so it can share a GitHub Pages address with HAMWE 1,
    which uses the IndexedDB "unity" and the localStorage prefix "unity.". */
 const STORE = { db: "hamwe2", state: "hamwe2.state", k: "hamwe2.k." };
@@ -3890,7 +3971,7 @@ const BZ_SEED = {"projects": [{"id": "MV-HT", "v": "mv", "name": "Holiday test",
 const HZ = {
   asof: "2026-12-04",
   /* Kenya now: the numbers that move. Percentages a year unless named. */
-  kn: { asof: "2026-12-04", cbr: 8.75, tb: 8.75, infl: 7.6, mmf: 10.4, usd: 6.5, fx: 130, wht: 15, next: "CBK's next rate decision: Tue 9 Dec 2026" },
+  kn: { asof: "2026-12-12", cbr: 8.75, tb: 8.75, infl: 7.6, mmf: 10.4, usd: 6.45, fx: 130, wht: 15, next: "CBK held the rate on 9 Dec; its next decision is in February 2027" },
   knRows: [["cbr", "Central Bank Rate", "%"], ["tb", "91-day T-bill", "%"], ["infl", "Inflation, last month", "%"], ["mmf", "Top shilling money market fund", "%"], ["usd", "Top dollar money market fund", "%"], ["fx", "Shillings per dollar", ""], ["wht", "Withholding tax on interest", "%"]],
   /* the rules that rarely move (Finance Act 2026 left the bands unchanged) */
   bands: [[24000, 10], [8333, 25], [467667, 30], [300000, 32.5], [Infinity, 35]], relief: 2400, pensionCap: 30000, shaRate: 2.75, shaMin: 300,
@@ -4117,6 +4198,48 @@ The Capstone volume turns all of this into one written 30-year plan, reviewed ev
     year: { t: "Annual review", min: 90, steps: ["Tax", "Cover", "Will and nominees", "Goals and freedom number", "Note"] }
   }
 };
+
+/* ---------- 0.18: Hazina as one ramp (the track map of 12 Dec 2026) ----------
+   Rungs live in S.hzi, Hazina's own copy of the plan, so HAMWE 1 never meets a track it doesn't know.
+   sit: the planned sittings (Tuesday and Saturday, about an hour each; Mon 14 Dec is the first). proj: the money stage a rung opens.
+   wb: for a rung not written yet, the day it arrives by. */
+Object.assign(HZ, {
+  items: [
+    { id: "HZ.S1.L00", t: "How Hazina lessons work", h: 0.5, sit: ["2026-12-14"], proj: null },
+    { id: "HZ.S1.R01", t: "Where your money goes", h: 2, sit: ["2026-12-19", "2026-12-22"], proj: 0 },
+    { id: "HZ.S1.R02", t: "Cover first: SHA and a starter buffer", h: 2, sit: ["2026-12-29", "2027-01-02"], proj: 2 },
+    { id: "HZ.S1.R03", t: "Interest, inflation and time", h: 2, sit: ["2027-01-05", "2027-01-09"], proj: null, wb: "2027-01-03" },
+    { id: "HZ.S1.R04", t: "Paying yourself on uneven income", h: 2, sit: ["2027-01-12", "2027-01-16"], proj: 1, wb: "2027-01-03" },
+    { id: "HZ.S1.R05", t: "What debt really costs", h: 2, sit: ["2027-01-19", "2027-01-23"], proj: 3, wb: "2027-01-03" },
+    { id: "HZ.S1.CHK", t: "The Stage 1 check", h: 1, sit: ["2027-01-26"], proj: null, wb: "2027-01-24" }
+  ],
+  /* the ten stages; Stages 4 on assume 5 h a week from Mon 8 Nov 2027 (a call in the map) */
+  ramp: [
+    { n: 1, t: "Steady ground", from: "2026-12-14", to: "2027-01-26", h: 12, money: [0, 1, 2, 3], line: "Your money map, health cover, a system for uneven income, and the cost of debt" },
+    { n: 2, t: "Tax, pensions and the full buffer", from: "2027-01-30", to: "2027-03-16", h: 14, money: [4, 5], line: "Income tax for the self-employed, your 2026 return, pensions, and a buffer of six to twelve months" },
+    { n: 3, t: "Investing foundations", from: "2027-03-20", to: "2027-11-02", h: 66, money: [6], line: "How Kenya's market works, funds, T-bills and bonds, shares and index funds, your policy; with Yale's Financial Markets" },
+    { n: 4, t: "Kenyan markets in depth", from: "2027-11-08", to: "2028-01-16", h: 50, money: [], line: "Company accounts and valuation, bonds in depth, REITs, Kenyan tax for investors" },
+    { n: 5, t: "Protect and widen", from: "2028-01-17", to: "2028-03-19", h: 45, money: [7], line: "Wills and nominees, life and disability cover, offshore, forex, Pan-African markets" },
+    { n: 6, t: "The whole plan", from: "2028-03-20", to: "2028-06-04", h: 55, money: [8], line: "Building a portfolio, commodities, AI screening, the freedom number and the 30-year plan" },
+    { n: 7, t: "CIFA Foundation", from: "2028-06-05", to: "2029-03-11", h: 200, money: [], exam: "April 2029", line: "KASNEB's Foundation papers: what Stages 1 to 6 left, then past papers" },
+    { n: 8, t: "CIFA Intermediate", from: "2029-03-12", to: "2030-01-13", h: 220, money: [], exam: "April 2030", line: "Corporate finance, then exam practice on the rest" },
+    { n: 9, t: "CIFA Advanced", from: "2030-01-14", to: "2031-02-09", h: 280, money: [], exam: "April 2031", line: "Leadership, derivatives and the practical paper, then exam practice" },
+    { n: 10, t: "CFA Level I", from: "2031-02-10", to: "2032-01-25", h: 250, money: [], exam: "a 2032 window", line: "CFA Institute's curriculum" }
+  ],
+  /* the sandbox's sample person. Every amount is a sample, not advice. */
+  sb: {
+    who: "Achieng", line: "A freelance graphic designer in Nairobi. Three clients pay her at uneven times: a hotel, an NGO and a print shop.",
+    inc: [["2026-07", 61000], ["2026-08", 38000], ["2026-09", 74000], ["2026-10", 52000], ["2026-11", 45000], ["2026-12", 66000]],
+    spend: [["rent", "Rent", 18000, "ess"], ["food", "Food and groceries", 8500, "ess"], ["fare", "Matatu and boda fares", 3800, "ess"], ["power", "Electricity tokens", 1600, "ess"],
+      ["water", "Water", 600, "ess"], ["net", "Home internet", 3000, "ess", "She works from home: no internet, no income."], ["air", "Airtime and bundles", 1500, "ess"],
+      ["mum", "Sent to her mother", 4000, "ess", "A promise she keeps every month, so it counts as essential."], ["out", "Eating out with friends", 3200, "want"],
+      ["tv", "Streaming subscription", 1100, "want"], ["shoe", "New sneakers", 5500, "want"], ["fuliza", "Fuliza fees", 640, "debt", "A fee for borrowing: a cost of debt, not of living."],
+      ["loan", "App loan repayment", 5750, "debt"], ["chama", "Chama contribution", 2000, "save", "Money she keeps, in the chama: saving, not spending."]],
+    kinds: [["ess", "Essential"], ["want", "Not essential"], ["debt", "Debt"], ["save", "Saving"]],
+    owns: [["M-Pesa", 3400, "now"], ["Bank current account", 11200, "now"], ["Chama savings, her share", 24000, "later"]],
+    owes: [["App loan", 11500], ["Fuliza", 2300], ["Owed to a friend", 5000]]
+  }
+});
 const HZ_VOLS = [{"c":"V0","f":"hz/V00-Operating-System.md","t":"Volume 0: The Investor's Operating System — Psychology, Safety & Foundation","w":21254,"n":14},{"c":"V1","f":"hz/V01-Market-Plumbing.md","t":"Volume 1: Market Plumbing — How the System Actually Works","w":20442,"n":12},{"c":"V2","f":"hz/V02-Behavioural-Finance.md","t":"Volume 2: Behavioural Finance & Decision Hygiene — The Inner Game","w":17026,"n":7},{"c":"V3","f":"hz/V03-Portfolio-Construction.md","t":"Volume 3: Portfolio Construction — The Wealth Architecture","w":23593,"n":29},{"c":"V4","f":"hz/V04-Indexing-Funds-ETFs.md","t":"Volume 4: Indexing, Funds, ETFs & Evidence-Based Investing","w":23645,"n":22},{"c":"V5","f":"hz/V05-Equity-Deep-Dive.md","t":"Volume 5: Equity Deep Dive — From Stock-Picker to Analyst","w":26447,"n":36},{"c":"V6","f":"hz/V06-Fixed-Income.md","t":"Volume 6: Fixed Income, Rates & Credit — The Debt Engine","w":21539,"n":15},{"c":"V7","f":"hz/V07-Real-Estate-REITs.md","t":"Volume 7: Real Estate — Direct Property & REITs","w":20203,"n":31},{"c":"V8","f":"hz/V08-Commodities.md","t":"Volume 8: Commodities & Inflation Hedges","w":20900,"n":15},{"c":"V9","f":"hz/V09-Forex-Macro.md","t":"Volume 9: Forex & Macro — Currencies, Regimes & Global Capital Flows","w":20637,"n":28},{"c":"V10","f":"hz/V10-Tax-Regulation-Kenya.md","t":"Volume 10: Tax, Regulation & Legal Structures in Kenya","w":12834,"n":13},{"c":"V11","f":"hz/V11-Income-Streams.md","t":"Volume 11: Building Income Streams — Dividends, Coupons & Passive Income Architecture","w":12373,"n":11},{"c":"V12","f":"hz/V12-Pan-African.md","t":"Volume 12: Pan-African Investing — Beyond Kenya","w":14118,"n":8},{"c":"V13","f":"hz/V13-AI-Screening.md","t":"Volume 13: AI-Powered Forensic Screening — The NBIM Method at Retail Scale","w":16531,"n":8},{"c":"V14","f":"hz/V14-Estate-Succession.md","t":"Volume 14: Estate Planning, Succession & Protecting What You Build","w":6680,"n":4},{"c":"Cap","f":"hz/CAP-30-Year-Plan.md","t":"CAPSTONE — The Complete 30-Year Wealth Plan","w":10117,"n":40},{"c":"W0","f":"hz/W00-Failure-Taxonomy.md","t":"VOLUME 0 — THE FAILURE TAXONOMY","w":8125,"n":11},{"c":"W1","f":"hz/W01-Platform-Failures.md","t":"VOLUME 1 — PLATFORM AND BROKER FAILURES","w":7653,"n":8}];
 /* ===== core/01-data.js ===== */
 /* ---------- the plan as shipped (SEED and BIZ_ITEMS are injected by build.py from source/data) ---------- */
@@ -4163,7 +4286,9 @@ const fmtDate = (s, o) => parse(s).toLocaleDateString("en-GB", o || { weekday: "
 const hrs = m => String(Math.round(m / 6) / 10);
 const hnum = h => String(Math.round(h * 10) / 10);
 const uid = p => p + "." + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const track = id => SEED.tracks.find(t => t.id === id);
+/* Hazina (0.18) is not one of HAMWE 1's tracks, so it is never in SEED.tracks: lists of tracks leave it out, and a lookup by id still finds it */
+const HZ_TRACK = { id: "hz", name: "Hazina", short: "HZ", target: 0, side: 1, noplan: 1, nolib: 1 };
+const track = id => SEED.tracks.find(t => t.id === id) || (id === "hz" ? HZ_TRACK : undefined);
 const MODES = ["0 · No AI (unplugged)", "1 · AI as tutor", "2 · AI as pair", "3 · Delegated to AI"];
 /* Code fences as CommonMark reads them (0.17.1): an opening ``` or ~~~ is indented at most 3 spaces, and only the same
    mark, at least as long and alone on its line, closes it. So a Python traceback's indented "~~~~^^^^" inside a code block
@@ -4367,6 +4492,12 @@ function aiR017() {
   }
   S.settings.r017 = 1;
 }
+/* 0.18: Structural's and AI's Stage 1 quizzes shared keys (S1.Q01#3), so the second track's cards were never released.
+   Keys now carry the track; existing cards take their item's prefix. */
+function cardsR018() {
+  for (const c of S.cards || []) if (c.key && /^S\d+\.Q\d+#/.test(c.key) && c.it) c.key = c.it.split(".")[0] + ":" + c.key;
+  S.settings.r018 = 1;
+}
 function migrate() {
   if (!S.h2 || typeof S.h2 !== "object") S.h2 = { sec: {} }; if (!S.h2.sec) S.h2.sec = {};
   if (S.h2.sec.sw === "lessons") S.h2.sec.sw = "learn";   // 0.3: Software's Lessons became Learn
@@ -4382,6 +4513,7 @@ function migrate() {
   if (S.settings && !S.settings.r015) swR015();
   if (S.settings && !S.settings.r016) strR016();
   if (S.settings && !S.settings.r017) aiR017();
+  if (S.settings && !S.settings.r018) cardsR018();
   if (Array.isArray(S.port)) for (const e of S.port) if (e.ven && /kept outside HAMWE\.$/.test(e.note || "") && !/in the Library/.test(e.note)) { const b = BSEED.find(x => x.id === e.id); if (b) e.note = b.note; }
   for (const k of ["frd", "frc", "frl", "frw", "frt", "frk", "frf"]) if (!Array.isArray(S[k])) S[k] = [];
   if (!S.fr) S.fr = { start: "2026-12-01", wt: 74.5, ht: 180, age: 30, act: 1.5, waist: "", r16: 1, r1201: 1, pl: "B", lv: {} };
@@ -4452,10 +4584,10 @@ function swReset() {
 /* ===== core/04-derived.js ===== */
 /* ---------- derived ---------- */
 const live = () => S.sessions.filter(s => !s.del);
-function logged() { const m = {}; for (const s of S.sessions) { if (s.del || !s.it) continue; m[s.it] = (m[s.it] || 0) + s.m; } return m; }
+function logged() { const m = {}; for (const s of S.sessions) { if (s.del || !s.it) continue; m[s.it] = (m[s.it] || 0) + s.m; } for (const s of S.hzr || []) { if (s.del || s.k !== "les" || !s.it) continue; m[s.it] = (m[s.it] || 0) + s.m; } return m; }
 const openItems = tr => S.items.filter(i => i.tr === tr && i.st === "open").sort((a, b) => a.o - b.o);
 const nextItem = tr => openItems(tr).find(i => !i.ext) || null;   // outside practice (ext) has its own Saturday; rungs go in order
-const item = id => S.items.find(i => i.id === id);
+const item = id => S.items.find(i => i.id === id) || (S.hzi || []).find(i => i.id === id);   // 0.18: Hazina's rungs live in S.hzi, which HAMWE 1 ignores
 function weekSessions(wk) { const end = addDays(wk, 7); return live().filter(s => s.d >= wk && s.d < end); }
 function pauseOn(d) { const p = S.pause; return p && d >= p.from && d <= p.until ? p : null; }
 function weekPlan(wk) {
@@ -4797,6 +4929,7 @@ function render() {
   strAfter();   // 0.12: the calc book's sheet and the field log's notebook
   roadAfter();   // 0.16: a long road on a phone opens at "You are here"
   aiAfter();   // 0.17: the Prompt lab and Models and keys
+  if (typeof hzAfter === "function") hzAfter();   // 0.18: Hazina's sandbox beside a lesson
   hydrateImgs();
   if (S.view === "home") bcAfter(); else BC = null;
   bcModal();
@@ -5458,6 +5591,8 @@ document.addEventListener("pointerdown", e => { if (e.target.closest && e.target
 /* ===== engines/cards.js ===== */
 /* ---------- cards: spaced review ---------- */
 const NEW_PER_DAY = 10, RATE = ["Again", "Hard", "Good", "Easy"];
+/* 0.18: stage quizzes (S1.Q01…) repeat across tracks, so their keys carry the track: STR:S1.Q01#3, AI:S1.Q01#3, HZ:S1.Q01#3 */
+const quizKey = (id, it, n) => (/^S\d+\.Q/.test(id) && it ? it.split(".")[0] + ":" : "") + id + "#" + n;
 function quizPairs(v) {
   const L = v.lines, out = [], Q = {}, A = {};
   const grab = (from, stop) => {
@@ -5481,12 +5616,13 @@ function quizPairs(v) {
     m = /^<details><summary><b>([A-Z0-9]+\.Q\d+)<\/b>/.exec(ln);
     if (m) A[m[1]] = grab(n + 1, /^<\/details>/);
   });
-  for (const id in Q) { if (!Q[id].it || !A[id]) continue; for (const q of Q[id].list) { const a = A[id].find(x => x.n === q.n); if (a && q.t && a.t) out.push({ key: id + "#" + q.n, it: Q[id].it, q: q.t, a: a.t }); } }
+  for (const id in Q) { if (!Q[id].it || !A[id]) continue; for (const q of Q[id].list) { const a = A[id].find(x => x.n === q.n); if (a && q.t && a.t) out.push({ key: quizKey(id, Q[id].it, q.n), it: Q[id].it, q: q.t, a: a.t }); } }
   return out;
 }
 function syncCards() {
   const have = new Set(S.cards.filter(c => c.key).map(c => c.key)); let n = 0, locked = 0;
   for (const v of VOLS) { v.quiz = v.quiz || quizPairs(v); for (const pr of v.quiz) { if (have.has(pr.key)) continue; const i = item(pr.it); if (!i || i.st !== "done") { locked++; continue; }
+    if (i.tr === "hz") { if (typeof hzCardAdd === "function" && !(S.hzk || []).some(k => k.id === pr.key)) { hzCardAdd(pr.key, pr.q, pr.a, "quiz"); n++; } continue; }   // 0.18: Hazina's cards stay in Hazina
     S.cards.push(touch({ id: uid("C"), key: pr.key, src: "quiz", tr: i.tr, it: pr.it, vol: v.id, q: pr.q, a: pr.a, state: "new", due: "", ivl: 0, ease: 2.5, reps: 0, lapses: 0, ts: Date.now() + n })); n++; } }
   UI.locked = locked; if (n) { save(); setTimeout(() => toast(`Done. ${n} quiz card${n === 1 ? "" : "s"} released for review.`), 60); }
 }
@@ -5588,7 +5724,7 @@ document.addEventListener("keydown", e => {
 document.addEventListener("input", e => { if (e.target.dataset && e.target.dataset.inp === "card-q") { UI.cardQ = e.target.value; UI.cardMax = 40; const pos = e.target.selectionStart; render(); const el = $("#card-q"); if (el) { el.focus(); el.setSelectionRange(pos, pos); } } });
 /* ===== engines/reader.js ===== */
 /* ---------- library: lesson volumes, reader, reading timer ---------- */
-const SHIPPED = ["FSE-C00-Workbench-from-zero.md", "FSE-C02-Python-from-zero.md", "STR-S1-Forces-and-members-from-zero.md", "AI-S1-Using-AI-well.md", "Mvuke_Programme_Control_Pack.md", "Mvuke_V01_Foundation_People_Governance.md", "Mvuke_V04_Sourcing_Growing_Quality.md", "Mvuke_V05_Products_Pricing.md", "Mvuke_V06_Marketing_Sales.md", "Mvuke_V07_Operations_Fulfilment.md", "Mvuke_V08_Finance_Funding.md", "Mvuke_V09_Technology.md", "Mvuke_V11_Group_Merger_Shop.md", "Planties_Pilot_Holiday_Market_Test.md", "Planties_R04_Horticulture_Production.md", "Planties_V00_Overview.md", "Planties_V06_Marketing_Sales.md", "Planties_V07_Operations_Fulfilment.md", "THE_FRAME_V0_Navigator.md", "THE_FRAME_V1_Principles_and_Evidence.md", "THE_FRAME_V2_Phase_I_120-Day_Build.md", "THE_FRAME_V2R_Back_First.md", "THE_FRAME_V6_Kenyan_Fuel_Guide.md", "FSE-C01-Workbench.md", "FSE-C02a-Python.md", "FSE-C11a-CSFoundations.md", "STR-V01-Mechanics-Maths.md"];
+const SHIPPED = ["FSE-C00-Workbench-from-zero.md", "FSE-C02-Python-from-zero.md", "STR-S1-Forces-and-members-from-zero.md", "AI-S1-Using-AI-well.md", "HZ-S1-Steady-ground.md", "Mvuke_Programme_Control_Pack.md", "Mvuke_V01_Foundation_People_Governance.md", "Mvuke_V04_Sourcing_Growing_Quality.md", "Mvuke_V05_Products_Pricing.md", "Mvuke_V06_Marketing_Sales.md", "Mvuke_V07_Operations_Fulfilment.md", "Mvuke_V08_Finance_Funding.md", "Mvuke_V09_Technology.md", "Mvuke_V11_Group_Merger_Shop.md", "Planties_Pilot_Holiday_Market_Test.md", "Planties_R04_Horticulture_Production.md", "Planties_V00_Overview.md", "Planties_V06_Marketing_Sales.md", "Planties_V07_Operations_Fulfilment.md", "THE_FRAME_V0_Navigator.md", "THE_FRAME_V1_Principles_and_Evidence.md", "THE_FRAME_V2_Phase_I_120-Day_Build.md", "THE_FRAME_V2R_Back_First.md", "THE_FRAME_V6_Kenyan_Fuel_Guide.md", "FSE-C01-Workbench.md", "FSE-C02a-Python.md", "FSE-C11a-CSFoundations.md", "STR-V01-Mechanics-Maths.md"];
 let VOLS = [], LMAP = {}, volsReady = false, libsP = null, lastAct = Date.now();
 const HTMLC = new Map();
 const readBtn = (i, cls = "") => i && LMAP[i.id] ? `<button class="btn ${cls}" data-act="read-item" data-it="${esc(i.id)}">${ico("read", 15)}Read lesson</button>` : "";
@@ -5608,8 +5744,9 @@ function parseVol(name, text, shipped) {
   const isFr = /^THE[ _]FRAME/i.test(name) || /^THE FRAME/i.test(title);
   const pre = (/^([A-Z]{2,6})[-·\s]/.exec(title) || /^([A-Z]{2,6})-/.exec(name) || [])[1] || "";
   const cnt = {};
-  for (const x of secs) if (x.mod) { const it = S.items.find(i => i.id === pre + "." + x.mod) || S.items.find(i => i.id.endsWith("." + x.mod)); if (it) { x.it = it.id; cnt[it.tr] = (cnt[it.tr] || 0) + 1; } }
-  const tr = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || (isFr ? "frame" : /^(Mvuke|Planties)[_ ]/.test(name) ? "biz" : pre === "STR" ? "str" : "sw");
+  const pool = S.items.concat(S.hzi || []);   // 0.18: Hazina's rungs are in S.hzi; a Hazina section never borrows another track's item
+  for (const x of secs) if (x.mod) { const it = pool.find(i => i.id === pre + "." + x.mod) || (pre === "HZ" ? null : S.items.find(i => i.id.endsWith("." + x.mod))); if (it) { x.it = it.id; cnt[it.tr] = (cnt[it.tr] || 0) + 1; } }
+  const tr = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || (pre === "HZ" ? "hz" : isFr ? "frame" : /^(Mvuke|Planties)[_ ]/.test(name) ? "biz" : pre === "STR" ? "str" : "sw");
   return { id: name, name, title: title.replace(/^THE FRAME Playbook · /, "THE FRAME · "), shipped, lines, secs, tr, ven: (/^(Mvuke|Planties)[_ ]/.exec(name) || [])[1] || "" };
 }
 function indexVols() {
@@ -5663,7 +5800,7 @@ function openLesson(vId, k, keepFrom) {
 /* reading timer: counts while a lesson is open, pauses when you leave or go idle, logs when you close */
 const rtMs = () => S.rt ? S.rt.acc + (S.rt.start ? Date.now() - S.rt.start : 0) : 0;
 /* the clock shows today's reading on this lesson: what was logged when you left it, plus this sitting (0.10.1) */
-function rtTodayMs() { const r = S.rt; if (!r || !r.it) return 0; const t = todayIso(); return S.sessions.reduce((a, x) => a + (x.read && !x.del && x.it === r.it && x.d === t ? (x.sec != null ? x.sec * 1000 : x.m * 60000) : 0), 0); }
+function rtTodayMs() { const r = S.rt; if (!r || !r.it) return 0; const t = todayIso(); return S.sessions.concat(S.hzr || []).reduce((a, x) => a + (x.read && !x.del && x.it === r.it && x.d === t ? (x.sec != null ? x.sec * 1000 : x.m * 60000) : 0), 0); }
 function rtText() { const s = Math.floor((rtTodayMs() + rtMs()) / 1000), hh = Math.floor(s / 3600); return (hh ? hh + ":" : "") + pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60); }
 function rtStart(itId, vId) {
   if (S.rt && S.rt.it !== itId) rtClose(true);
@@ -5673,7 +5810,8 @@ function rtStart(itId, vId) {
 function rtPause(why, at) { const r = S.rt; if (!r || !r.start) return; r.acc += Math.max(0, (at || Date.now()) - r.start); r.start = null; r.why = why; save(); }
 function rtClose(quiet) {
   const r = S.rt; if (!r) return 0; rtPause("close"); const mins = Math.round(r.acc / 60000); S.rt = null;
-  if (mins >= 2) { S.sessions.push(touch({ id: uid("S"), d: todayIso(), ts: Date.now(), m: mins, sec: Math.round(r.acc / 1000), tr: r.tr, it: r.it, label: "", mode: null, note: "Reading", off: false, read: 1 })); toast(`Logged ${mins} min of reading`); }
+  if (mins >= 2 && r.tr === "hz") { (S.hzr = S.hzr || []).push(touch({ id: uid("HL"), k: "les", d: todayIso(), ts: Date.now(), m: mins, sec: Math.round(r.acc / 1000), it: r.it, read: 1 })); S.hz.u = Date.now(); toast(`Logged ${mins} min to Hazina`); }   // 0.18: Hazina's minutes stay in Hazina
+  else if (mins >= 2) { S.sessions.push(touch({ id: uid("S"), d: todayIso(), ts: Date.now(), m: mins, sec: Math.round(r.acc / 1000), tr: r.tr, it: r.it, label: "", mode: null, note: "Reading", off: false, read: 1 })); toast(`Logged ${mins} min of reading`); }
   else if (!quiet) toast("Under two minutes, so nothing was logged.");
   save(); return mins;
 }
@@ -5762,7 +5900,8 @@ function download(name, text, type) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
-function backupText() { const c = JSON.parse(JSON.stringify(S)); c.timer = null; if (c.view === "cal") c.view = "home"; c.nbs = lxNbExport(); c.format = "unity-backup"; c.app = "HAMWE 2"; c.appVersion = VERSION; c.exportedAt = new Date().toISOString(); return JSON.stringify(c); }
+function backupText() { const c = JSON.parse(JSON.stringify(S)); c.timer = null; if (c.rt && c.rt.tr === "hz") c.rt = null;   // 0.18: HAMWE 1 has no Hazina to log reading to
+  if (c.view === "cal") c.view = "home"; c.nbs = lxNbExport(); c.format = "unity-backup"; c.app = "HAMWE 2"; c.appVersion = VERSION; c.exportedAt = new Date().toISOString(); return JSON.stringify(c); }
 function mergeById(a, b) { const m = new Map(a.map(x => [x.id, x])); for (const y of b || []) { const x = m.get(y.id); if (!x || (y.u || 0) > (x.u || 0)) m.set(y.id, y); } return [...m.values()]; }
 function importData(o, mode) {
   if (!o || !Array.isArray(o.items) || !Array.isArray(o.sessions)) { toast("That file is not a HAMWE backup."); return; }
@@ -10067,22 +10206,23 @@ const Calc = (() => {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   /* ---------- units: SI factor and dimensions [length, mass, time] ---------- */
   const U = {};
-  const def = (names, f, d, x) => names.split(' ').forEach(n => { U[n] = Object.assign({ f, d }, x || {}); });
+  const def = (names, f, d, x) => names.split(' ').forEach(n => { U[n] = Object.assign({ f, d: d.length < 4 ? d.concat([0]) : d }, x || {}); });
   def('m', 1, [1, 0, 0]); def('mm', 1e-3, [1, 0, 0]); def('cm', 1e-2, [1, 0, 0]); def('km', 1e3, [1, 0, 0]);
   def('kg', 1, [0, 1, 0]); def('t', 1e3, [0, 1, 0]);
   def('s', 1, [0, 0, 1]);
   def('N', 1, [1, 1, -2]); def('kN', 1e3, [1, 1, -2]); def('MN', 1e6, [1, 1, -2]);
   def('Pa', 1, [-1, 1, -2]); def('kPa', 1e3, [-1, 1, -2]); def('MPa', 1e6, [-1, 1, -2]); def('GPa', 1e9, [-1, 1, -2]);
   def('Nm', 1, [2, 1, -2]); def('kNm', 1e3, [2, 1, -2]); def('MNm', 1e6, [2, 1, -2]); def('Nmm', 1e-3, [2, 1, -2]);
+  def('KES Ksh', 1, [0, 0, 0, 1]); def('%', 0.01, [0, 0, 0, 0], { pct: 1 });   // 0.18: Hazina's money
   def('deg °', 1, [0, 0, 0], { ang: 1 }); def('rad', 180 / Math.PI, [0, 0, 0], { ang: 1 });
-  const ATOM = /^(kNm|MNm|Nmm|Nm|kPa|MPa|GPa|Pa|kN|MN|N|mm|cm|km|kg|deg|rad|°|m|t|s)/;
+  const ATOM = /^(KES|Ksh|kNm|MNm|Nmm|Nm|kPa|MPa|GPa|Pa|kN|MN|N|mm|cm|km|kg|deg|rad|°|%|m|t|s)/;
   const SUP = { '²': 2, '³': 3, '⁴': 4 }, SUPS = { 2: '²', 3: '³', 4: '⁴', '-1': '⁻¹', '-2': '⁻²', '-3': '⁻³', '-4': '⁻⁴' };
-  const dkey = d => d.join(',');
-  const deq = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
-  const dnone = d => !d[0] && !d[1] && !d[2];
+  const dkey = d => d.slice(0, 3).join(',') + (d[3] ? ',' + d[3] : '');
+  const deq = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && (a[3] || 0) === (b[3] || 0);
+  const dnone = d => !d[0] && !d[1] && !d[2] && !d[3];
   // a unit expression at the start of s: kN/m3, N/mm², m/s^2, kNm, kN*m … → { f, d, ang, len, text } or null
   function unitAt(s) {
-    let i = 0, f = 1, d = [0, 0, 0], ang = 0, sign = 1, n = 0, text = '';
+    let i = 0, f = 1, d = [0, 0, 0, 0], ang = 0, sign = 1, n = 0, text = '';
     while (true) {
       const rest = s.slice(i), m = ATOM.exec(rest);
       if (!m) break;
@@ -10092,7 +10232,7 @@ const Calc = (() => {
       if (/^[A-Za-z_0-9α-ωΑ-Ω]/.test(rest.slice(j))) break;   // not a unit: an identifier goes on
       const u = U[m[0]];
       f *= Math.pow(u.f, sign * p); d = d.map((x, k) => x + sign * p * u.d[k]); if (u.ang) ang = 1;
-      text += (n ? (sign < 0 ? '/' : '·') : '') + m[0] + (p !== 1 ? (SUPS[p] || '^' + p) : '');
+      text += (n ? (sign < 0 ? '/' : '·') : '') + (m[0] === 'Ksh' ? 'KES' : m[0]) + (p !== 1 ? (SUPS[p] || '^' + p) : '');
       i += j; n++;
       const sep = /^(\/|\*|·|\.)(?=[A-Za-z°])/.exec(s.slice(i));
       if (!sep) break;
@@ -10122,13 +10262,13 @@ const Calc = (() => {
     '1,1,-2': () => 'kN', '0,1,-2': () => 'kN/m', '-1,1,-2': v => Math.abs(v) >= 1e6 ? 'N/mm²' : 'kN/m²', '-2,1,-2': () => 'kN/m³',
     '2,1,-2': () => 'kNm', '3,1,-2': () => 'kN·m²', '1,0,0': v => Math.abs(v) >= 1 ? 'm' : 'mm', '2,0,0': v => Math.abs(v) >= 0.01 ? 'm²' : 'mm²',
     '3,0,0': v => Math.abs(v) >= 0.001 ? 'm³' : 'mm³', '4,0,0': () => 'mm⁴', '0,1,0': () => 'kg', '-3,1,0': () => 'kg/m³', '-2,1,0': () => 'kg/m²', '-1,1,0': () => 'kg/m', '1,0,-2': () => 'm/s²', '0,0,1': () => 's',
-    '-1,0,0': () => '/m',
+    '-1,0,0': () => '/m', '0,0,0,1': () => 'KES',
   };
   const UNITS = {};   // display text → { f, d }
   function unitOf(text) {
     if (UNITS[text]) return UNITS[text];
     const t = text.replace(/²/g, '2').replace(/³/g, '3').replace(/⁴/g, '4').replace(/^\//, '');
-    const u = /^\/m$/.test(text) ? { f: 1, d: [-1, 0, 0], ang: 0, len: 2 } : unitAt(t);
+    const u = /^\/m$/.test(text) ? { f: 1, d: [-1, 0, 0, 0], ang: 0, len: 2 } : unitAt(t);
     if (u && u.len === t.length) UNITS[text] = { f: u.f, d: u.d, ang: u.ang };
     return UNITS[text] || null;
   }
@@ -10141,13 +10281,16 @@ const Calc = (() => {
     // anything else, as kN and m powers when it is a force-like thing, else base SI
     const [L, M, T] = q.d;
     if (T === -2 * M) { const a = M, b = L - M; return (a ? 'kN' + (a !== 1 ? SUPS[a] || '^' + a : '') : '') + (b ? (a ? '·' : '') + 'm' + (b !== 1 ? SUPS[b] || '^' + b : '') : ''); }
-    return ['m', 'kg', 's'].map((u, k) => q.d[k] ? u + (q.d[k] !== 1 ? SUPS[q.d[k]] || '^' + q.d[k] : '') : '').filter(Boolean).join('·');
+    return ['m', 'kg', 's', 'KES'].map((u, k) => q.d[k] ? u + (q.d[k] !== 1 ? SUPS[q.d[k]] || '^' + q.d[k] : '') : '').filter(Boolean).join('·');
   }
+  // money: whole shillings from 100 up, cents below; a percentage sits on its number (8.84%)
+  function fmtKES(v) { const a = Math.abs(v), r = a >= 100 ? Math.round(a).toLocaleString('en-GB') : a.toFixed(2); return 'KES ' + (v < 0 && +r.replace(/,/g, '') ? '−' : '') + r; }
   function fmtQ(q, hint) {
     const u = dispUnit(q, hint);
     if (u === '°') return fmtN(q.v) + '°';
+    if (u === 'KES') return fmtKES(q.v);
     const uu = u ? unitOf(u) : null, v = uu ? q.v / uu.f : q.v;
-    return fmtN(v) + (u ? ' ' + u : '');
+    return u === '%' ? fmtN(v).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') + '%' : fmtN(v) + (u ? ' ' + u : '');
   }
   /* ---------- tokens ---------- */
   const GREEK = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', epsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', rho: 'ρ', sigma: 'σ', Sigma: 'Σ', tau: 'τ', phi: 'φ', psi: 'ψ', omega: 'ω', eta: 'η', chi: 'χ', kappa: 'κ', xi: 'ξ' };
@@ -10168,6 +10311,10 @@ const Calc = (() => {
         continue;
       }
       const id = /^[A-Za-zα-ωΑ-Ω][A-Za-z0-9_α-ωΑ-Ω']*/.exec(s.slice(i));
+      if (id && /^(KES|Ksh)$/.test(id[0])) {   // money written first: KES 40000
+        const nm = /^\s*(\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+)/.exec(s.slice(i + id[0].length));
+        if (nm) { const u = unitAt(id[0]); out.push({ t: 'num', v: +nm[1], u, text: nm[1], utext: 'KES', pre: 1 }); i += id[0].length + nm[0].length; continue; }
+      }
       if (id) { out.push({ t: 'id', v: id[0] }); i += id[0].length; continue; }
       if (SUP[ch]) { out.push({ t: 'op', v: '^' }, { t: 'num', v: SUP[ch], u: null, text: String(SUP[ch]), sup: 1 }); i++; continue; }
       if ('+-*/^(),'.includes(ch)) { out.push({ t: 'op', v: ch }); i++; continue; }
@@ -10202,8 +10349,8 @@ const Calc = (() => {
     return a;
   }
   /* ---------- evaluation ---------- */
-  const Q = (v, d, ang) => ({ v, d: d || [0, 0, 0], ang: !!ang });
-  function unitWords(d) { return fmtQ(Q(1, d)).replace(/^[^ ]+ ?/, '') || 'a plain number'; }
+  const Q = (v, d, ang) => ({ v, d: d || [0, 0, 0, 0], ang: !!ang });
+  function unitWords(d) { const u = dispUnit(Q(1, d)); return u === '%' ? 'a percentage' : u || 'a plain number'; }
   function ev(n, env, ctx) {
     switch (n.t) {
       case 'num': { const u = n.tok.u; if (!u && !n.tok.sup && !ctx.inFn && (/\./.test(n.tok.text) || (+n.tok.text >= 10 && ![12, 16, 24, 48, 384].includes(+n.tok.text)))) ctx.bare.push(n.tok.text); if (u && u.d[0] && !u.d[1]) ctx.len.add(/mm/.test(u.text) ? 'mm' : 'm'); return u ? Q(n.tok.v * u.f, u.d, u.ang) : Q(n.tok.v); }
@@ -10265,7 +10412,7 @@ const Calc = (() => {
   function show(n, env, sub) {
     const r = x => show(x, env, sub);
     switch (n.t) {
-      case 'num': return esc(n.tok.text) + (n.tok.u ? ' ' + esc(n.tok.utext) : '');
+      case 'num': return n.tok.utext === 'KES' ? 'KES ' + esc((+n.tok.text).toLocaleString('en-GB', { maximumFractionDigits: 2 })) : n.tok.utext === '%' ? esc(n.tok.text) + '%' : esc(n.tok.text) + (n.tok.u ? ' ' + esc(n.tok.utext) : '');
       case 'var': { if (n.name === 'pi') return 'π'; const q = env.get(n.name); return sub && q ? (q.lit || esc(fmtQ(q, q.hint))) : nameHtml(n.name); }
       case 'par': return '(' + r(n.a) + ')';
       case 'neg': return '−' + (prec(n.a) < 3 ? '(' + r(n.a) + ')' : r(n.a));
@@ -10308,7 +10455,7 @@ const Calc = (() => {
         if (name && (FN.includes(name) || name === 'check' || name === 'pi')) throw new Error(name + ' is a word the sheet uses. Pick another name.');
         const ctx = { bare: [], len: new Set() }, A = parse(exprS), q = ev(A, env, ctx);
         if (want && !deq(want.d, q.d)) throw new Error('This comes out in ' + unitWords(q.d) + ', so it can\'t be shown in ' + want.text + '.');
-        const pureLen = q.d[0] >= 1 && !q.d[1] && !q.d[2], only = ctx.len.size === 1 ? [...ctx.len][0] : null;
+        const pureLen = q.d[0] >= 1 && !q.d[1] && !q.d[2] && !q.d[3], only = ctx.len.size === 1 ? [...ctx.len][0] : null;
         const hint = want || (() => { const f = firstLeaf(A, env); return f && deq(f.d, q.d) ? f : null; })() || (pureLen && only ? { d: q.d, text: only + (q.d[0] > 1 ? { 2: '²', 3: '³', 4: '⁴' }[q.d[0]] : '') } : null);
         const res = Object.assign({}, q, { hint: hint ? { d: hint.d, text: hint.text } : null });
         const resS = fmtQ(res, res.hint);
@@ -10317,7 +10464,8 @@ const Calc = (() => {
         else if (!hasVar(A) || A.t === 'var') html += show(A, env, false) + ' = <b>' + esc(resS) + '</b>';
         else html += show(A, env, false) + ' = ' + show(A, env, true) + ' = <b>' + esc(resS) + '</b>';
         const bare = ctx.bare.filter(x => x !== '0.5');
-        const warn = bare.length && ctx.dimMul ? bare[0] + ' has no unit. Fine for a factor; for a length or a load, write its unit, like ' + bare[0] + ' m.' : '';
+        const mb = q.d[3] ? bare.filter(x => +x >= 100) : bare;
+        const warn = mb.length && ctx.dimMul ? (q.d[3] ? mb[0] + ' has no unit. Fine for a share or a factor; an amount needs KES, like KES ' + mb[0] + '.' : bare[0] + ' has no unit. Fine for a factor; for a length or a load, write its unit, like ' + bare[0] + ' m.') : '';
         if (isLeaf(A)) res.lit = show(A, env, false);
         if (name) env.set(name, res);
         out.push({ i, kind: 'calc', src, name, q: res, unit: dispUnit(res, res.hint), text: resS, html, note, warn, bare: ctx.bare });
@@ -10344,7 +10492,7 @@ const CalcSheet = (() => {
     opts = opts || {};
     data.lines = Array.isArray(data.lines) && data.lines.length ? data.lines : [''];
     el.classList.add('cs');
-    el.innerHTML = '<div class="cs-rows" role="list"></div>' + (opts.readOnly ? '' : '<p class="cs-help">One step a line, like <code>w = g_k * b</code>. Numbers take units: <code>175 mm</code>, <code>25 kN/m3</code>. <code>check M &lt;= M_max</code> marks OK. Enter adds a line.</p>');
+    el.innerHTML = '<div class="cs-rows" role="list"></div>' + (opts.readOnly ? '' : opts.help ? '<p class="cs-help">' + opts.help + '</p>' : '<p class="cs-help">One step a line, like <code>w = g_k * b</code>. Numbers take units: <code>175 mm</code>, <code>25 kN/m3</code>. <code>check M &lt;= M_max</code> marks OK. Enter adds a line.</p>');
     const rows = el.querySelector('.cs-rows');
     let res = [], t = 0;
     function draw(focusAt, caret) {
@@ -11633,7 +11781,7 @@ const PartPlayer = (() => {
       const slot = card.querySelector('.pp-slot'); if (sheets[key] || typeof CalcSheet === 'undefined') return;
       r.calc = r.calc || { lines: [''] };
       const w = document.createElement('div'); w.className = 'pp-sheet'; slot.appendChild(w);
-      sheets[key] = CalcSheet.mount(w, r.calc, { mark: r.hit || [], onChange: () => { save(); paintFoot(card, it, r, key); } });
+      sheets[key] = CalcSheet.mount(w, r.calc, { help: ctx.calcHelp, mark: r.hit || [], onChange: () => { save(); paintFoot(card, it, r, key); } });
       if (focus) setTimeout(() => sheets[key] && sheets[key].focus(), 30);
     }
     function sheetCalcs(key) { const sh = sheets[key]; return sh ? sh.results().filter(x => x.kind === 'calc') : []; }
@@ -11724,7 +11872,7 @@ const PartPlayer = (() => {
         '<label class="pp-field"><span>What it said · why · the fix</span><textarea rows="3"></textarea></label>' +
         '<div class="pp-fault-f"><button type="button" class="pp-ghost pp-show">Check</button><button type="button" class="pp-ghost pp-skipf">Skip for now</button><div class="pp-marks" hidden><span class="pp-note">How did you do? Your answer opens the next fault.</span><button type="button" data-k="got">Got it</button><button type="button" data-k="partly">Partly</button><button type="button" data-k="missed">Missed</button></div></div><div class="pp-check" hidden></div>';
       if (pyF) buildPy(c, f, r.py = r.py || {}, 'f' + f.n);
-      if (calcF) { r.calc = r.calc || { lines: fenceCode(f.md).split('\n') }; const w = document.createElement('div'); w.className = 'pp-sheet'; c.querySelector('.pp-slot').appendChild(w); CalcSheet.mount(w, r.calc, { onChange: () => save() }); }
+      if (calcF) { r.calc = r.calc || { lines: fenceCode(f.md).split('\n') }; const w = document.createElement('div'); w.className = 'pp-sheet'; c.querySelector('.pp-slot').appendChild(w); CalcSheet.mount(w, r.calc, { help: ctx.calcHelp, onChange: () => save() }); }
       const ta = c.querySelector('.pp-field:not(.pp-stdin) textarea:not(.pp-code)'); ta.value = r.note || '';
       ta.addEventListener('input', () => { r.note = ta.value; save(); });
       const t = c.querySelector('.pp-type'); if (t) t.onclick = () => { const slot = body.querySelector('.pp-termslot'); if (slot) placeTerm(slot); ctx.term.type(cmd.replace(/^cd$/, 'cd')); };
@@ -11754,7 +11902,7 @@ const PartPlayer = (() => {
           (r.start ? '<ol class="pp-steps-list">' + b.steps.map(s => '<li>' + ctx.md(s.md).replace(/^<p>|<\/p>\s*$/g, '') + '</li>').join('') + '</ol>' : '<p class="pp-note">No notes, no AI, no scrolling back. The steps appear when the clock starts.</p>') +
           (r.end ? b.reveal.map(x => '<div class="pp-answer"><b>' + esc(x.label) + '</b>' + ctx.md(x.md) + '</div>').join('') + '<div class="pp-cold-res">' + (r.result ? '<span class="pp-' + (r.result === 'cold' ? 'ok' : 'soft') + '">' + (r.result === 'cold' ? 'Done cold, in ' + mmss(took) : 'Needed help: it comes back in three days, to do cold.') + '</span><button type="button" data-c="again">Do it again</button>' : '<span class="pp-note">' + (took > 600000 ? 'Over 10 minutes counts as needed help.' : 'Did you do it without notes or help?') + '</span><button type="button" data-c="cold"' + (took > 600000 ? ' disabled' : '') + '>Done cold</button><button type="button" data-c="help">Needed help</button>') + '</div>' + (b.after ? '<div class="pp-md pp-note">' + ctx.md(b.after) + '</div>' : '') : '');
         if (practice === 'shell' && ctx.term && r.start && !r.result) { const slot = document.createElement('div'); slot.className = 'pp-termslot'; c.appendChild(slot); placeTerm(slot); }
-        if (practice === 'calc' && typeof CalcSheet !== 'undefined' && r.start && !r.result) { const w = document.createElement('div'); w.className = 'pp-sheet'; c.appendChild(w); r.calc = r.calc || { lines: [''] }; CalcSheet.mount(w, r.calc, { onChange: () => save() }); }
+        if (practice === 'calc' && typeof CalcSheet !== 'undefined' && r.start && !r.result) { const w = document.createElement('div'); w.className = 'pp-sheet'; c.appendChild(w); r.calc = r.calc || { lines: [''] }; CalcSheet.mount(w, r.calc, { help: ctx.calcHelp, onChange: () => save() }); }
         if (practice === 'python' && ctx.py && r.start && !r.result) { const w = document.createElement('div'); w.className = 'pp-coldpy'; w.innerHTML = '<div class="pp-slot"></div>'; c.appendChild(w); buildPy(w, { md: '' }, r.py = r.py || {}, 'cold'); }
       };
       c.onclick = ev => {
@@ -12610,7 +12758,7 @@ function lxPos() {
 const lxPartName = p => p.kind === "part" ? `Part ${p.n} · ${p.title.replace(/`/g, "")}` : (LX_KIND[p.kind] || [p.title])[0];
 const lxPartShort = p => p.kind === "part" ? `Part ${p.n}` : (LX_KIND[p.kind] || [p.title])[0];
 const lxPartMd = p => (p.blocks || []).map(b => b.md || [b.intro, ...(b.items || []).map(x => x.md), ...(b.faults || []).map(x => x.md)].filter(Boolean).join("\n\n")).join("\n\n");
-const lxPilotOn = P => S.settings.pilot !== 0 && /^(FSE-C0[02]|STR-S1|AI-S1)/.test(P.v.name);   // the pilot log runs on the curated volumes while it is on
+const lxPilotOn = P => S.settings.pilot !== 0 && /^(FSE-C0[02]|STR-S1|AI-S1|HZ-S1)/.test(P.v.name);   // the pilot log runs on the curated volumes while it is on
 
 /* ---- records ---- */
 function lxRec(id) { S.lx = S.lx || []; let r = S.lx.find(x => x.id === id); if (!r) { r = { id, u: 0, p: {}, cur: 0, ai: [], t0: Date.now() }; S.lx.push(r); } r.p = r.p || {}; r.ai = r.ai || []; return r; }
@@ -12746,6 +12894,7 @@ function lxToNb(x) {
 }
 function lxNbCard(x, meta, nbId) {
   const back = (x.text || "").trim() || "Your ink in the notebook: " + (x.srcs && x.srcs[0] ? lxSrcLabel(x.srcs[0]) : (meta.t || "this page"));
+  if (meta.tr === "hz" && typeof hzLesCardDlg === "function") { hzLesCardDlg(back, meta.it); return; }   // 0.18: Hazina's cards stay in Hazina
   UI.nbInk = x.svg || null;
   cardDlg(null, { tr: meta.tr && meta.tr !== "hz" ? meta.tr : "sw", it: meta.it || "", vol: "", q: "", a: back, src: "nb", nb: nbId });
 }
@@ -12766,6 +12915,7 @@ function lxNbCards() {
     <div class="row"><button class="btn pri" type="submit">Make the cards</button><button class="btn" type="button" data-act="dlg-close">Cancel</button></div>`, d => {
     let n = 0;
     rows.forEach((r, k) => { const q = (d["q" + k] || "").trim(), a = (d["a" + k] || "").trim(); if (!d["k" + k] || !q || !a) return;
+      if (meta.tr === "hz" && typeof hzCardAdd === "function") { hzCardAdd(uid("K"), q, a, "Notebook", false); n++; return; }
       S.cards.push(touch({ id: uid("C"), key: "", src: "nb", nbi: r.id, nb: LX.nb ? LX.nb.id : "", tr: meta.tr && meta.tr !== "hz" ? meta.tr : "sw", it: meta.it, vol: "", q, a, state: "new", due: "", ivl: 0, ease: 2.5, reps: 0, lapses: 0, ts: Date.now() + n })); n++; });
     save(); toast(n ? `${n} card${n === 1 ? "" : "s"} made. They join today's new cards.` : "No cards made: each needs a front and a back.");
   });
@@ -12857,11 +13007,11 @@ function lxView(P) {
   const rec = lxRec(P.key), n = P.L.parts.length; rec.cur = Math.max(0, Math.min(n - 1, rec.cur | 0));
   const part = P.L.parts[rec.cur], i = P.i, lv = i ? lessonLevel(i) : 0, mode = UI.lxCold ? "read" : lxMode(), passed = i && !!((lsGet(i.id) || {}).chk || {}).pass;
   const fin = !i ? "" : i.st === "done" ? `<span class="chipx">${ico("check", 14)}Done</span>` : `<button class="btn ink" data-act="lx-finish" data-it="${esc(i.id)}"${passed ? "" : ` aria-disabled="true" title="Opens when the end check is passed"`}>Finish lesson</button>`;
-  const head = `<header class="lp-h lx-h"><button class="btn sm lpb" data-act="read-close">${ico("chevL", 16)}${i ? "Learn" : "Back"}</button><span class="chipx ac">${esc(P.x.mod)}</span><b class="lp-tt clamp1">${esc(i ? i.t : P.L.title)}</b>
+  const head = `<header class="lp-h lx-h"><button class="btn sm lpb" data-act="read-close">${ico("chevL", 16)}${i && i.tr === "hz" ? "Path" : i ? "Learn" : "Back"}</button><span class="chipx ac">${esc(P.x.mod)}</span><b class="lp-tt clamp1">${esc(i ? i.t : P.L.title)}</b>
     <div class="lp-hr">${lxSegs(P, rec)}${lxTimer()}${lxModes(mode)}${lxAiMenu("lx-ask", part.kind)}<button class="btn sm lx-pgbtn" data-act="lx-page" title="The lesson's page" aria-label="The lesson's page">${ico("layers", 16)}</button>${fin}</div></header>`;
   return `<div class="lp lx" data-mode="${mode}" data-tab="${UI.lxTab === "nb" ? "nb" : "lesson"}">${head}<div class="lx-body"><aside class="lx-rail">${lxRail(P, rec, lv)}</aside>
     <article class="lx-main">${lxNudge(P, rec, part)}${UI.lxCold ? `<div class="lx-coldbar">${ico("clock", 16)}Do it cold: the notebook is closed until you finish.</div>` : ""}<div id="lx-pp" class="lx-pp" data-key="${esc(P.key)}"></div></article>
-    ${lxNbPane(P.key, i ? i.t : P.L.title, i ? i.tr : P.v.tr, i ? i.id : "", P.L.meta.practice === "prompt" ? `<div id="ai-lab" class="ai-labhost" data-where="pane"></div>` : "", "Prompt lab")}</div>${lxTabs()}</div>`;
+    ${lxNbPane(P.key, i ? i.t : P.L.title, i ? i.tr : P.v.tr, i ? i.id : "", P.v.tr === "hz" ? `<div id="hz-sb" class="hz-sbhost"></div>` : P.L.meta.practice === "prompt" ? `<div id="ai-lab" class="ai-labhost" data-where="pane"></div>` : "", P.v.tr === "hz" ? "Sandbox" : "Prompt lab")}</div>${lxTabs()}</div>`;
 }
 /* after each render: mount the part, the notebook and a comeback's shell where the page has room for them */
 function lxAfter() {
@@ -12887,7 +13037,7 @@ function lxMountPart(el) {
   const next = P.L.parts[cur + 1], i = P.i;
   LX.pp = PartPlayer.render(el, { lesson: P.L, part, index: cur, count: P.L.parts.length, nextTitle: next ? lxPartName(next) : "", md: mdHtml, rec: prec,
     save: () => { if (part.kind === "breakit") lxBreakSync(P, part, prec); touch(rec); save(); lxPaint(); }, shell: sh ? sh.shell : null, term: sh ? sh.term : null, py: P.L.meta.practice === "python" ? lxPyFor(P.L) : null, pilot: lxPilotOn(P),
-    onAsk: x => lxTutor(P, part, x), onToNotebook: lxToNb, onKeepCalc: P.L.meta.practice === "calc" ? x => strKeepCalc(P, part, x) : null, ai: P.L.meta.practice === "prompt" ? lxAi : null, onNeededHelp: x => lxHelp(P, part, x), onNext: () => lxGo(cur + 1),
+    onAsk: x => lxTutor(P, part, x), onToNotebook: lxToNb, onKeepCalc: P.L.meta.practice === "calc" && P.v.tr !== "hz" ? x => strKeepCalc(P, part, x) : null, calcHelp: P.v.tr === "hz" && typeof HZ_CALC_HELP !== "undefined" ? HZ_CALC_HELP : "", ai: P.L.meta.practice === "prompt" ? lxAi : null, onNeededHelp: x => lxHelp(P, part, x), onNext: () => lxGo(cur + 1),
     onStartCheck: () => i && ACT["check-start"]({ dataset: { it: i.id } }), onCold: on => lxCold(on), now: () => Date.now() });
 }
 /* AI lessons (0.17): a ```prompt or ```nextword Try it runs inside the lesson; Open in Prompt lab opens the lab beside it */
@@ -12988,7 +13138,7 @@ function viewPractice() {
   const side = `<aside class="lxps"><section class="card"><div class="card-h">${eb("q", "Needed help this week")}<span class="meta num">${help.length}</span></div>${help.length ? `<ul class="lxhl">${help.slice(0, 8).map(h => `<li><b>${esc(h.what)}</b><small>${esc(h.i.id.replace(/^FSE\./, ""))} · ${esc(h.why)} · ${fmtDate(iso(new Date(h.t)), { weekday: "short", day: "numeric", month: "short" })}</small></li>`).join("")}</ul>` : `<p class="meta">Nothing. Help is information, not failure: what needed it comes back.</p>`}</section>
     <section class="card"><div class="card-h">${eb("cards", "Study set")}<span class="meta num">${nq} due</span></div><div class="lxss">${[["quiz", "From the end checks"], ["nb", "From your notebook"], ["own", "Your own"]].map(([k, n]) => `<span><b class="num">${cs.filter(c => (c.src || "own") === k).length}</b><small>${n}</small></span>`).join("")}</div></section>
     <section class="card"><div class="card-h">${eb("target", "Predictions this week")}</div><div class="lxss"><span><b class="num">${preds.length}</b><small>made</small></span><span><b class="num">${preds.length ? Math.round(preds.filter(x => x.match === "yes").length / preds.length * 100) + "%" : "—"}</b><small>right</small></span></div><p class="meta">Wrong predictions are the useful ones: the gap is what to learn.</p></section></aside>`;
-  return head + `<div class="lxp">${queue}<div class="lxp-m">${main}</div>${side}</div>`;
+  return head + `<div class="lxpw"><div class="lxp">${queue}<div class="lxp-m">${main}</div>${side}</div></div>`;
 }
 function lxCbCard(c) {
   const i = item(c.it), L = i && lxOfItem(i), shell = L && L.meta.practice === "shell", run = UI.cbRun && UI.cbRun.id === c.id ? UI.cbRun : null;
@@ -13807,7 +13957,7 @@ function pxcEvents(d) {
   if (parse(d).getDay() === 1 && d >= monday(t)) { const p = weekPlan(d); if (p.goal) add("cc", `${p.mode === "ramp" ? "Ramp week" : "Week"}: ${hnum(p.goal)} h planned`); }
   // Hazina: sessions done, the rhythm's due dates, tax dates, SHA and planned deposits
   if (S.hz && typeof hzRhythm === "function") {
-    for (const x of hzLive("hzr").filter(x => x.d === d)) add("hz", `Hazina · ${HZ.rhythm[x.k].t}`, { st: "done" });
+    for (const x of hzLive("hzr").filter(x => x.d === d)) add("hz", `Hazina · ${x.k === "les" ? "Lesson · " + ((item(x.it) || {}).t || "") : HZ.rhythm[x.k].t}`, { st: "done" });
     if (d >= t) {
       for (const k of ["week", "month", "quarter", "year"]) { const p = hzPeriod(k, d), due = hzDue(k, p); if (due === d && !hzRec(p)) add("hz", HZ.rhythm[k].t, { st: k === "week" ? "plan" : "due" }); }
       for (const x of hzDates().filter(x => x.d === d && !x.rh)) add("hz", x.t, { st: /return|amnesty/.test(x.t) ? "gate" : "due" });
@@ -16093,7 +16243,7 @@ Object.assign(ICON, {
   hzedit: '<path d="M4.5 19.5h4l10.5-10.5-4-4L4.5 15.5zM13.5 6.5l4 4"/>',
   hzlock: '<rect x="5.5" y="10.5" width="13" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/>'
 });
-const HZ_COLS = ["hza", "hzr", "hzm", "hzp", "hzd", "hzk", "hzf", "hzv"];
+const HZ_COLS = ["hza", "hzr", "hzm", "hzp", "hzd", "hzk", "hzf", "hzv", "hzi"];   // 0.18: hzi, the rungs of the ramp
 const HZ_POTS = [["hold", "Holding", "Income lands here first"], ["tax", "Tax", "A set share of every payment"], ["buf", "Buffer", "Starter: one month of essentials"], ["fam", "Family", "A planned monthly amount"], ["goal", "Goals", "Named goals, saved on purpose"]];
 const HZ_SRC = { mv: "Mvuke", pl: "Planties", proj: "A project", other: "Other" };
 const HZ_START = [["sha", "Is SHA cover active?"], ["buf", "Do you have a cash buffer for emergencies?"], ["debt", "Do you have debt that costs more than about 20% a year (digital loans, overdrafts, cards)?"],
@@ -16110,6 +16260,7 @@ function hzMigrate() {
   if (!z.tg) z.tg = { mmf: 30, tb: 15, world: 40, nse: 15 };
   if (!z.pfc) z.pfc = 100000;
   if (!z.v09) { HZ_POTS.forEach(([k, n, s], i) => { if (!S.hzp.some(p => p.id === "P." + k)) S.hzp.push({ id: "P." + k, k, n, s, pct: k === "tax" ? 10 : "", tgt: "", bal: "", ok: "", next: "", o: i * 10, u: 0 }); }); z.since = z.since || todayIso(); z.v09 = 1; }
+  if (z.hziv !== "0.18") hzR018();   // 0.18: the ramp's rungs, Hazina's own plan
 }
 /* ---- reading the data ---- */
 const hzLive = k => (S[k] || []).filter(x => !x.del);
@@ -16415,7 +16566,7 @@ function hzHome() {
   const btn = `<button class="bz-btn" data-act="hz-kn">${ico("hztrend", 16)}Kenya now</button><button class="bz-btn" data-act="hz-log">${ico("plus", 16)}Log money</button><button class="bz-btn pri" data-act="hz-run" data-k="week">${ico("pxplay", 12)}Start the weekly check</button>`;
   const head = hzHead("Hazina", `The supply line under all six routes · ${esc(hzNowLabel())}${st ? " together" : ""}`, btn, `<p class="bc-greet">${pxGreet()}, ${esc((S.settings.name || "Gashu").split(" ")[0])} · ${bzD(t, { weekday: "short", day: "numeric", month: "short" })}</p>`);
   return `<div class="px-page hz-page">${head}${st ? "" : hzStartCard()}${hzRunning()}
-    <div class="hz-g2">${hzPathCard()}${hzActionCard()}</div>
+    <div class="hz-g2">${hzRampCard()}${hzActionCard()}</div>
     <div class="hz-g3">${hzPotsCard()}${hzDebtCard()}${hzPayCard()}</div>
     <div class="hz-g3">${hzRhythmCard()}<div class="bz-colm">${hzDatesCard()}${hzNetCard()}</div>${hzKnCard()}</div>
     ${hzMasteryCard()}</div>`;
@@ -16425,6 +16576,7 @@ const hzRunning = () => UI.hzRun ? `<div class="banner"><div><b>${esc(HZ.rhythm[
 /* ---- the Path, and one stage: lesson and action on one screen ---- */
 function hzPath() {
   if (UI.hzStage != null && HZ.stages[UI.hzStage]) return hzStagePage(UI.hzStage);
+  if (!UI.hzOld) return hzRampView();   // 0.18: one ramp; the nine stages stay one tap away
   const gs = hzStages(), st = hzStart();
   const card = g => `<button class="bz-card hz-sc ${g.state}" data-act="hz-stage" data-n="${g.n}"><span class="hz-sch"><span class="hz-num">${g.n}</span>${g.state === "done" ? bzTag("Done", "green") : g.state === "now" ? bzTag("Now", "blue") : g.state === "part" ? bzTag("Part done", "amber") : bzTag("Later", "grey")}</span>
     <b>${esc(g.s.t)}</b><small>${esc(g.s.short)}</small><span class="hz-pb">${bzBar(g.pct)}<small class="num">${g.pct}%</small></span><small class="hz-dw">Done when ${esc(g.s.test.map(x => hzLc(x[1])).join("; "))}</small></button>`;
@@ -16477,8 +16629,8 @@ function hzChecksList() {
 
 /* ---- the summary the command center reads ---- */
 function hzSummary() {
-  const na = hzNextAct(), rh = hzRhythm(), t = hzT(), p = hzProg();
-  return { next: na ? { t: na.a[1] } : null, mins: hzMinsWeek(), target: 0, dated: rh.filter(r => !r.rec && r.due === t).map(r => ({ t: r.def.t, when: "Today" })), reviews: { cards: hzCardsDue().length, notes: 0, qs: 0 },
+  const na = hzNextAct(), rh = hzRhythm(), t = hzT(), p = hzProg(), r = hzRungNow(), rs = r && (r.sit.find(d => d >= t) || "");
+  return { next: r && r.c ? { t: `${hzRungCode(r)} · ${r.t}${rs ? " · " + bzD(rs, { weekday: "short", day: "numeric", month: "short" }) : ""}` } : na ? { t: na.a[1] } : null, mins: hzMinsWeek(), target: 0, dated: rh.filter(r => !r.rec && r.due === t).map(r => ({ t: r.def.t, when: "Today" })), reviews: { cards: hzCardsDue().length, notes: 0, qs: 0 },
     status: "on", note: "", wins: hzLive("hza").filter(x => x.d && x.d >= monday(t) && !x.id.startsWith("C.")).map(x => x.id).slice(0, 3),
     big: `${Math.round(p * 100)}%`, unit: "of the path", line: hzNowLabel(), pic: hzStages().map(g => ({ w: 1, h: 40 + g.n * 7, f: g.pct, k: g.state === "now" ? "cur" : "" })) };
 }
@@ -16507,7 +16659,7 @@ function hzRhythmPage() {
     return `<article class="bz-card hz-rc"><div class="hz-acth"><span class="hz-ri">${ico(icn[r.k], 16)}</span>${tag}</div><b>${esc(r.def.t)}</b><small class="bz-muted">${r.def.min} min · ${esc(what[r.k])}</small>
       <small class="hz-note">${r.rec ? `Done ${esc(bzD(r.rec.d))}${r.rec.m ? `, ${r.rec.m} min` : ""}.` : r.k === "week" && r.missed ? "Last week's was missed. This week's still counts." : `For ${esc(hzPeriodName(r.p))}.`}</small>
       <button class="bz-btn${r.st === "due" || r.st === "late" ? " pri" : ""}" data-act="hz-run" data-k="${r.k}">${ico("pxplay", 12)}${r.rec ? "Do it again" : "Start"}</button></article>`; }).join("");
-  const hist = hzLive("hzr").slice().sort((a, b) => (b.d || "").localeCompare(a.d || "")).slice(0, 12).map(x => `<div class="bz-tr" role="row"><span class="num">${esc(bzD(x.d, { day: "numeric", month: "short" }))}</span><span>${esc(HZ.rhythm[x.k].t)} · ${esc(hzPeriodName(x.id))}</span><span class="num bz-muted">${x.m || 0} min</span><span class="bz-muted hz-nt">${esc(((x.ans || {}).note || "").slice(0, 80))}</span></div>`).join("");
+  const hist = hzLive("hzr").filter(x => x.k !== "les").slice().sort((a, b) => (b.d || "").localeCompare(a.d || "")).slice(0, 12).map(x => `<div class="bz-tr" role="row"><span class="num">${esc(bzD(x.d, { day: "numeric", month: "short" }))}</span><span>${esc(HZ.rhythm[x.k].t)} · ${esc(hzPeriodName(x.id))}</span><span class="num bz-muted">${x.m || 0} min</span><span class="bz-muted hz-nt">${esc(((x.ans || {}).note || "").slice(0, 80))}</span></div>`).join("");
   return `<div class="px-page hz-page">${hzHead("Rhythm", `The part that keeps the system honest · ${hzMinsWeek()} min this week, on top of the 40`, `<label class="hz-wd">Weekly check on <select data-hzc="wday">${["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map((d, i) => `<option value="${i + 1}"${(+S.hz.wday || 1) === i + 1 ? " selected" : ""}>${d}</option>`).join("")}</select></label>`)}
     <div class="hz-g4">${cards}</div><article class="bz-card">${bzCardH("Done so far", "Each session is kept in backups")}<div class="bz-table" role="table" style="--cols:80px minmax(0,1.2fr) 70px minmax(0,1fr)">${hist || bzEmpty("No sessions yet. The weekly check is fifteen minutes.")}</div></article></div>`;
 }
@@ -16694,6 +16846,179 @@ function hzPfPage() {
     <div class="bz-table hz-pft" role="table" style="--cols:minmax(0,1fr) 110px 110px 70px 30px"><div class="bz-th" role="row"><span>Holding</span><span>Put in</span><span>Worth now</span><span>Change</span><span></span></div>${rows || bzEmpty("Add what you would buy, with pretend money. Update what it is worth at each quarterly review.")}</div>
     <small class="hz-note">Practice, not advice: the point is to rehearse the policy, the journal and staying put before real money goes in.</small></article>`;
   return `<div class="hz-g2">${pf}${pol}</div>`;
+}
+/* ===== apps/hzles.js ===== */
+/* ---------------- Hazina (0.18): one ramp, rungs in the shared lesson engine, the money sandbox ----------------
+   The track map of 12 Dec 2026: the nine money stages become projects inside ten stages of rungs, from Mon 14 Dec at about
+   two hours a week (Tuesday and Saturday). Rungs are items in S.hzi, Hazina's own copy of the plan: the lesson engine finds
+   them through item(), and HAMWE 1 never meets a track it doesn't know. Reading time goes to S.hzr as k "les", cards to S.hzk.
+   The sandbox is practice money: Achieng's month (HZ.sb), sorted and summed beside the lesson. Nothing in it touches yours. */
+const HZ_CALC_HELP = "One step a line, like <code>sha = income * 2.75 %</code>. Money takes KES: <code>KES 40000</code> or <code>40000 KES</code>, no commas. Rates take %: <code>10.4 %</code>. Add <code>in %</code> to show a result as a percentage.";
+const HZ_VOL = "HZ-S1-Steady-ground.md";
+const HZ_SITDAY = { 2: "Tuesday", 6: "Saturday" };
+
+/* ---- the plan: seeded once (r018), then kept in step with HZ.items; a rung's state is never overwritten ---- */
+function hzR018() {
+  const z = S.hz; if (!Array.isArray(S.hzi)) S.hzi = [];
+  HZ.items.forEach((x, k) => {
+    let i = S.hzi.find(y => y.id === x.id);
+    const note = (x.wb ? `Being written · arrives by ${fmtDate(x.wb, { weekday: "short", day: "numeric", month: "short" })}. ` : "") + `Planned: ${hzSitWords(x.sit)}.`;
+    const want = { tr: "hz", t: x.t, h: x.h, g: "Stage 1 · Steady ground", o: k + 1, sit: x.sit.slice(), proj: x.proj, wb: x.wb || "", n: note };
+    if (!i) { i = Object.assign({ id: x.id, c: x.wb ? 0 : 1, src: x.wb ? "" : HZ_VOL, st: "open", u: 0 }, want); S.hzi.push(i); }
+    else { Object.assign(i, want); if (!x.wb && !i.c) { i.c = 1; i.src = HZ_VOL; } touch(i); }
+  });
+  if (z.kn && z.kn.asof === "2026-12-04") z.kn = { ...HZ.kn };   // the shipped figures move on; yours, once updated, stay
+  z.hziv = "0.18";
+}
+function hzSitWords(sit) {
+  const d = sit.map(s => parse(s)), wd = x => x.toLocaleDateString("en-GB", { weekday: "short" }), dm = x => x.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  if (d.length === 1) return `${wd(d[0])} ${dm(d[0])}`;
+  return d[0].getMonth() === d[1].getMonth() ? `${wd(d[0])} ${d[0].getDate()} and ${wd(d[1])} ${dm(d[1])}` : `${wd(d[0])} ${dm(d[0])} and ${wd(d[1])} ${dm(d[1])}`;
+}
+const hzRungsAll = () => (S.hzi || []).filter(i => !i.del).sort((a, b) => a.o - b.o);
+const hzRungCode = i => i.id.split(".").pop();
+function hzRungNow() { return hzRungsAll().find(i => i.st !== "done" && i.st !== "removed" && i.c && typeof LMAP !== "undefined" && LMAP[i.id]) || hzRungsAll().find(i => i.st !== "done" && i.c) || null; }
+function hzRampStage() { const t = hzT(); return HZ.ramp.find(s => t >= s.from && t <= s.to) || (t < HZ.ramp[0].from ? HZ.ramp[0] : HZ.ramp.slice().reverse().find(s => t > s.to)) || HZ.ramp[0]; }
+/* what a sitting covers: a one-sitting rung is the whole of it; of two, parts 1–3 and then the rest */
+const hzSitWhat = (i, k) => i.sit.length === 1 ? (hzRungCode(i) === "CHK" ? "Comebacks, Do it cold and a mixed end check" : "All of it, about half an hour") : k === 0 ? "Parts 1–3" : "Parts 4–5, Break it and the end check";
+/* the book beside Stages 1 and 2: two short chapters a week from Sat 19 Dec */
+function hzReading(t) { const w = Math.floor(daysBetween("2026-12-14", monday(t)) / 7); return w < 0 || w > 9 ? null : `<i>The Psychology of Money</i>, chapters ${2 * w + 1}–${2 * w + 2}`; }
+
+/* ---- the Path: one ramp ---- */
+function hzRampStrip() {
+  const cur = hzRampStage().n;
+  return `<section class="hz-ramp" aria-label="The ramp"><div class="hz-rh"><span class="bz-lbl">The ramp · 10 stages</span><small class="bz-muted">Money stages are projects inside Stages 1–6, then the credentials</small></div>
+    <ol>${HZ.ramp.map(s => `<li class="${s.n === cur ? "cur" : s.n < cur ? "past" : ""}${s.n >= 7 ? " cred" : ""}"><span class="hz-rn">${s.n}</span><b>${esc(s.t)}</b><small>${esc(hzWin(s))}</small></li>`).join("")}</ol></section>`;
+}
+function hzWin(s) {
+  const a = parse(s.from), b = parse(s.to), m = x => x.toLocaleDateString("en-GB", { month: "short" }), y = x => x.getFullYear();
+  if (s.n >= 7) return `${y(a)}–${String(y(b)).slice(2)}${s.exam ? " · exam " + s.exam.replace(/^a /, "") : ""}`;
+  return y(a) === y(b) ? `${m(a)} – ${m(b)} ${y(b)}` : `${m(a)} ${y(a)} – ${m(b)} ${y(b)}`;
+}
+function hzRungRow(i, nowId) {
+  const done = i.st === "done", cur = i.id === nowId, ready = !!(i.c && typeof LMAP !== "undefined" && LMAP[i.id]), lv = done ? lessonLevel(i) : 0;
+  const tag = done ? bzTag(LVN[lv] || "Done", "green") : !i.c ? bzTag("Being written · by " + bzD(i.wb, { weekday: "short", day: "numeric", month: "short" }), "grey") : cur ? bzTag("Next", "blue") : bzTag("Planned", "grey");
+  const go = ready ? `<button class="bz-btn sm${cur ? " pri" : ""}" data-act="read-item" data-it="${esc(i.id)}">${ico(done ? "read" : "pxplay", 12)}${done ? "Open" : cur ? "Continue" : "Start"}</button>` : "";
+  return `<li class="hz-rung${cur ? " cur" : ""}${done ? " done" : ""}"><span class="hz-rc">${esc(hzRungCode(i))}</span><span class="hz-rt"><b>${esc(i.t)}</b><small>${esc(hzSitWords(i.sit))}${i.proj != null ? ` · opens money stage ${i.proj}` : ""}</small></span>${go}${tag}</li>`;
+}
+function hzProjRow(n) {
+  const g = hzStage(n), opened = (S.hz.active || []).includes(n) || g.tests.some(t => t.ok), ok = g.tests.filter(t => t.ok).length;
+  const nx = g.acts.find(a => !a.ok);
+  return `<li class="hz-proj"><div class="hz-ph"><span class="hz-pi">${ico("hz", 14)}</span><b>Money stage ${n} · ${esc(g.s.t)}</b>${g.done ? bzTag("Done", "green") : opened ? bzTag(`${ok} of ${g.tests.length}`, ok ? "amber" : "grey") : bzTag("Opens with the rung", "grey")}</div>
+    ${opened ? `<ul class="hz-ptl">${g.tests.map(({ x, ok }) => `<li class="${ok ? "ok" : ""}"><i aria-hidden="true">${ok ? ico("bztick", 11) : ""}</i>${esc(x[1])}</li>`).join("")}</ul>` : ""}
+    ${opened && !g.done && nx ? `<div class="hz-pn"><small>Next action: <b>${esc(nx.x[1])}</b></small><button class="bz-btn sm" data-act="hz-stage" data-n="${n}">${ico("bzright", 13)}Open</button></div>` : ""}</li>`;
+}
+function hzWeekCard(t = hzT()) {
+  const rows = [], all = hzRungsAll().flatMap(i => i.sit);
+  let wk = monday(t), end = addDays(wk, 6), nextWk = false;
+  if (!all.some(d => d >= wk && d <= end)) { const nx = all.filter(d => d > end).sort()[0]; if (nx && nx <= addDays(end, 7)) { wk = monday(nx); end = addDays(wk, 6); nextWk = true; } }   // nothing this week: show the next
+  const w = hzRhythm()[0];
+  rows.push(`<li><span>${esc(bzD(wk, { weekday: "short", day: "numeric", month: "short" }))}</span><span>Weekly money check</span>${!nextWk && w.rec ? `<i class="hz-ok">${ico("bztick", 11)}</i>` : ""}</li>`);
+  for (const i of hzRungsAll()) i.sit.forEach((d, k) => { if (d >= wk && d <= end) rows.push(`<li${d === t ? ' class="today"' : ""}><span>${esc(bzD(d, { weekday: "short", day: "numeric", month: "short" }))}</span><span><b>${esc(hzRungCode(i))}</b> ${esc(hzSitWhat(i, k))}</span>${i.st === "done" ? `<i class="hz-ok">${ico("bztick", 11)}</i>` : ""}</li>`); });
+  const rd = hzReading(wk);
+  if (rd) rows.push(`<li><span>Reading</span><span>${rd}</span></li>`);
+  return `<article class="bz-card hz-wk">${bzCardH(nextWk ? "Next week" : "This week", nextWk ? `Stage 1 starts ${bzD(all.filter(d => d >= wk).sort()[0], { weekday: "short", day: "numeric", month: "short" })}` : "About an hour on Tuesday and Saturday", "", "pxcal")}<ul class="hz-wkl">${rows.join("")}</ul></article>`;
+}
+function hzPracCard() {
+  const cb = typeof lxCbDue === "function" ? lxCbDue("hz") : [], due = hzCardsDue().length;
+  if (!cb.length && !due) return "";
+  return `<article class="bz-card">${bzCardH("Practice first", cb.length ? `${cb.length} comeback${cb.length === 1 ? "" : "s"} due, done cold` : `${due} card${due === 1 ? "" : "s"} due`, cb.length ? bzTag(`${cb.length} due`, "amber") : "")}
+    <div class="hz-row">${cb.length ? `<button class="bz-btn sm pri" data-act="practice-open" data-tr="hz">Do it now</button>` : `<button class="bz-btn sm pri" data-act="hz-rev">Review the cards</button>`}</div></article>`;
+}
+function hzComingCard() {
+  const cur = hzRampStage().n, next = HZ.ramp.filter(s => s.n > cur).slice(0, 2);
+  return `<article class="bz-card">${bzCardH("Coming up", "Each stage is mapped rung by rung four weeks before it starts")}<ul class="hz-wkl">${next.map(s => `<li><span>${esc(bzD(s.from, { day: "numeric", month: "short", year: "numeric" }))}</span><span><b>Stage ${s.n} · ${esc(s.t)}.</b> ${esc(s.line)}</span></li>`).join("")}
+    <li><span>2028–32</span><span>CIFA's three levels, then CFA Level I</span></li></ul></article>`;
+}
+function hzRampView() {
+  const st = hzRampStage(), rungs = hzRungsAll(), now = hzRungNow(), done = rungs.filter(i => i.st === "done").length, t = hzT();
+  const sits = rungs.reduce((a, i) => a + i.sit.length, 0), sitsDone = rungs.reduce((a, i) => a + i.sit.filter(d => d < t || i.st === "done").length, 0);
+  const projAfter = {}; for (const i of rungs) if (i.proj != null) projAfter[i.id] = i.proj;
+  const list = rungs.map(i => hzRungRow(i, now && now.id) + (projAfter[i.id] != null ? hzProjRow(projAfter[i.id]) : "")).join("");
+  const right = `<button class="bz-btn" data-act="hz-kn">${ico("hztrend", 15)}Kenya now · ${esc(bzD((S.hz.kn || HZ.kn).asof, { day: "numeric", month: "short" }))}</button><button class="bz-btn" data-act="hz-start-dlg">${ico("hzpath", 15)}Where I start${hzStart() ? "" : " (not answered)"}</button>`;
+  const stage1 = `<article class="bz-card hz-s1"><div class="hz-s1h"><div><span class="bz-lbl">Stage ${st.n} · ${rungs.length} rungs · ${esc(bzD(st.from, { weekday: "short", day: "numeric", month: "short" }))} – ${esc(bzD(st.to, { weekday: "short", day: "numeric", month: "short" }))}</span><h2>${esc(st.t)}</h2></div>
+    <span class="hz-pb hz-s1p"><small class="num">${done} of ${rungs.length} rungs</small>${bzBar(done / Math.max(1, rungs.length) * 100)}</span></div>
+    <ul class="hz-rungs">${list}</ul><p class="hz-note">${sitsDone} of ${sits} sittings past. Each money stage keeps its done test; a rung opens it, and the actions happen in your week.</p></article>`;
+  return `<div class="px-page hz-page">${hzHead("The path", "One ramp. Rungs teach; projects move your money.", right)}${hzRampStrip()}
+    <div class="hz-g2 hz-pathg">${stage1}<div class="bz-colm">${hzWeekCard()}${hzPracCard()}${hzComingCard()}</div></div>
+    <details class="hz-old"><summary>All nine money stages, with their lessons and done tests</summary>${hzOldStages()}</details></div>`;
+}
+function hzOldStages() {
+  const gs = hzStages();
+  return `<div class="hz-sgrid">${gs.map(g => `<button class="bz-card hz-sc ${g.state}" data-act="hz-stage" data-n="${g.n}"><span class="hz-sch"><span class="hz-num">${g.n}</span>${g.state === "done" ? bzTag("Done", "green") : g.state === "now" ? bzTag("Now", "blue") : g.state === "part" ? bzTag("Part done", "amber") : bzTag("Later", "grey")}</span>
+    <b>${esc(g.s.t)}</b><small>${esc(g.s.short)}</small><span class="hz-pb">${bzBar(g.pct)}<small class="num">${g.pct}%</small></span></button>`).join("")}</div>`;
+}
+/* Home's path card: where the ramp is, and the next sitting */
+function hzRampCard() {
+  const st = hzRampStage(), now = hzRungNow(), t = hzT(), rungs = hzRungsAll(), done = rungs.filter(i => i.st === "done").length;
+  const nextSit = now ? (now.sit.find(d => d >= t) || now.sit[now.sit.length - 1]) : null;
+  const ready = now && typeof LMAP !== "undefined" && LMAP[now.id];
+  return `<article class="bz-card hz-path">${bzCardH("The path", `Stage ${st.n} of 10 · ${esc(st.t)} · ${done} of ${rungs.length} rungs`, `<button class="bz-btn sm" data-act="sec" data-app="hz" data-v="path">Open the path</button>`, "hzpath")}
+    <ol class="hz-ramp mini">${HZ.ramp.map(s => `<li class="${s.n === st.n ? "cur" : s.n < st.n ? "past" : ""}" title="Stage ${s.n} · ${esc(s.t)}"><span class="hz-rn">${s.n}</span></li>`).join("")}</ol>
+    ${now ? `<div class="hz-nx"><span class="hz-rc">${esc(hzRungCode(now))}</span><span><b>${esc(now.t)}</b><small>${nextSit ? esc(bzD(nextSit, { weekday: "long", day: "numeric", month: "short" })) + " · " : ""}${esc(hzSitWhat(now, Math.max(0, now.sit.indexOf(nextSit))))}</small></span>${ready ? `<button class="bz-btn pri" data-act="read-item" data-it="${esc(now.id)}">${ico("pxplay", 12)}Continue</button>` : bzTag("Being written", "grey")}</div>` : `<p class="bz-muted">Stage 1 is done. Stage 2 arrives with the next update.</p>`}</article>`;
+}
+/* a card from a Hazina lesson stays in Hazina */
+function hzLesCardDlg(a, it) {
+  const i = it && item(it);
+  openDlg(`<h2>New card</h2><p class="meta">${i ? `From ${esc(hzRungCode(i))} · ${esc(i.t)}.` : "From a Hazina lesson."} Ask one thing; keep the answer short. Hazina's cards come back in its Library.</p><label>Question<textarea name="q" rows="2" required></textarea></label><label>Answer<textarea name="a" rows="3" required>${esc(a || "")}</textarea></label><div class="row"><button class="btn" type="submit">Add the card</button></div>`,
+    d => { const q = (d.q || "").trim(), b = (d.a || "").trim(); if (!q || !b) return false; hzCardAdd(uid("K"), q, b, i ? `${hzRungCode(i)} · ${i.t}` : "Lesson", false); save(); toast("Card added. It comes back tomorrow."); });
+}
+
+/* ---- the sandbox: practice money beside the lesson ---- */
+const HZSB = (() => {
+  const st = () => { S.hz.sb = S.hz.sb || { pick: {}, tab: "inc" }; S.hz.sb.pick = S.hz.sb.pick || {}; return S.hz.sb; };
+  const K = n => "KES " + Math.round(n).toLocaleString("en-GB");
+  const D = HZ.sb, mon = m => parse(m + "-01").toLocaleDateString("en-GB", { month: "short" });
+  function totals(pick) { const o = { ess: 0, want: 0, debt: 0, save: 0, left: 0 }; for (const [id, , v] of D.spend) if (pick[id]) o[pick[id]] += v; return o; }
+  function body(s) {
+    if (s.tab === "inc") {
+      const mx = Math.max(...D.inc.map(x => x[1]));
+      return `<p class="hz-sbl">Money in for six months. No two months are the same.</p><div class="hz-sbbars" role="img" aria-label="Achieng's income for six months">${D.inc.map(([m, v]) => `<span><small class="num">${(v / 1000).toFixed(0)}k</small><i style="height:${Math.round(v / mx * 110)}px"></i><small>${esc(mon(m))}</small></span>`).join("")}</div>
+        <table class="hz-sbt"><thead><tr><th>Month</th><th class="num">Money in</th></tr></thead><tbody>${D.inc.map(([m, v]) => `<tr><td>${esc(parse(m + "-01").toLocaleDateString("en-GB", { month: "long", year: "numeric" }))}</td><td class="num">${K(v)}</td></tr>`).join("")}</tbody></table>`;
+    }
+    if (s.tab === "dec") {
+      const n = D.spend.filter(([id]) => s.pick[id]).length;
+      return `<p class="hz-sbl">Where December's money went. Sort each line: tap what it is. ${n} of ${D.spend.length} sorted.</p>
+        <ul class="hz-sbs">${D.spend.map(([id, t, v, ans, why]) => { const p = s.pick[id], off = s.checked && p && p !== ans;
+          return `<li class="${off ? "off" : ""}"><span class="hz-sbsl"><b>${esc(t)}</b><span class="num">${K(v)}</span></span><span class="hz-sbk" role="group" aria-label="${esc(t)}">${D.kinds.map(([k, kn]) => `<button type="button" data-sb="pick" data-id="${id}" data-k="${k}" aria-pressed="${p === k}">${kn}</button>`).join("")}</span>${off ? `<small>The lesson says ${esc(D.kinds.find(k => k[0] === ans)[1].toLowerCase())}.${why ? " " + esc(why) : ""}</small>` : ""}</li>`; }).join("")}</ul>
+        <div class="hz-row"><button type="button" class="bz-btn sm" data-sb="check"${n < D.spend.length ? " disabled" : ""}>Compare with the lesson's sorting</button><button type="button" class="bz-btn sm" data-sb="reset">Start the sorting again</button></div>`;
+    }
+    if (s.tab === "own") return `<p class="hz-sbl">What she owns and what she owes on 31 Dec.</p><div class="hz-sb2"><table class="hz-sbt"><thead><tr><th>Owns</th><th class="num">KES</th></tr></thead><tbody>${D.owns.map(([t, v, w]) => `<tr><td>${esc(t)}${w === "later" ? ` <small class="bz-muted">· takes months to get out</small>` : ""}</td><td class="num">${K(v)}</td></tr>`).join("")}</tbody></table>
+      <table class="hz-sbt"><thead><tr><th>Owes</th><th class="num">KES</th></tr></thead><tbody>${D.owes.map(([t, v]) => `<tr><td>${esc(t)}</td><td class="num">${K(v)}</td></tr>`).join("")}</tbody></table></div>`;
+    /* her map: only once December is sorted, so the sorting is yours */
+    const n = D.spend.filter(([id]) => s.pick[id]).length;
+    if (n < D.spend.length) return `<p class="hz-sbl">Her money map appears once all of December is sorted (${n} of ${D.spend.length}).</p><button type="button" class="bz-btn sm" data-sb="tab" data-v="dec">Sort December</button>`;
+    const tt = totals(s.pick), inc = D.inc.map(x => x[1]), now = D.owns.filter(x => x[2] === "now").reduce((a, x) => a + x[1], 0);
+    const own = D.owns.reduce((a, x) => a + x[1], 0), owe = D.owes.reduce((a, x) => a + x[1], 0), avg = inc.reduce((a, x) => a + x, 0) / inc.length;
+    const cell = (l, v, sub) => `<span class="hz-sbm"><small>${l}</small><b class="num">${v}</b>${sub ? `<small>${sub}</small>` : ""}</span>`;
+    return `<p class="hz-sbl">Her money map, from your sorting.</p><div class="hz-sbmg">${cell("Lowest month", K(Math.min(...inc)), "her owner's pay floor")}${cell("Average month", K(avg))}${cell("Best month", K(Math.max(...inc)))}
+      ${cell("Essentials a month", K(tt.ess), tt.ess !== 41000 ? "the lesson's sorting gives KES 41,000" : "")}${cell("Net worth", K(own - owe), "owns minus owes")}${cell("Runway", (now / Math.max(1, tt.ess)).toFixed(2) + " months", "money she can reach this week, over essentials")}</div>
+      <p class="hz-note">December: ${K(D.inc[5][1])} in, ${K(tt.ess + tt.want + tt.debt + tt.save)} out. Debt cost her ${K(tt.debt)} that month.</p>`;
+  }
+  function html() {
+    const s = st(), tabs = [["inc", "Income"], ["dec", "December"], ["own", "Owns and owes"], ["map", "Her map"]];
+    return `<div class="hz-sb"><div class="hz-sbh"><span class="hz-sbc">${ico("hz", 13)}Sample money · never mixed with yours</span><b>${esc(D.who)}'s money</b><small>${esc(D.line)}</small></div>
+      <span class="bz-seg hz-sbtabs" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" data-sb="tab" data-v="${k}" aria-selected="${s.tab === k}" aria-pressed="${s.tab === k}">${n}</button>`).join("")}</span><div class="hz-sbb">${body(s)}</div></div>`;
+  }
+  function mount(el) {
+    const draw = () => { el.innerHTML = html(); };
+    const on = ev => {
+      const b = ev.target.closest("[data-sb]"); if (!b || !el.contains(b)) return; const s = st(), k = b.dataset.sb;
+      if (k === "tab") s.tab = b.dataset.v;
+      else if (k === "pick") { s.pick[b.dataset.id] = b.dataset.k; }
+      else if (k === "check") s.checked = 1;
+      else if (k === "reset") { s.pick = {}; s.checked = 0; }
+      S.hz.u = Date.now(); save(); draw();
+    };
+    el.addEventListener("click", on); draw();
+    return { destroy() { el.removeEventListener("click", on); el.innerHTML = ""; }, redraw: draw };
+  }
+  return { mount, html, totals };
+})();
+const HZ_HOSTS = [];
+function hzAfter() {
+  for (let k = HZ_HOSTS.length - 1; k >= 0; k--) { const h = HZ_HOSTS[k]; if (!h.el.isConnected) { h.api.destroy(); HZ_HOSTS.splice(k, 1); } }
+  const el = $("#hz-sb"); if (el && !HZ_HOSTS.some(h => h.el === el)) { if (!S.hz) hzMigrate(); HZ_HOSTS.push({ el, api: HZSB.mount(el) }); }
 }
 /* ===== apps/software.js ===== */
 /* ---------- Software: a craft, learned by shipping ----------
@@ -17328,8 +17653,9 @@ function viewMore() {
     <p class="lede">Your data lives on this device only, apart from HAMWE 1's. Export a backup weekly. To bring phone and laptop together, export on one and import with Merge on the other. To bring HAMWE 1 up to date, import this backup there with Merge.</p>
     <div class="row"><button class="btn pri" data-act="export">Export backup</button><button class="btn" data-act="export-csv">Export sessions (CSV)</button><button class="btn" data-act="copy-backup">Copy backup as text</button><button class="btn" data-act="export-img">Export with photos</button></div>
     <p class="meta">The normal backup carries notes but not their photos, to keep it small. "Export with photos" makes a bigger file that carries both.</p>
-    <div class="sub-h">${eb("layers", "Import")}</div><label>A backup file from the other device, or from HAMWE 1<input type="file" id="imp-file" accept=".json,application/json"></label>
-    <div class="row"><button class="btn" data-act="import" data-mode="merge">Merge into this device</button><button class="btn quiet danger" data-act="import" data-mode="replace">${UI.armed === "replace" ? "Confirm: replace everything" : "Replace this device's data"}</button></div></article>`);
+    <div class="sub-h">${eb("layers", "Import")}</div><label>A backup file from the other device, or from HAMWE 1<input type="file" id="imp-file"></label><small class="meta imp-name" id="imp-name" aria-live="polite">${impChosen()}</small>
+    <div class="row"><button class="btn" data-act="import" data-mode="merge">Merge into this device</button><button class="btn quiet danger" data-act="import" data-mode="replace">${UI.armed === "replace" ? "Confirm: replace everything" : "Replace this device's data"}</button></div>
+    <details class="imp-paste"><summary>Or paste a backup copied as text</summary><p class="meta">On the other device, press “Copy backup as text” and send it to yourself. Paste all of it here.</p><textarea id="imp-txt" rows="4" spellcheck="false" placeholder="{&quot;items&quot;: …}"></textarea><div class="row"><button class="btn" data-act="import-text">Merge the pasted backup</button></div></details></article>`);
   h.push(`<article class="card st-d"><div class="card-h" style="align-items:center">${eb("theme", "Appearance")}<div class="seg" role="group" aria-label="Theme">${[["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]].map(([v, n]) => `<button data-act="theme-set" data-t="${v}" aria-pressed="${v === th}">${n}</button>`).join("")}</div></div>
     <div class="sub-h">${eb("device", "This device")}</div>
     <div><div class="arow"><span>Version</span><span class="meta num">${VERSION}</span></div><div class="arow"><span>Stored in</span><span class="meta">${esc(DB.mode)}</span></div><div class="arow"><span>Sessions logged</span><span class="meta num">${live().length}</span></div></div>
@@ -17353,7 +17679,7 @@ function viewWelcome() {
     <div class="folder welcome"><div class="lv home"><section>
       <div class="sect-h">${eb("backup", "Bring your HAMWE 1 data")}</div>
       <ol class="wsteps"><li>Open HAMWE 1 and go to <b>Settings and backup</b>.</li><li>Press <b>Export backup</b>, or <b>Export with photos</b> if your notes have photos.</li><li>Choose that file here and press <b>Import and start</b>.</li></ol>
-      <label>HAMWE 1 backup file<input type="file" id="imp-file" accept=".json,application/json"></label>
+      <label>HAMWE 1 backup file<input type="file" id="imp-file"></label><small class="meta imp-name" id="imp-name" aria-live="polite">${impChosen()}</small>
       <div class="row"><button class="btn pri lg" data-act="first-import">Import and start</button><button class="btn quiet" data-act="first-fresh">${UI.armed === "fresh" ? "Confirm: start with the plan only" : "Start fresh instead"}</button></div>
       <p class="meta">Everything comes across: sessions, items done, notes, cards, ideas, portfolio, THE FRAME's log and the business actions. Volumes you added yourself in HAMWE 1 stay there; add their files again in Learn.</p></section>
     <section><div class="pbox"><div class="card-h">${eb("layers", "What is different")}</div>
@@ -17393,7 +17719,7 @@ const ACT = {
   "pause-dlg"() { pauseDlg(); },
   "plan-more"(el) { UI.planMax = UI.planMax || {}; UI.planMax[el.dataset.tr] = ((UI.planMax[el.dataset.tr]) || 6) + 10; render(); },
   "px-all"() { UI.pxAll = !UI.pxAll; render(); },
-  "first-import"() { const f = $("#imp-file").files[0]; if (!f) { toast("Choose the backup file from HAMWE 1 first."); return; } const r = new FileReader(); r.onload = () => { try { importData(JSON.parse(r.result), "replace"); } catch (e) { toast("That file could not be read."); } }; r.readAsText(f); },
+  "first-import"() { const f = impFile(); if (!f) { toast("Choose the backup file from HAMWE 1 first."); return; } const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); UI.impFile = null; importData(o, "replace"); } catch (e) { toast("That file could not be read. Is it a HAMWE backup (.json)?"); } }; r.onerror = () => toast("The phone would not open that file. Choose it again."); r.readAsText(f); },
   "first-fresh"() { if (!arm("fresh")) return; S.h2.first = 0; S.view = "home"; save(); render(); toast("Started with the plan only. You can still import a backup in Settings."); },
   view(el) { if (el.closest("#rail")) $("#rail").classList.add("shut"); S.view = el.dataset.v; save(); render(); toTop(); },
   "dlg-close"() { closeDlg(); },
@@ -17585,10 +17911,11 @@ const ACT = {
   },
   "copy-backup"() { const t = backupText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("Backup copied")).catch(() => toast("Copy was blocked. Use Export backup.")); },
   import(el) {
-    const f = $("#imp-file").files[0], mode = el.dataset.mode; if (!f) { toast("Choose a backup file first."); return; }
+    const f = impFile(), mode = el.dataset.mode; if (!f) { toast("Choose a backup file first."); return; }
     if (mode === "replace" && !arm("replace")) return;
-    const r = new FileReader(); r.onload = () => { try { importData(JSON.parse(r.result), mode); } catch (e) { toast("That file could not be read."); } }; r.readAsText(f);
+    const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); UI.impFile = null; importData(o, mode); } catch (e) { toast("That file could not be read. Is it a HAMWE backup (.json)?"); } }; r.onerror = () => toast("The phone would not open that file. Try Copy backup as text instead."); r.readAsText(f);
   },
+  "import-text"() { const t = ($("#imp-txt") || {}).value || ""; if (!t.trim()) { toast("Paste the backup text first."); return; } try { importData(JSON.parse(t.trim()), "merge"); } catch (e) { toast("That text is not a whole backup. Copy it again, all of it."); } },
   persist() { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(ok => toast(ok ? "The browser will keep this data." : "Not granted. Install the app, and keep exporting backups.")); else toast("Not supported in this browser."); },
   reset() { if (!arm("reset")) return; S = fresh(); S.view = "home"; save(); render(); toast("Plan reloaded"); }
 };
@@ -17617,8 +17944,20 @@ document.addEventListener("toggle", e => {
 }, true);
 $("#dlg").addEventListener("cancel", () => { dlgSubmit = null; });
 $("#rail").addEventListener("mouseleave", () => $("#rail").classList.remove("shut"));
+/* 0.18: the backup file. On a phone the file picker hides the page, and coming back redrew it, which replaced the file box
+   with an empty one: the file chosen from Downloads never arrived. Now nothing is redrawn while a picker is open, the chosen
+   file is kept in UI, and its name shows under the box. */
+function impFile() { const el = $("#imp-file"); return (el && el.files && el.files[0]) || UI.impFile || null; }
+function impChosen() { const f = UI.impFile; return f ? `Chosen: ${esc(f.name)} · ${f.size >= 1048576 ? (f.size / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(f.size / 1024)) + " KB"}` : ""; }
+document.addEventListener("click", e => { if (e.target && e.target.type === "file") UI.picking = Date.now(); }, true);
+document.addEventListener("change", e => {
+  const el = e.target; if (!el || el.id !== "imp-file") return;
+  if (el.files && el.files[0]) UI.impFile = el.files[0];
+  const n = $("#imp-name"); if (n) n.textContent = impChosen();
+});
 document.addEventListener("visibilitychange", () => {
   if (!S) return;
+  if (!document.hidden && UI.picking) { const back = Date.now() - UI.picking < 10 * 60000; UI.picking = 0; if (back) { renderNav(); return; } }   // back from a file picker: keep the page as it is
   if (document.hidden) { if (S.rt && S.rt.start) rtPause("hidden"); clearTimeout(saveT); DB.put(S); }
   else if (S.view === "read") { lastAct = Date.now(); if (S.rt && !S.rt.start && S.rt.why === "hidden") { S.rt.start = Date.now(); S.rt.why = ""; } renderNav(); rtTick(); }
   else render();
@@ -17709,9 +18048,9 @@ Object.assign(ACT, {
     openDlg(`<h2>${esc(p.v.title)}</h2><div class="tocl">${p.v.secs.map((y, n) => `<button type="button" class="toci${y.it && item(y.it) && item(y.it).st === "done" ? " done" : ""}" data-act="toc-go" data-vol="${esc(p.v.id)}" data-s="${n}" aria-current="${n === p.k}"><span>${esc(y.t)}</span>${y.mod ? `<small>${esc(y.mod)}</small>` : ""}</button>`).join("")}</div><div class="row"><button class="btn" type="button" data-act="dlg-close">Close</button></div>`, null);
   },
   "toc-go"(el) { closeDlg(); openLesson(el.dataset.vol, +el.dataset.s, true); },
-  "sel-hl"() { const c = selCtx(), t = UI.selTxt; if (!c || !t) return; addNote({ kind: "hl", hl: t, ...c }); selDone(); UI.ptab = "notes"; save(); render(); toast("Highlighted. Open it in Notes to add a remark."); },
-  "sel-note"() { const c = selCtx(), t = UI.selTxt; if (!c || !t) return; const n = addNote({ kind: "note", hl: t, ...c }); selDone(); UI.ptab = "notes"; save(); render(); noteDlg(n); },
-  "sel-card"() { const c = selCtx(), t = UI.selTxt; if (!c || !t) return; selDone(); cardDlg(null, { tr: c.tr, it: c.it, vol: c.vol, q: "", a: t }); },
+  "sel-hl"() { const c = selCtx(), t = UI.selTxt; if (!c || !t) return; if (c.tr === "hz") { ACT["sel-nb"](); return; } addNote({ kind: "hl", hl: t, ...c }); selDone(); UI.ptab = "notes"; save(); render(); toast("Highlighted. Open it in Notes to add a remark."); },
+  "sel-note"() { const c = selCtx(), t = UI.selTxt; if (!c || !t) return; if (c.tr === "hz") { ACT["sel-nb"](); return; } const n = addNote({ kind: "note", hl: t, ...c }); selDone(); UI.ptab = "notes"; save(); render(); noteDlg(n); },
+  "sel-card"() { const c = selCtx(), t = UI.selTxt; if (!c || !t) return; selDone(); if (c.tr === "hz") { hzLesCardDlg(t, c.it); return; } cardDlg(null, { tr: c.tr, it: c.it, vol: c.vol, q: "", a: t }); },
   "sel-ai"() { const t = UI.selTxt; selDone(); askAI("explain", aiCtx(t)); }
 });
 document.addEventListener("change", e => {
@@ -17766,7 +18105,8 @@ Object.assign(ACT, {
     if (cold) { c.cold = (c.cold || 0) + 1; if (c.cold >= 2) c.st = "done"; else c.due = addDays(t, 14); }
     else { c.cold = 0; c.why = "again"; c.due = addDays(t, 3); }
     touch(c);
-    if (ms >= 60000 && !S.timer) { const i = item(c.it); S.sessions.push(touch({ id: uid("S"), d: t, ts: Date.now(), m: Math.round(ms / 60000), tr: i ? i.tr : "sw", it: c.it, label: "Comeback", mode: null, note: "Comeback · " + c.label, off: false })); }
+    if (ms >= 60000 && !S.timer && (item(c.it) || {}).tr === "hz") { (S.hzr = S.hzr || []).push(touch({ id: uid("HL"), k: "les", d: t, ts: Date.now(), m: Math.round(ms / 60000), it: c.it, label: "Comeback" })); }
+    else if (ms >= 60000 && !S.timer) { const i = item(c.it); S.sessions.push(touch({ id: uid("S"), d: t, ts: Date.now(), m: Math.round(ms / 60000), tr: i ? i.tr : "sw", it: c.it, label: "Comeback", mode: null, note: "Comeback · " + c.label, off: false })); }
     UI.cbRun = null; UI.cbCur = null; if (LX.cb) { LX.cb.pt.destroy(); LX.cb = null; }
     save(); render(); toTop();
     toast(cold ? (c.st === "done" ? "Done cold twice: it's yours. Retired." : "Done cold. It comes back in two weeks.") : "Noted. It comes back in three days.");
