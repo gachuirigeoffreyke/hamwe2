@@ -3869,7 +3869,7 @@ ol.cb-bl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:co
 "use strict";
 /* HAMWE 2: the mini-apps version of HAMWE. Six apps report to one command center; Hazina (0.9) runs under all six as the supply line. 0.10 rebuilds the learn engine.
    build.py assembles this file and the rest of source/src into one offline index.html. */
-const VERSION = "0.17";
+const VERSION = "0.17.1";
 /* HAMWE 2 keeps its own storage, so it can share a GitHub Pages address with HAMWE 1,
    which uses the IndexedDB "unity" and the localStorage prefix "unity.". */
 const STORE = { db: "hamwe2", state: "hamwe2.state", k: "hamwe2.k." };
@@ -4165,6 +4165,15 @@ const hnum = h => String(Math.round(h * 10) / 10);
 const uid = p => p + "." + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const track = id => SEED.tracks.find(t => t.id === id);
 const MODES = ["0 · No AI (unplugged)", "1 · AI as tutor", "2 · AI as pair", "3 · Delegated to AI"];
+/* Code fences as CommonMark reads them (0.17.1): an opening ``` or ~~~ is indented at most 3 spaces, and only the same
+   mark, at least as long and alone on its line, closes it. So a Python traceback's indented "~~~~^^^^" inside a code block
+   is not a fence. fenceTracker() returns a function that says, line by line, whether that line is a fence or inside one. */
+function fenceStep(st, ln) {
+  const m = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(ln);
+  if (!st) return m && !(m[1][0] === "`" && m[2].includes("`")) ? m[1] : null;
+  return m && m[1][0] === st[0] && m[1].length >= st.length && !m[2].trim() ? null : st;
+}
+function fenceTracker() { let st = null; return ln => { const was = st; st = fenceStep(st, ln); return !!(was || st); }; }
 /* ===== core/03-store.js ===== */
 /* ---------- storage: IndexedDB, then localStorage, then memory ---------- */
 const DB = {
@@ -5452,11 +5461,10 @@ const NEW_PER_DAY = 10, RATE = ["Again", "Hard", "Good", "Easy"];
 function quizPairs(v) {
   const L = v.lines, out = [], Q = {}, A = {};
   const grab = (from, stop) => {
-    const res = []; let cur = null, fence = false;
+    const res = [], inF = fenceTracker(); let cur = null;
     for (let n = from; n < L.length; n++) {
       const ln = L[n];
-      if (/^\s*(```|~~~)/.test(ln)) { fence = !fence; if (cur) cur.t.push(ln); continue; }
-      if (fence) { if (cur) cur.t.push(ln); continue; }
+      if (inF(ln)) { if (cur) cur.t.push(ln); continue; }
       if (stop.test(ln)) break;
       const m = /^(\d+)\.\s+(.*)$/.exec(ln);
       if (m) { cur = { n: +m[1], t: [m[2]] }; res.push(cur); continue; }
@@ -5465,9 +5473,9 @@ function quizPairs(v) {
     }
     return res.map(x => ({ n: x.n, t: x.t.join("\n").trim() }));
   };
-  let fence = false;
+  const inF = fenceTracker();
   L.forEach((ln, n) => {
-    if (/^\s*(```|~~~)/.test(ln)) { fence = !fence; return; } if (fence) return;
+    if (inF(ln)) return;
     let m = /^(?:#{2,5}\s+|\*\*)Self-check quiz\s+([A-Z0-9]+\.Q\d+)/.exec(ln);
     if (m) { const sec = v.secs.find(x => x.a <= n && n < x.b); Q[m[1]] = { it: sec && sec.it, list: grab(n + 1, /^(#{1,6}\s|---\s*$|<\/?details|\*\*[A-Z])/) }; return; }
     m = /^<details><summary><b>([A-Z0-9]+\.Q\d+)<\/b>/.exec(ln);
@@ -5586,9 +5594,9 @@ const HTMLC = new Map();
 const readBtn = (i, cls = "") => i && LMAP[i.id] ? `<button class="btn ${cls}" data-act="read-item" data-it="${esc(i.id)}">${ico("read", 15)}Read lesson</button>` : "";
 function parseVol(name, text, shipped) {
   text = text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
-  const lines = text.split(/\r?\n/), secs = []; let fence = false, title = "";
+  const lines = text.split(/\r?\n/), secs = [], inF = fenceTracker(); let title = "";
   lines.forEach((ln, n) => {
-    if (/^\s*(```|~~~)/.test(ln)) { fence = !fence; return; } if (fence) return;
+    if (inF(ln)) return;
     if (!title && /^# +\S/.test(ln)) title = ln.replace(/^# +/, "").trim();
     const m = /^## +(.*)$/.exec(ln); if (!m) return;
     const mm = /^\[([A-Z0-9]+(?:\.[A-Z0-9]+)+)\]\s*(.*)$/.exec(m[1].trim());
@@ -5787,11 +5795,11 @@ const lessonKey = (v, k) => (v.secs[k] && v.secs[k].it) || v.id + "#" + k;
 const PART_MARK = /^\*\*(Your turn|Software verification|Thread tasks|Self-check quiz|Field notes)\b([^*]*)\*\*/;
 function lessonParts(v, k) {
   v._lp = v._lp || {}; if (v._lp[k]) return v._lp[k];
-  const x = v.secs[k], L = v.lines, parts = []; let fence = false, cur = { t: "Overview", a: x.a + 1 };
+  const x = v.secs[k], L = v.lines, parts = [], inF = fenceTracker(); let cur = { t: "Overview", a: x.a + 1 };
   const close = n => { cur.b = n; parts.push(cur); };
   for (let n = x.a + 1; n < x.b; n++) {
     const ln = L[n];
-    if (/^\s*(```|~~~)/.test(ln)) { fence = !fence; continue; } if (fence) continue;
+    if (inF(ln)) continue;
     let m = /^###\s+(.*)$/.exec(ln), t = "";
     if (m) t = m[1]; else if ((m = PART_MARK.exec(ln))) t = m[1] + (m[1] === "Self-check quiz" ? " " + m[2] : "");
     else if ((m = /^\*\*(Step \d+\s*·\s*[^*(]+)/.exec(ln))) t = m[1];
@@ -15211,7 +15219,7 @@ const FR_BACKNOTE = {
   "Lower B|7": "Back rule: farmer carry at 2 × 20 kg through Week 6, then 2.5 kg more a hand every two weeks.",
   "Lower B|2": "Back rule: on the leg press, stop each rep before the pelvis tucks under.",
   "Upper B|4": "Back rule: press seated with back support until Week 7.",
-  "Engine + Armour|1": "Back rule: bike, cross-trainer or incline walk in Block 1; the rower from Block 2 if the back stays green."
+  "Engine + Armour|1": "Back rule: bike, cross-trainer or incline walk in Block 1; the rower from Block 2 if the back stays green. From Block 2, if green, easy jog intervals too: 1 min jog, 2 min walk, 6 times, adding a minute of jogging a week."
 };
 /* How to do the Rebuild's new moves (V2R section 6), for moves V2's exercise library does not cover. */
 const FR_RBHOW = {
@@ -15295,7 +15303,7 @@ function frPreSteps(iso) {
       });
       st.push({ type: "cool", t: "Easy walk", secs: 300 });
     }
-  } else if (i.base === "Rebuild walk") { walk("Zone 2 walk", call === "move" ? "An easy walk today, the call is mobility and a walk." : "30–40 minutes. Full sentences, slightly out of breath.", call === "move" ? 20 : 35); mob(); }
+  } else if (i.base === "Rebuild walk") { walk(i.st === 3 && call !== "move" ? "Brisk walk" : "Zone 2 walk", call === "move" ? "An easy walk today, the call is mobility and a walk." : i.st === 3 ? "30–40 minutes, brisk: about 6–7 km/h, so talking takes some effort. Ease off if the back goes amber." : "30–40 minutes. Full sentences, slightly out of breath.", call === "move" ? 20 : 35); mob(); }
   else if (i.base === "Rebuild reset") {
     walk("Easy walk", "30–45 minutes, with walk-and-recall if you like.", 40);
     if (i.test) st.push({ type: "prep", t: i.wk === 1 ? "The R1 tests: record your baseline in Progress, Back" : "The exit tests: record them in Progress, Back", secs: 0, link: "back" });
@@ -15344,7 +15352,7 @@ function frP0Guide(r) {
     : li === "red" ? "A red morning: rest more today, take short walks only, and do the physio's exercises only if they don't add pain."
     : li === "amber" ? "An amber morning: walk the same as yesterday and keep the physio work gentle."
     : li === "green" ? "A green morning: add about 5 minutes to the walking." : "Score the back to set today's walk.";
-  return `<article class="fx-call fx-p0 ${li}"><span class="fx-hchip">${ico("walk", 14)}Phase 0 · walk and physio</span><h2>${li ? FR_LIGHT[li] + " morning" : "Score the back"}</h2><p>${esc(txt)} Today's walk: about ${aim} minutes in all.</p></article>`;
+  return `<article class="fx-call fx-p0 ${li}"><span class="fx-hchip">${ico("walk", 14)}Phase 0 · walk and physio</span><h2>${li ? FR_LIGHT[li] + " morning" : "Score the back"}</h2><p>${esc(txt)} Today's walk: about ${aim} minutes in all. Change position every 20–30 minutes, and use heat for the spasm.${t <= "2027-01-14" ? " Physio first; the MRI question comes back on Thu 14 Jan if you're not improving, sooner with leg symptoms." : ""}</p></article>`;
 }
 /* The Rebuild's entry check (V2R section 6). */
 function frRbEntry(t) {
@@ -15373,7 +15381,7 @@ function frTodayPre() {
     fig = mob ? "cat_camel" : (frPat(i.base, moves[0][0]) || {}).fig;
     acts = `<button class="btn fx-dark fx-start" data-act="fr-start" data-day="${t}">Start session${ico("arrow", 18)}</button><button class="btn fx-ghost" data-act="fr-go" data-day="${t}" data-tab="tw">See the moves</button>`;
   } else {
-    line = i.base === "Rebuild walk" ? (call === "move" ? "An easy 20-minute walk, then the mobility circuit" : "Walk 30–40 min at Zone 2, then the mobility circuit") : i.base === "Rebuild reset" ? `Walk 30–45 min${i.test ? " · the " + (i.wk === 1 ? "R1 tests" : "exit tests") : ""} · plan the week` : "Up to 30 minutes, only if it feels good";
+    line = i.base === "Rebuild walk" ? (call === "move" ? "An easy 20-minute walk, then the mobility circuit" : i.st === 3 ? "Brisk walk 30–40 min (about 6–7 km/h), then the mobility circuit" : "Walk 30–40 min at Zone 2, then the mobility circuit") : i.base === "Rebuild reset" ? `Walk 30–45 min${i.test ? " · the " + (i.wk === 1 ? "R1 tests" : "exit tests") : ""} · plan the week` : "Up to 30 minutes, only if it feels good";
     chips = i.base === "Rebuild walk" ? ["Walk", ...FR_RBM.map(m => m[1])] : i.base === "Rebuild reset" ? ["Walk", ...(i.test ? ["Tests"] : []), "Plan"] : ["Easy walk", "Or rest"];
     fig = i.base === "Rebuild walk" ? "walk" : "walk";
     acts = `<button class="btn fx-dark fx-start" data-act="fr-start" data-day="${t}">Start${ico("arrow", 18)}</button>${i.test ? `<button class="btn fx-ghost" data-act="fr-tab" data-tab="back">Open the tests</button>` : ""}`;
@@ -15470,7 +15478,7 @@ function frTrainWeekPre(dk) {
   const rbLift = /^Rebuild [AB]\d$/.test(i.base), label = i.pre === "rb" ? `Rebuild week ${i.wk} · Stage ${i.st}` : i.block;
   let body;
   if (rbLift) body = `<span class="fx-lbl fx-sub2">The Big 3 first</span>${frMoveRows("Rebuild warm-up", dk, { thumb: 1 })}<span class="fx-lbl fx-sub2">Then the moves · RIR ${esc(i.rir)}</span>${frMoveRows(i.base, dk, { thumb: 1 })}`;
-  else if (i.base === "Rebuild walk") body = `<p class="fx-meta">Walk 30–40 minutes at Zone 2, then the mobility circuit.</p>${frMoveRows("Rebuild mobility", dk, { thumb: 1 })}`;
+  else if (i.base === "Rebuild walk") body = `<p class="fx-meta">${i.st === 3 ? "A brisk 30–40 minute walk, about 6–7 km/h" : "Walk 30–40 minutes at Zone 2"}, then the mobility circuit.</p>${frMoveRows("Rebuild mobility", dk, { thumb: 1 })}`;
   else if (i.pre === "p0") body = `<p class="fx-meta">${i.settle ? "Settle: short walks, little and often, and the physio's exercises. Avoid long sitting and bending with a load." : "Recover: build towards 30 minutes of walking in one go, and keep up the physio's exercises."}</p><span class="fx-lbl fx-sub2">Coming in the Rebuild · Stage 1, session A</span>${frMoveRows("Rebuild A1", dk, { thumb: 1 })}`;
   else body = `<p class="fx-meta">${i.base === "Rebuild reset" ? `An easy 30–45 minute walk, then plan the week.${i.test ? ` Record the ${i.wk === 1 ? "R1 baseline" : "exit tests"} in Progress, Back.` : ""}` : "Up to 30 minutes of easy walking, only if it feels good. Rest is fine."}</p>`;
   const cc = frRow("frc", frCK(dk)) || {};
@@ -16600,8 +16608,8 @@ function hzVolRead(c) {
   return { n: secs ? secs.length : n, done: rd.length, pct: Math.min(100, rd.length / Math.max(1, secs ? secs.length : n) * 100), at: secs && cur != null && secs[cur] ? secs[cur].t : cur != null ? `section ${cur + 1}` : "" };
 }
 function hzSecs(text) {
-  const lines = text.split(/\r?\n/), out = []; let fence = false;
-  lines.forEach((ln, i) => { if (/^\s*(```|~~~)/.test(ln)) fence = !fence; if (fence) return; const m = /^## +(.*)$/.exec(ln); if (m) out.push({ a: i, t: m[1].replace(/[*_`]/g, "").trim() }); });
+  const lines = text.split(/\r?\n/), out = [], inF = fenceTracker();
+  lines.forEach((ln, i) => { if (inF(ln)) return; const m = /^## +(.*)$/.exec(ln); if (m) out.push({ a: i, t: m[1].replace(/[*_`]/g, "").trim() }); });
   if (!out.length || out[0].a > 0) out.unshift({ a: 0, t: "About this volume" });
   out.forEach((x, k) => x.b = k + 1 < out.length ? out[k + 1].a : lines.length);
   // a heading with almost nothing under it ("Part 2", "End of Part 1") joins the section after it

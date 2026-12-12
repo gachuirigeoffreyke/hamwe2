@@ -1,6 +1,6 @@
 /* HAMWE 2 offline cache. Network first, so updates arrive when online; its own cache when offline.
    Only caches named "hamwe2-..." are ever cleared or read, so HAMWE 1 ("unity-...") on the same address keeps its own. */
-const CACHE = "hamwe2-v0.17";
+const CACHE = "hamwe2-v0.17.1";
 /* Python for lessons (Pyodide 314.0.8, about 13 MB) has its own cache. It is filled the first time a lesson runs Python,
    read cache-first after that, and kept when HAMWE 2 updates, so it is downloaded once. */
 const PY_CACHE = "hamwe2-py-314.0.8";

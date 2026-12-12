@@ -1,15 +1,16 @@
 ---
 title: "THE FRAME Playbook · V2R · Back First: Settle, Rebuild, Return"
 volume: "2R"
-version: "2.3"
-date: 2026-12-04
+version: "2.4"
+date: 2026-12-12
 days_covered: "Phase 0 (now to Mon 4 Jan 2027), the Rebuild (Tue 5 Jan to Mon 1 Mar 2027), and the changes to Phase I (Day 1 Tue 2 Mar 2027, Gate 1 Tue 29 Jun 2027)"
 printables:
   - "None yet. One A3 sheet (W2R: the Rebuild sessions, pain rules and exit tests) once the plan is agreed"
 sources:
   - "Your answers, 4 Dec 2026: the episode, what makes it worse, MRI and physio status"
+  - "Your lumbar X-ray report, Dec 2026: its three impressions (version 2.4)"
   - "V1 · Principles & Evidence and V2 · Phase I, whose rules carry over unless this volume changes them"
-  - "Research, 4 Dec 2026: the references at the end"
+  - "Research, 4 and 11 Dec 2026: the references at the end"
 ---
 
 # THE FRAME Playbook · V2R · Back First: Settle, Rebuild, Return
@@ -29,7 +30,8 @@ sources:
 - **Pain stays in the back.** Nothing into the buttock, thigh or below the knee; no tingling, numbness or weakness.
 - **Worse with:** standing for long, getting out of bed, putting on socks, leaning to the right (the injury came from turning right), and sitting on a chair.
 - **You have not tried bending forward.** You squat to pick things up.
-- **Next:** an MRI, which should guide the physio. No physio is booked yet.
+- **The X-ray (Dec 2026)** reports three things: a straightened lumbar lordosis, likely from spasm; mild lumbar spondylosis with tiny anterior osteophytes; and a reduced L4-5 disc space.
+- **Next:** a physio first. The MRI waits unless the rules under "About the MRI" below call for it.
 
 **What the research says, in short.**
 
@@ -40,12 +42,23 @@ sources:
 - **Some pain during exercise is acceptable.** For chronic musculoskeletal pain, letting exercise hurt a little was no worse than keeping it pain-free, and slightly better in the short term ([Smith et al., 2017](https://bjsm.bmj.com/content/51/23/1679.full)). The pain rules in section 4 use that.
 - **Fear of bending matters too.** A physio-led programme that retrains confidence in movement (cognitive functional therapy) gave large, lasting gains in the RESTORE trial ([Kent et al., Lancet 2023](https://pubmed.ncbi.nlm.nih.gov/37146623/)). The Rebuild brings bending and turning back step by step for this reason.
 
-**About the MRI.** It is your doctor's call. Two things are worth knowing:
+**What the X-ray means.** Take the report to the physio and the doctor; they read it with your examination, which a report can't.
 
-1. Guidelines do not use imaging routinely for back pain without red flags, because it rarely changes early care ([NICE NG59](https://www.nice.org.uk/guidance/ng59/chapter/Recommendations)).
-2. Disc protrusions show up on scans of many people with no pain at all: 29% at age 20, rising with age ([Brinjikji et al., 2015](https://pubmed.ncbi.nlm.nih.gov/25430861/)). A finding on the scan is not always the cause of the pain.
+- **Straightened lordosis, likely spastic.** The low back's usual inward curve looks flatter on the film, and the radiologist puts it down to muscle spasm: the back guarding after the episode. "Spastic" here means spasm, not a nerve problem. On its own it is a weak sign: an MRI study comparing people with and without back pain found no clear difference in the curve, and called a reduced curve a very weak clinical sign ([Clin Anat, 2003](https://pubmed.ncbi.nlm.nih.gov/12589669/)). It usually comes back as the spasm settles, so it is not something to correct with posture drills.
+- **Mild spondylosis with tiny anterior osteophytes.** Early wear: small bony lips on the front edges of the vertebrae, away from the nerves, which run behind. In one large study, back pain was no more common with osteophytes than without them (odds ratio 1.2, not significant) ([Spine, 2017](https://core.ac.uk/download/154410834.pdf)).
+- **Reduced L4-5 disc space.** The disc between L4 and L5 has lost some height. This is the one that matters most: pooled studies put the odds of back pain about 1.5 times higher with a narrowed disc space ([Raastad et al., 2015](https://pubmed.ncbi.nlm.nih.gov/25684125/)). It is also common without pain: lost disc height shows up in about 24% of pain-free people at 20, 34% at 30 and 45% at 40 ([Brinjikji et al., 2015](https://pubmed.ncbi.nlm.nih.gov/25430861/)).
+- **What an X-ray can't show:** the disc itself, a bulge, or the nerves. That is what an MRI would add.
 
-You don't need to wait for the scan to start with a physio. A physio can assess you and start treatment now, then use the MRI when it comes.
+**What it changes.** Nothing here is banned. Three things sharpen: calming the spasm in Phase 0 (section 5), patience with load for the L4-5 disc (section 6's rules, which stay as they are), and quicker walking later (sections 6 and 8).
+
+**About the MRI.** It is your doctor's call. Four things are worth knowing:
+
+1. Guidelines do not use imaging routinely for back pain without red flags, because it rarely changes early care ([NICE NG59](https://www.nice.org.uk/guidance/ng59/chapter/Recommendations)). The American College of Radiology treats uncomplicated acute low back pain as self-limiting and needing no imaging ([ACR, 2021](https://pubmed.ncbi.nlm.nih.gov/34794594/)).
+2. An MRI comes in after about six weeks of conservative care, for someone whose nerve symptoms persist and who might have an injection or surgery, or straight away with red flags or worsening nerve signs ([ACR, 2016](https://profiles.wustl.edu/en/publications/acr-appropriateness-criteria-low-back-pain/)). Six weeks from 3 Dec is **Thu 14 Jan 2027**.
+3. Disc protrusions show up on scans of many people with no pain at all: 29% at age 20, rising with age ([Brinjikji et al., 2015](https://pubmed.ncbi.nlm.nih.gov/25430861/)). A finding on the scan is not always the cause of the pain.
+4. **Cost.** One Kenyan price guide puts a spine MRI at about KES 20,000–40,000 at mid-range private providers ([price guide](https://achisystems.co.ke/?p=29499)). SHA's tariff for an MRI is KES 11,000, and SHA lists MRI among the imaging it covers ([MTRH's SHA guide](https://www.mtrh.go.ke/wp-content/uploads/download-manager-files/SHA-INFORMATION-PACKAGE-FOR-STAFF.pdf)). Ask your doctor whether an SHA-contracted facility will do it on referral, and what balance you would pay.
+
+**The order for the money.** Physio first: an assessment and a few sessions, since the physio's OK is what starts the Rebuild. Keep saving. The MRI is worth it if you are not improving with the physio by Thu 14 Jan, or sooner if leg symptoms or a red flag appear (section 3).
 
 ## 2. The new timeline
 
@@ -99,6 +112,7 @@ These come before everything else in this volume.
   - Or lie on your side with a pillow between your knees.
   - Use whichever eases the pain, for 10–15 minutes.
 - **Heat.** A warm water bottle or heat pack, wrapped in a towel, for 15–20 minutes. It helps with pain in the early weeks (ACP, 2017).
+- **The spasm.** The X-ray's flattened curve is most likely spasm. Walking, heat, the positions of ease and changing position are what calm it. Don't stretch into pain to get the curve back; it usually returns as the spasm settles.
 - **Getting out of bed.**
   1. Bend your knees and roll onto your side.
   2. Let your feet drop off the edge of the bed.
@@ -116,7 +130,7 @@ These come before everything else in this volume.
 
 **Ask the physio:**
 
-1. What do they think is going on, and does it need the MRI before treatment starts?
+1. What do they think is going on? Show them the X-ray report, and ask whether, with pain in the back only, they would want an MRI at all, and at what point.
 2. Is there a direction of movement that eases it, such as arching back or bending forward? McKenzie exercise matched to that direction can help ([Long et al., 2004](https://pubmed.ncbi.nlm.nih.gov/15564907/)).
 3. What should you do daily now, and what should you leave for later?
 4. Can you start this volume's Rebuild on Tue 5 Jan, and are there moves they would change?
@@ -189,6 +203,8 @@ Then the session table. Finish with a 5-minute easy walk.
 - Glute bridge: 12.
 
 The thoracic rotation turns the upper back. Since turning right set off this episode, do the right side slowly, and let the range grow over the weeks.
+
+**Stage 3 walks are brisk.** From R6, make the Thursday and Saturday walks brisk, about 6–7 km/h, so that talking takes some effort, as long as the back stays green. Discs seem to like that kind of loading: regular runners in one study had better-hydrated, larger discs than people who didn't exercise, and walking or slow running at about 2 m/s (7 km/h) fell inside the loading range likely to help discs, with slower walking below it ([Belavý et al., 2017](https://www.nature.com/articles/srep45975)). That study shows a link, not proof.
 
 **Progression inside a stage:**
 
@@ -334,6 +350,7 @@ The thoracic rotation turns the upper back. Since turning right set off this epi
 | Lower B · 2 · Squat | Beginner gym: leg press | Stop each rep before your pelvis tucks under | Keeps the low back out of loaded flexion at the bottom |
 | Upper B · 4 · Overhead push | Advanced gym: standing dumbbell press | Seated, with back support, until Week 7 | Avoids arching the low back under load early |
 | Engine + Armour · Zone 2 | Rower | Bike, cross-trainer or incline walk in Block 1; the rower from Block 2 if green | The rower repeats loaded bending for half an hour |
+| Engine + Armour · Zone 2 | Walking options | From Block 2, if green: easy jog intervals, 1 min jog and 2 min walk, 6 times; add a minute of jogging a week | Walking to slow running is the load discs seem to like (Belavý et al., 2017); Block 1 stays with walking |
 | Every session | Turning under load | Only the chop and rotation from the Rebuild, kept light | The episode came from a turn; the range comes back before the load does |
 
 **What stays from the Rebuild:**
@@ -360,6 +377,10 @@ The thoracic rotation turns the upper back. Since turning right set off this epi
   - New drawings: sit-to-stand, Pallof press, cable chop, carries, the kettlebell and trap-bar deadlift, back extension, the floor pick-up and cat-camel.
 - **Phase I moves to Day 1 on Tue 2 Mar 2027**, with section 8's swaps built in. The check-in's back answer feeds the day's call, as it does now.
 - **The morning check-in** gains a 0–10 back score beside the Fine, Tight and Sore choice.
+- **Version 2.4 (HAMWE 2 0.17.1):**
+  - Phase 0's card adds changing position, heat for the spasm, and the MRI's date;
+  - the Rebuild's Stage 3 walk days are brisk;
+  - the Engine day's back rule adds easy jog intervals from Block 2.
 
 ## Wall sheets in this volume
 
@@ -372,22 +393,29 @@ None yet. Once the plan is agreed, one A3 sheet (W2R) can carry the Rebuild sess
 | Rebuild start | First Tuesday from 5 Jan after the physio's OK | Whether R1 starts |
 | Stage moves | End of R2 and R5 | Up a stage, or repeat a week (section 4 lights) |
 | Rebuild exit | Tue 23 Feb (R8) | Phase I on Tue 2 Mar, or two more weeks |
+| MRI | Thu 14 Jan, six weeks from the episode | Only if not improving with the physio, or sooner with leg symptoms or a red flag. Your doctor's call |
 
 ## References
 
-- American College of Physicians. Noninvasive treatments for acute, subacute, and chronic low back pain. *Ann Intern Med* 2017. https://pubmed.ncbi.nlm.nih.gov/28192789/
 - Aasa B, et al. Low-load motor control exercises versus a high-load lifting exercise in low back pain: an RCT. *JOSPT* 2015. https://pubmed.ncbi.nlm.nih.gov/25641309/
+- American College of Physicians. Noninvasive treatments for acute, subacute, and chronic low back pain. *Ann Intern Med* 2017. https://pubmed.ncbi.nlm.nih.gov/28192789/
+- American College of Radiology. ACR Appropriateness Criteria: low back pain. *J Am Coll Radiol* 2016 (https://profiles.wustl.edu/en/publications/acr-appropriateness-criteria-low-back-pain/) and the 2021 update (https://pubmed.ncbi.nlm.nih.gov/34794594/).
+- Belavý DL, et al. Running exercise strengthens the intervertebral disc. *Sci Rep* 2017. https://www.nature.com/articles/srep45975
 - Berglund L, et al. Which patients with low back pain benefit from deadlift training? *J Strength Cond Res* 2015. https://pubmed.ncbi.nlm.nih.gov/25559899/
 - Brinjikji W, et al. Imaging features of spinal degeneration in asymptomatic populations. *AJNR* 2015. https://pubmed.ncbi.nlm.nih.gov/25430861/
 - Hayden JA, et al. Exercise therapy for chronic low back pain. *Cochrane* 2021. https://pubmed.ncbi.nlm.nih.gov/34580864/
 - Hayden JA, et al. Some types of exercise are more effective than others in people with chronic low back pain: a network meta-analysis. *J Physiother* 2021. https://pubmed.ncbi.nlm.nih.gov/34538747/
 - Kent P, et al. Cognitive functional therapy for chronic, disabling low back pain (RESTORE). *Lancet* 2023. https://pubmed.ncbi.nlm.nih.gov/37146623/
+- Kenya MRI prices: a price guide (https://achisystems.co.ke/?p=29499) and SHA's imaging tariff in Moi Teaching and Referral Hospital's staff guide (https://www.mtrh.go.ke/wp-content/uploads/download-manager-files/SHA-INFORMATION-PACKAGE-FOR-STAFF.pdf).
 - Long A, Donelson R, Fung T. Does it matter which exercise? (directional preference) *Spine* 2004. https://pubmed.ncbi.nlm.nih.gov/15564907/
+- Lumbar lordosis: study of patients with and without low back pain. *Clin Anat* 2003. https://pubmed.ncbi.nlm.nih.gov/12589669/
 - Menezes Costa L da C, et al. The prognosis of acute and persistent low-back pain: a meta-analysis. *CMAJ* 2012. https://pmc.ncbi.nlm.nih.gov/articles/PMC3414626/
 - Michaelson P, et al. High-load lifting and low-load motor control exercises for mechanical low back pain, 24-month follow-up. *J Rehabil Med* 2016. https://pubmed.ncbi.nlm.nih.gov/27097785/
 - NICE. Low back pain and sciatica in over 16s (NG59). https://www.nice.org.uk/guidance/ng59/chapter/Recommendations
 - Physiotherapy Council of Kenya. Registers of licensed physiotherapists and approved clinics. https://www.pck.go.ke/node/253
 - Pocovi NC, et al. Walking and education to prevent recurrence of low back pain (WalkBack). *Lancet* 2024. https://pubmed.ncbi.nlm.nih.gov/38908392/
+- Raastad J, et al. The association between lumbar spine radiographic features and low back pain: a systematic review and meta-analysis. *Semin Arthritis Rheum* 2015. https://pubmed.ncbi.nlm.nih.gov/25684125/
+- Self-reported low back pain and radiographic lumbar disc degeneration (osteophytes and disc space narrowing). *Spine* 2017, doi:10.1097/BRS.0000000000002228. https://core.ac.uk/download/154410834.pdf
 - Smith BE, et al. Should exercises be painful in the management of chronic musculoskeletal pain? *BJSM* 2017. https://bjsm.bmj.com/content/51/23/1679.full
 - Welch N, et al. A free-weight-based resistance training intervention for chronic low back pain. *BMJ Open Sport Exerc Med* 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC5117021/
 - World Health Organization. Guideline on chronic primary low back pain, 2023. https://www.who.int/news/item/07-12-2023-who-releases-guidelines-on-chronic-low-back-pain
@@ -397,4 +425,5 @@ None yet. Once the plan is agreed, one A3 sheet (W2R) can carry the Rebuild sess
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 2.4 | 12 Dec 2026 | The X-ray: what its three impressions mean (section 1). Physio before the MRI, with the MRI question on Thu 14 Jan (six weeks) unless leg symptoms or a red flag come first; costs and SHA. Phase 0 adds care for the spasm. Stage 3 walks are brisk; Phase I adds easy jog intervals from Block 2. A new decision gate for the MRI. In HAMWE 2 0.17.1. |
 | 2.3 | 4 Dec 2026 | New volume after the back episode of 3 Dec. Adds Phase 0 and the eight-week Rebuild, and moves Phase I to Day 1 on Tue 2 Mar 2027 (Gate 1 Tue 29 Jun 2027) with back-safe swaps. |
