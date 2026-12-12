@@ -3950,7 +3950,7 @@ ol.cb-bl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:co
 "use strict";
 /* HAMWE 2: the mini-apps version of HAMWE. Six apps report to one command center; Hazina (0.9) runs under all six as the supply line. 0.10 rebuilds the learn engine.
    build.py assembles this file and the rest of source/src into one offline index.html. */
-const VERSION = "0.18";
+const VERSION = "0.18.1";
 /* HAMWE 2 keeps its own storage, so it can share a GitHub Pages address with HAMWE 1,
    which uses the IndexedDB "unity" and the localStorage prefix "unity.". */
 const STORE = { db: "hamwe2", state: "hamwe2.state", k: "hamwe2.k." };
@@ -9989,9 +9989,10 @@ const PTerm = (() => {
 .pt-ps{white-space:pre}
 .pterm input.pt-in{flex:1;min-width:40px;width:auto;border:0;border-radius:0;outline:0;background:transparent;color:var(--pt-ink);font:inherit;padding:0;caret-color:var(--pt-ink)}   /* 0.15: beats the app's input[type=text] (a white box since 0.10) */
 .pterm[data-mode=running] .pt-line .pt-in{caret-color:transparent}
-.pt-keys{display:none;gap:6px;padding:8px;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.pt-keys{display:flex;gap:6px;padding:8px;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
 .pt-keys .pt-run{margin-left:auto;background:#4F95D6;border-color:#4F95D6;color:#04121F;font-weight:500}
-@media (pointer:coarse){.pt-keys{display:flex}}
+.pt-keys [data-k=tab],.pt-keys [data-k=hist-up],.pt-keys [data-k=hist-down]{display:none}
+@media (any-pointer:coarse){.pt-keys [data-k=tab],.pt-keys [data-k=hist-up],.pt-keys [data-k=hist-down]{display:inline-flex}}
 .pt-view{display:flex;flex-direction:column;flex:1;min-height:0}
 .pterm [hidden]{display:none !important}
 .pt-vbody{flex:1;overflow:hidden;padding:10px 16px;outline:0;white-space:pre;min-height:200px}
